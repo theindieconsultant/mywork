@@ -2,6 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* The scrapbook home site is now the way in: it checks the password and hands it over in the address (#k=…),
+   which is read and wiped from the address bar right away. Without a hand-off, visitors go to the scrapbook's work section. */
+(function () {
+  var m = location.hash.match(/^#k=([^&]+)/);
+  if (m) {
+    try { window.__deckHandoff = decodeURIComponent(escape(atob(decodeURIComponent(m[1])))); } catch (e) {}
+    history.replaceState(null, "", location.pathname + location.search);
+    document.documentElement.className += " handoff";
+  } else if (!/[?&](edit|arrange|gate)\b/.test(location.search)) {
+    location.replace("scrapbook/#work");
+  }
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <style>
@@ -403,6 +417,8 @@ header.bar { position: relative; z-index: 50; }
   .snip.linked, .snip.linked .ph { cursor: pointer; }
   .snip:hover .in { transform: rotate(var(--r, 0deg)); }
 }
+html.handoff .gate{visibility:hidden}
+html.handoff body::after{content:"Opening the slide show…";position:fixed;inset:0;display:grid;place-items:center;font:20px/1.2 "Special Elite","Courier New",monospace;color:#ebe8e1;background:#15171d;z-index:999}
 </style>
 <title>HL·UX Deck Room</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -817,6 +833,14 @@ $("unlock").addEventListener("submit", async e => {
 
 
 addEventListener("pageshow", e => { if (e.persisted && $("gate").hidden) location.reload(); });
+// hand-off from the scrapbook site: open the slideshow straight away (the gate only shows if the password fails)
+if (window.__deckHandoff) {
+  $("pw").value = window.__deckHandoff; window.__deckHandoff = "";
+  const show = () => document.documentElement.classList.remove("handoff");
+  const watch = setInterval(() => { if ($("gate").hidden || /didn/.test($("msg").textContent)) { clearInterval(watch); show(); } }, 150);
+  setTimeout(show, 30000);
+  $("unlock").requestSubmit ? $("unlock").requestSubmit() : $("unlock").dispatchEvent(new Event("submit", { cancelable: true }));
+}
 
 /* ---------- Unpack slides + images ---------- */
 async function openDeck(bytes) {
