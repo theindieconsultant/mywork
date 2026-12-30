@@ -226,7 +226,7 @@ img{display:block;max-width:100%}
 .writeme a{text-decoration:none}
 .spark{position:absolute;inset:0;pointer-events:none}
 .spark i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:var(--c);box-shadow:0 1px 1px rgba(0,0,0,.25)}
-.about2 .st1{position:absolute;left:34%;bottom:-90px;width:min(18vw,200px);transform:rotate(-8deg);filter:drop-shadow(2px 6px 5px rgba(40,20,0,.4));pointer-events:none}
+.about2 .xp{margin:clamp(36px,6vh,64px) 0 0;text-align:center;font:400 clamp(26px,2.6vw,40px)/1.5 var(--hand);color:#fff;transform:rotate(-4deg);text-shadow:0 2px 6px rgba(40,20,0,.5)}
 .timeline{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px;margin:clamp(110px,14vh,150px) 0 0;padding:0;list-style:none}
 .timeline li{padding:8px 13px 10px;background:var(--paper);clip-path:var(--torn);transform:rotate(var(--r,0deg));filter:drop-shadow(0 3px 3px rgba(40,20,0,.28))}
 .timeline b{display:block;font:15px/1 var(--type);color:var(--red)}
@@ -240,7 +240,7 @@ img{display:block;max-width:100%}
  .mid{grid-column:1/-1;order:-1;margin-bottom:30px}
  .col-r{padding-top:60px}
  .writeme{right:0}
- .about2 .st1{left:auto;right:0;bottom:-60px;width:140px}
+ .about2 .xp{margin-top:30px}
 }
 @media (max-width:560px){
  .about2{grid-template-columns:1fr}
@@ -254,24 +254,23 @@ img{display:block;max-width:100%}
  <div class="about2">
   <div class="spark" id="aboutSpark" aria-hidden="true"></div>
   <div class="col-l">
-   <figure class="bigshot shot-a"><i class="pin" style="--c:var(--red)" aria-hidden="true"></i><img src="img/about-badge.webp" alt="Heatherlee holding her Apple badge outside the office" loading="lazy"></figure>
-   <figure class="bigshot shot-c"><i class="tape2" style="left:12%" aria-hidden="true"></i><i class="tape2" style="right:10%;--tr:7deg" aria-hidden="true"></i><img src="img/about-mug.webp" alt="Heatherlee holding a Prima DS mug in front of the Aroris mission wall" loading="lazy"></figure>
+   <figure class="bigshot shot-a"><i class="tape2" style="left:calc(50% - 55px);--tr:-4deg" aria-hidden="true"></i><img src="img/about-badge.webp" alt="Heatherlee holding her Apple badge outside the office" loading="lazy"></figure>
+   <figure class="bigshot shot-c"><i class="tape2" style="left:calc(50% - 55px);--tr:3deg" aria-hidden="true"></i><img src="img/about-mug.webp" alt="Heatherlee holding a Prima DS mug in front of the Aroris mission wall" loading="lazy"></figure>
   </div>
   <div class="mid">
-   <div class="plate"><span class="hand">hello again,</span><b>ABOUT ME</b></div>
+   <div class="plate"><span class="hand">I’m Heatherlee</span><b>ABOUT ME</b></div>
    <div class="journal">
-    <svg class="clipsvg" viewBox="0 0 40 90" aria-hidden="true"><path d="M28 18 V70 a10 10 0 0 1 -20 0 V12 a7 7 0 0 1 14 0 V64" fill="none" stroke="#9aa0a8" stroke-width="3.2" stroke-linecap="round"/></svg>
     <h3>From enterprise product designer to 0→1 builder</h3>
     <p>In early 2025 I moved into the startup world to stretch my design skills and AI fluency and to build agentic experiences. I bring a deep background in B2B enterprise UX, a track record of driving design system adoption at scale, and a platform mindset.</p>
     <p>My style is intentional but not fixed. I work in ambiguity daily and hold a high bar for visual craft and systems thinking. I’m happiest turning complicated ideas into usable flows: <span class="hl">testing early, learning from feedback and data, and iterating quickly</span>, in tight partnership with founders, product and engineering.</p>
-    <p>Today I’m the founding, now principal, product designer at Aroris Health, designing end-to-end agentic workflows for clinicians across the US and running the Prima design system.</p>
+    <p>Today I’m the founding, now principal, product designer at Aroris Health, designing end-to-end agentic workflows for clinicians across the US.</p>
    </div>
+   <p class="xp">Experienced UX Professional</p>
   </div>
   <div class="col-r">
    <figure class="vid"><picture><source srcset="img/big-check-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/big-check.webp" alt="Heatherlee holding a giant $1,000 Rotary entrepreneurship award check, surrounded by doodled stars" loading="lazy" decoding="async"></picture></figure>
    <div class="writeme"><a href="#connect">write me<svg viewBox="0 0 60 46" aria-hidden="true"><path d="M50 2 C 30 6, 20 18, 18 40 M8 30 L18 42 L28 30" fill="none" stroke="#1d1c1f" stroke-width="2.2" stroke-linecap="round"/></svg></a></div>
   </div>
-  <img class="st1" src="img/st-thinking.webp" alt="" aria-hidden="true">
  </div>
  <ul class="timeline" aria-label="Career timeline">
   <li style="--r:-2deg"><b>2012</b><span>Best Buy</span><small>UX mobile analyst</small></li>
