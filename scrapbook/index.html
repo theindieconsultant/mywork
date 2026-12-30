@@ -137,15 +137,19 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
   <i class="sheet" aria-hidden="true"></i><i class="pin a" aria-hidden="true"></i><i class="pin b" aria-hidden="true"></i>
   <span class="dymo" id="dymo">Hello, my name is…</span>
   <h1 class="name"><span id="nameInk">Heatherlee</span> <span class="last" id="lastInk">Nguyen</span></h1>
-  <svg class="arrow" viewBox="0 0 70 72" aria-hidden="true"><path d="M8 4 C 30 10, 40 30, 34 64 M22 52 L34 66 L46 50"/></svg>
-  <ul class="roles" id="roles">
-   <li style="--r:-1.5deg"><span class="r5">product design leader</span></li>
-   <li style="--r:2deg"><span class="r2">design <b>systems</b> that scale</span></li>
-   <li style="--r:-2deg"><span class="r3">agentic AI + human-in-the-loop</span></li>
-   <li style="--r:1.5deg"><span class="r4">researcher &amp; workshop facilitator</span></li>
-   <li style="--r:-1deg"><span class="r5">creative direction</span></li>
-   <li style="--r:2.5deg"><span class="r6">the indie consultant, since 2011</span></li>
-  </ul>
+  <p class="lede">Principal Product Designer at <b>Aroris Health</b>, designing agentic AI workflows for healthcare. Previously on <b>Apple</b>’s enterprise B2B team (via Bitovi) and Creative Director of <b>Optum</b>’s Netra design system.</p>
+  <div class="frame">
+   <span class="frame-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private portfolio <em>· case studies</em></span>
+   <form id="heroForm" novalidate autocomplete="off">
+    <label for="heroPw">Password</label>
+    <div class="pwrow">
+     <div class="pwbox"><input id="heroPw" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" required><button type="button" id="heroEye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+     <button class="send" id="heroGo" type="submit">Open →</button>
+    </div>
+    <p class="status" id="heroStatus" role="status"></p>
+   </form>
+   <p class="device-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Note: This is best experienced on a desktop.</p>
+  </div>
  </div>
  <img class="side" src="img/vl-learn.webp" alt="" aria-hidden="true">
  <div class="ticker" aria-label="Principal Product Designer, Design Systems, Agentic AI, UX Research, Workshop Facilitation, Creative Direction, Minneapolis–St. Paul"><div aria-hidden="true"><span>Principal Product Designer</span><i>✺</i><span>Design Systems</span><i>✺</i><span>Agentic AI</span><i>✺</i><span>UX Research</span><i>✺</i><span>Workshop Facilitation</span><i>✺</i><span>Creative Direction</span><i>✺</i><span>Minneapolis–St. Paul</span><i>✺</i><span>Principal Product Designer</span><i>✺</i><span>Design Systems</span><i>✺</i><span>Agentic AI</span><i>✺</i><span>UX Research</span><i>✺</i><span>Workshop Facilitation</span><i>✺</i><span>Creative Direction</span><i>✺</i><span>Minneapolis–St. Paul</span><i>✺</i></div></div>
@@ -448,6 +452,21 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
 .navend{margin-left:auto}
 .name #nameInk,.name .last{display:block}
 .name .last{margin:-.12em 0 0 .9em;font-size:.72em;line-height:1.1}
+/* name card: live-site intro + password frame, on notebook paper */
+.intro .lede{margin:22px 0 0 10px;max-width:52ch;font:clamp(15px,1.15vw,17px)/34px var(--body);color:var(--ink)}
+.intro .lede b{font-weight:700;background:linear-gradient(transparent 58%,var(--neon) 58% 92%,transparent 92%)}
+.frame{position:relative;margin:44px 0 0 10px;padding:16px 16px 12px;border:2px solid var(--ink);background:#fff;box-shadow:5px 5px 0 var(--ink);transform:rotate(-.6deg)}
+.frame-tag{position:absolute;left:-2px;bottom:calc(100% + 6px);display:inline-flex;align-items:center;gap:6px;font:15px/1 var(--type);color:var(--ink);white-space:nowrap}
+.frame-tag svg{width:14px;height:14px}.frame-tag em{font-style:normal;color:var(--ink2)}
+.frame form{display:grid;gap:8px}
+.frame label{font:13px var(--label);letter-spacing:.12em;text-transform:uppercase}
+.frame .pwrow{display:flex;flex-wrap:wrap;gap:10px}
+.frame .send{min-height:50px}
+.frame .status{font-size:18px}
+.device-note{margin:2px 0 0;display:flex;align-items:center;gap:7px;font:14px/1.3 var(--type);color:var(--ink2)}
+.device-note svg{width:15px;height:15px;flex:none}
+@media (min-width:821px){.cd{top:clamp(150px,20vh,200px);bottom:auto;right:clamp(40px,5.5vw,100px)}}
+@media (max-width:820px){.frame{margin-left:0}.intro .lede{margin-left:0}.frame .send{flex:1 0 100%}}
 </style>
 
 <script>
@@ -499,11 +518,11 @@ if (!reduce) {
  A($("dymo"),[{transform:"rotate(-2.5deg) scaleX(0)"},{transform:"rotate(-2.5deg) scaleX(1)"}],{duration:520,delay:900,easing:"cubic-bezier(.2,.9,.3,1.2)"});
  A($("nameInk"),[{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)"}],{duration:1400,delay:1250,easing:"cubic-bezier(.5,0,.4,1)"});
  A($("lastInk"),[{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)"}],{duration:1000,delay:2400,easing:"cubic-bezier(.5,0,.4,1)"});
- A(document.querySelector(".arrow path"),[{strokeDashoffset:200},{strokeDashoffset:0}],{duration:700,delay:2450});
+ document.querySelectorAll(".intro .lede, .intro .frame").forEach((el,i)=>A(el,[{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:700,delay:2500+i*150,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"}));
  document.querySelectorAll(".roles li").forEach((li,i)=>{ const r = li.style.getPropertyValue("--r"); A(li,[{opacity:0,transform:`translateY(-14px) rotate(calc(${r} - 8deg))`},{opacity:1,transform:`rotate(${r})`}],{duration:460,delay:2700+i*130,easing:"cubic-bezier(.2,1.4,.4,1)"}); });
  document.querySelectorAll(".obj").forEach((o,i)=>done(A(o,[{opacity:0,transform:"translateY(-40px) rotate(25deg)"},{opacity:1,transform:`rotate(${getComputedStyle(o).getPropertyValue("--r")})`}],{duration:700,delay:3300+i*150,easing:"cubic-bezier(.2,1.4,.4,1)"})));
 } else {
- $("nameInk").style.clipPath = "none"; $("lastInk").style.clipPath = "none"; document.querySelector(".arrow path").style.strokeDashoffset = 0;
+ $("nameInk").style.clipPath = "none"; $("lastInk").style.clipPath = "none";
  document.querySelectorAll(".roles li").forEach(li=>li.style.opacity=1);
 }
 
@@ -547,10 +566,11 @@ form.addEventListener("submit", async e => {
 {
  const DECK_URL = "https://theindieconsultant.github.io/mywork/";
  const V = { salt: "wfLrox8jafw7qUvBWKA16g==", iter: 310000, hash: "a+g64Yajq+gj2AVyV+O59RiMIaf0WflY7WSOhkHYCKs=" };
- const pw = $("workPw"), st = $("workStatus"), go = $("workGo"), eye = $("workEye");
- eye.addEventListener("click", () => { const on = !pw.classList.contains("show"); pw.classList.toggle("show", on); eye.setAttribute("aria-pressed", on); eye.setAttribute("aria-label", on ? "Hide password" : "Show password"); });
  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
- $("workForm").addEventListener("submit", async e => {
+ const wire = (n) => {
+ const pw = $(n + "Pw"), st = $(n + "Status"), go = $(n + "Go"), eye = $(n + "Eye");
+ eye.addEventListener("click", () => { const on = !pw.classList.contains("show"); pw.classList.toggle("show", on); eye.setAttribute("aria-pressed", on); eye.setAttribute("aria-label", on ? "Hide password" : "Show password"); });
+ $(n + "Form").addEventListener("submit", async e => {
   e.preventDefault(); st.className = "status";
   const v = pw.value.trim();
   if (!v) { st.textContent = "Enter the password you were sent."; st.classList.add("err"); pw.focus(); return; }
@@ -561,11 +581,13 @@ form.addEventListener("submit", async e => {
    const ok = btoa(String.fromCharCode(...bits)) === V.hash;
    if (!ok) { st.textContent = "That password didn’t open the slide show. Check it and try again."; st.classList.add("err"); go.disabled = false; return; }
    const url = DECK_URL + "#k=" + encodeURIComponent(btoa(unescape(encodeURIComponent(v))));
-   st.innerHTML = "Opening the slide show… <a id=\"workLink\">open it now</a>"; $("workLink").href = url;
+   st.innerHTML = "Opening the slide show… <a id=\"" + n + "Link\">open it now</a>"; $(n + "Link").href = url;
    pw.value = "";
    location.href = url;
   } catch (err) { st.textContent = "Couldn’t check the password here. Refresh and try again."; st.classList.add("err"); go.disabled = false; }
  });
+ };
+ wire("work"); wire("hero");
 }
 /* the neon bar and the menu stay on top while scrolling */
 {
