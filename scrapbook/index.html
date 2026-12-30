@@ -200,8 +200,10 @@ img{display:block;max-width:100%}
 .col-r{display:grid;gap:30px;padding-top:40px}
 .shot-a{--r:-6deg;width:132%;margin-left:-8%}
 .shot-c{--r:4deg;width:118%;margin:-10px 0 0 -4%}
-.vid{--r:3deg;width:112%;margin-left:-12%;background:#111}
-.vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+/* the big-check animation: cut out on a clear background with a soft shadow that fades into the cork;
+   the check's left edge and the nearest star slide over the page */
+.vid{position:relative;z-index:4;margin:70px 0 0 -22%;width:151%;pointer-events:none}
+.vid img{display:block;width:100%;height:auto}
 .sticker2{position:relative;width:72%;margin:0;transform:rotate(var(--r));filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(6px 10px 8px rgba(40,20,0,.45));transition:transform .45s cubic-bezier(.2,.8,.2,1.6)}
 .sticker2 img{display:block;width:100%;height:auto;border-radius:18px}
 .sticker2:hover{transform:rotate(0) scale(1.06)}
@@ -233,7 +235,8 @@ img{display:block;max-width:100%}
 #about .title{display:none}
 @media (max-width:980px){
  .about2{grid-template-columns:1fr 1fr}
- .shot-a,.shot-c,.vid{width:100%;margin-left:0}
+ .shot-a,.shot-c{width:100%;margin-left:0}
+ .vid{width:120%;margin:30px 0 0 -10%}
  .mid{grid-column:1/-1;order:-1;margin-bottom:30px}
  .col-r{padding-top:60px}
  .writeme{right:0}
@@ -265,7 +268,7 @@ img{display:block;max-width:100%}
    </div>
   </div>
   <div class="col-r">
-   <figure class="bigshot vid"><i class="pin" style="--c:var(--yellow)" aria-hidden="true"></i><video id="checkVid" src="img/big-check.mp4" poster="img/big-check-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Animated photo: Heatherlee holding a giant $1,000 Rotary entrepreneurship award check, surrounded by doodled stars"></video></figure>
+   <figure class="vid"><picture><source srcset="img/big-check-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/big-check.webp" alt="Heatherlee holding a giant $1,000 Rotary entrepreneurship award check, surrounded by doodled stars" loading="lazy" decoding="async"></picture></figure>
    <div class="writeme"><a href="#connect">write me<svg viewBox="0 0 60 46" aria-hidden="true"><path d="M50 2 C 30 6, 20 18, 18 40 M8 30 L18 42 L28 30" fill="none" stroke="#1d1c1f" stroke-width="2.2" stroke-linecap="round"/></svg></a></div>
   </div>
   <img class="st1" src="img/st-thinking.webp" alt="" aria-hidden="true">
@@ -518,8 +521,6 @@ form.addEventListener("submit", async e => {
 });
 
 
-/* the big-check animation stays still for people who prefer less motion */
-if (reduce) { const v = $("checkVid"); v.removeAttribute("autoplay"); v.pause(); }
 /* gold + neon sprinkles in the About spread */
 { const sp = $("aboutSpark"); if (sp) { let h = ""; for (let i = 0; i < 26; i++) h += `<i style="left:${(28+Math.random()*44).toFixed(1)}%;top:${(Math.random()*30).toFixed(1)}%;--s:${(3+Math.random()*7).toFixed(1)}px;--c:${i%3?'#c99a3c':'var(--neon)'}"></i>`; sp.innerHTML = h; } }
 
