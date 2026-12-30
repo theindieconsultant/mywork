@@ -35,22 +35,30 @@ img{display:block;max-width:100%}
 .logo{position:relative;padding:8px 20px 10px;background:var(--paper);clip-path:var(--torn);font:clamp(20px,2vw,28px)/1.3 var(--hand);text-decoration:none;white-space:nowrap;transform:rotate(2deg)}
 .stamp{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--paper);border:2px dashed var(--ink2);font:700 15px/1 var(--body);text-decoration:none;transform:rotate(10deg);box-shadow:2px 4px 4px rgba(40,20,0,.3)}
 .stamp:hover,.stamp:focus-visible{background:var(--neon);border-style:solid}
-@media (max-width:820px){.navwrap{display:none}.nav{padding-top:16px}}
+.navend{display:flex;align-items:center;gap:14px}
+.mm{display:inline-flex;align-items:center;gap:4px;padding:9px 16px 10px;background:#2f4bff;color:#fbfaf6;font:700 16px/1 var(--body);text-decoration:none;border-radius:12px;border:2px solid #fbfaf6;box-shadow:3px 3px 0 var(--neon);transform:rotate(-3deg);transition:transform .2s,box-shadow .2s}
+.mm span{color:var(--neon)}
+.mm:hover,.mm:focus-visible{transform:rotate(0) translate(-1px,-1px);box-shadow:5px 5px 0 var(--neon)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:1100px){.nav{flex-wrap:wrap}.navwrap{order:3;width:100%}.navstrip{display:inline-flex}}
+@media (max-width:820px){.nav{padding-top:16px;gap:12px}.logo{font-size:19px}.navstrip{font-size:14px;gap:4px 14px;padding:10px 18px 11px}.mm{font-size:14px;padding:8px 12px}.stamp{width:40px;height:40px}}
 </style>
 <header class="hero" id="top">
  <nav class="nav" aria-label="Main">
   <div class="navwrap"><i class="pin" aria-hidden="true"></i>
    <ul class="navstrip">
     <li><a href="#top">home</a></li>
-    <li><a href="https://theindieconsultant.github.io/mywork/">work</a></li>
-    <li><a href="#welcome">methods</a></li>
-    <li><a href="https://theindieconsultant.github.io/moveme/">move ♥ me</a></li>
-    <li><a href="https://theindieconsultant.github.io/myrecords/">records</a></li>
-    <li><a href="#write">connect</a></li>
+    <li><a href="#about">about me</a></li>
+    <li><a href="#methods">methods</a></li>
+    <li><a href="https://theindieconsultant.github.io/mywork/">slide show (my work)</a></li>
+    <li><a href="#connect">connect</a></li>
    </ul>
   </div>
   <a class="logo" href="#top">Heatherlee Nguyen</a>
-  <a class="stamp" href="https://www.linkedin.com/in/heatherleenguyen/" aria-label="LinkedIn">in</a>
+  <div class="navend">
+   <a class="stamp" href="https://www.linkedin.com/in/heatherleenguyen/" aria-label="LinkedIn">in</a>
+   <a class="mm" href="https://theindieconsultant.github.io/moveme/">move <span aria-hidden="true">♥</span><span class="sr">love</span> me</a>
+  </div>
  </nav>
 
 <style>
@@ -148,7 +156,7 @@ img{display:block;max-width:100%}
 </style>
  <a class="obj env" href="https://theindieconsultant.github.io/mywork/" aria-label="Open my work (password-protected deck)">
   <svg viewBox="0 0 160 110" aria-hidden="true"><rect x="2" y="12" width="156" height="96" rx="3" fill="#f4ecd9" stroke="#b9a782"/><path d="M2 108 L80 58 L158 108" fill="none" stroke="#c9b892" stroke-width="1.5"/><path class="flap" d="M2 12 L80 66 L158 12 Z" fill="#ebe0c6" stroke="#b9a782"/><circle cx="80" cy="62" r="11" fill="#8b2e2a"/><circle cx="80" cy="62" r="6.5" fill="none" stroke="#5f1d1a" stroke-width="1.5"/></svg>
-  <span class="lbl">click to read my work</span>
+  <span class="lbl">open the slide show</span>
  </a>
  <a class="obj cd" href="https://theindieconsultant.github.io/myrecords/" aria-label="Open my records shelf">
   <svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="sh" cx="35%" cy="30%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#cfe9f5"/><stop offset=".6" stop-color="#f3d6f0"/><stop offset=".8" stop-color="#e8f5c8"/><stop offset="1" stop-color="#bdbdc8"/></radialGradient></defs><circle cx="60" cy="60" r="58" fill="url(#sh)" stroke="#9a9aa6"/><circle cx="60" cy="60" r="20" fill="#d5f53c" stroke="#9a9aa6"/><circle cx="60" cy="60" r="7" fill="#c8965f" stroke="#9a9aa6"/><path d="M20 40 A46 46 0 0 1 48 16" stroke="#fff" stroke-width="5" fill="none" opacity=".7" stroke-linecap="round"/></svg>
@@ -158,33 +166,139 @@ img{display:block;max-width:100%}
   <svg class="mring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="mc" d="M100 100 m-82 0 a82 82 0 1 1 164 0 a82 82 0 1 1 -164 0"/></defs><text textLength="505" lengthAdjust="spacing"><textPath href="#mc" textLength="505" lengthAdjust="spacing">try my prototype ✺ move ♥ me ✺ </textPath></text></svg>
   <img src="img/monie.webp" alt="" width="108" height="108">
  </a>
- <a class="obj pencil" id="write" href="mailto:heatherlee.ux@gmail.com" aria-label="Email heatherlee.ux@gmail.com">
+ <a class="obj pencil" href="#connect" aria-label="Write me a note">
   <svg viewBox="0 0 210 30" aria-hidden="true"><path d="M2 15 L30 4 L30 26 Z" fill="#e9c99a"/><path d="M2 15 L11 11.5 L11 18.5 Z" fill="#2a2a2a"/><rect x="30" y="4" width="150" height="22" fill="#e9b32e"/><rect x="30" y="4" width="150" height="7" fill="#f2c64e"/><rect x="180" y="3" width="12" height="24" fill="#b8b8be"/><rect x="192" y="4" width="16" height="22" rx="3" fill="#f08a9c"/></svg>
   <span class="lbl">write me</span>
  </a>
 </header>
 
 <style>
-/* ---------- a first look below the hero: one pinned paper ---------- */
-.welcome{position:relative;padding:clamp(60px,9vh,110px) clamp(16px,5vw,80px) clamp(90px,12vh,150px)}
-.welcome .paper{position:relative;max-width:760px;padding:clamp(30px,4vw,54px);background:var(--paper);clip-path:polygon(1% 2%,99% 0,100% 50%,98% 99%,50% 100%,2% 98%,0 50%);transform:rotate(-1deg);filter:drop-shadow(0 10px 10px rgba(40,20,0,.35))}
-.welcome .pin{left:50%;top:-10px;--c:var(--blue)}
-.welcome h2{margin:0;font:400 clamp(48px,7vw,100px)/1.1 var(--hand);transform:rotate(-3deg)}
-.welcome p{max-width:58ch;margin:22px 0 0;font-size:clamp(17px,1.4vw,20px);color:var(--ink2)}
-.welcome .soon{display:inline-block;margin-top:24px;padding:6px 12px;background:var(--neon);font:15px var(--type);transform:rotate(-1.5deg)}
-.welcome small{display:block;margin-top:24px;font:13px var(--type);color:var(--ink2)}
-.welcome .st{position:absolute;right:clamp(10px,6vw,120px);top:clamp(40px,8vh,90px);width:min(28vw,320px);transform:rotate(5deg);filter:drop-shadow(2px 6px 5px rgba(40,20,0,.4))}
-@media (max-width:820px){.welcome .st{position:relative;right:auto;top:auto;width:70%;margin:40px auto 0}}
+/* ---------- shared bits for the scrolls below the hero ---------- */
+.scroll-sec{position:relative;padding:clamp(70px,11vh,130px) clamp(16px,5vw,80px);max-width:1360px;margin:0 auto;scroll-margin-top:10px}
+.title{position:relative;display:inline-block;margin:0 0 clamp(26px,4vh,44px);padding:10px 26px 14px;background:var(--paper);clip-path:var(--torn);font:400 clamp(36px,5vw,64px)/1.2 var(--hand);transform:rotate(-2deg);filter:drop-shadow(0 4px 4px rgba(40,20,0,.3))}
+.page{position:relative;background:var(--paper);padding:clamp(26px,3.5vw,46px);clip-path:polygon(1% 2%,99% 0,100% 50%,98% 99%,50% 100%,2% 98%,0 50%);filter:drop-shadow(0 10px 10px rgba(40,20,0,.35))}
+.page p{margin:0 0 14px;max-width:60ch;font-size:clamp(16px,1.25vw,18px);color:var(--ink2)}
+.page p:last-child{margin-bottom:0}
+.hl{background:linear-gradient(transparent 55%,var(--neon) 55% 92%,transparent 92%)}
+.sticker{position:absolute;filter:drop-shadow(2px 6px 5px rgba(40,20,0,.4));pointer-events:none}
+.polaroid{position:relative;margin:0;padding:10px 10px 40px;background:var(--paper);transform:rotate(var(--r,0deg));filter:drop-shadow(0 8px 8px rgba(40,20,0,.35));transition:transform .4s cubic-bezier(.2,.8,.2,1.4)}
+.polaroid:hover{transform:rotate(0deg) scale(1.04)}
+.polaroid img{width:100%;height:auto}
+.polaroid figcaption{position:absolute;left:12px;right:12px;bottom:10px;font:700 18px/1 var(--note);text-align:center}
+.polaroid .pin{left:calc(50% - 11px);top:-8px}
 </style>
-<section class="welcome" id="welcome">
- <div class="paper"><i class="pin" aria-hidden="true"></i>
-  <h2>Welcome</h2>
-  <p>I’m a multi-faceted product design leader based in Minneapolis–St. Paul. I design systems, agentic AI workflows and B2B platforms, and I run the research and workshops that decide what gets built.</p>
-  <span class="soon">methods, testimonials and FAQs are coming next</span>
-  <small>Scrapbook test page · hero, first draft</small>
+
+<style>
+/* ---------- about me ---------- */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(30px,5vw,80px);align-items:start}
+.about .page{transform:rotate(-.8deg)}
+.about .page .pin{left:48%;top:-6px;--c:var(--blue)}
+.about h3{margin:0 0 12px;font:clamp(22px,2vw,28px)/1.15 var(--label)}
+.pics{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:20px}
+.pics .polaroid:nth-child(2){margin-top:60px}
+.timeline{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 10px;margin:clamp(30px,5vh,50px) 0 0;padding:0;list-style:none}
+.timeline li{padding:8px 13px 10px;background:var(--paper);clip-path:var(--torn);transform:rotate(var(--r,0deg));filter:drop-shadow(0 3px 3px rgba(40,20,0,.28))}
+.timeline b{display:block;font:15px/1 var(--type);color:var(--red)}
+.timeline span{display:block;margin-top:5px;font:15px/1.2 var(--label)}
+.timeline small{display:block;margin-top:3px;font:14px/1.2 var(--body);color:var(--ink2)}
+.about .st1{right:clamp(16px,6vw,110px);top:clamp(40px,7vh,90px);width:min(24vw,250px);transform:rotate(6deg)}
+@media (max-width:820px){.about{grid-template-columns:1fr}.about .st1{position:relative;right:auto;bottom:auto;width:70%;margin:30px auto 0;display:block}}
+</style>
+<section class="scroll-sec" id="about">
+ <h2 class="title">About me</h2>
+ <div class="about">
+  <div class="page"><i class="pin" aria-hidden="true"></i>
+   <h3>From enterprise product designer to 0→1 builder</h3>
+   <p>In early 2025 I moved into the startup world to stretch my design skills and AI fluency and to build agentic experiences. I bring a deep background in B2B enterprise UX, a track record of driving design system adoption at scale, and a platform mindset.</p>
+   <p>My style is intentional but not fixed. I work in ambiguity daily and hold a high bar for visual craft and systems thinking. I’m happiest turning complicated ideas into usable flows: <span class="hl">testing early, learning from feedback and data, and iterating quickly</span>, in tight partnership with founders, product and engineering.</p>
+   <p>Today I’m the founding, now principal, product designer at Aroris Health, designing end-to-end agentic workflows for clinicians across the US and running the Prima design system.</p>
+  </div>
+  <div class="pics">
+   <figure class="polaroid" style="--r:-4deg"><i class="pin" style="--c:var(--red)" aria-hidden="true"></i><img src="img/booth.webp" alt="Heatherlee at the Calabrio UX booth with a feedback board" loading="lazy"><figcaption>listening at Calabrio</figcaption></figure>
+   <figure class="polaroid" style="--r:5deg"><i class="pin" style="--c:var(--yellow)" aria-hidden="true"></i><img src="img/rotary.webp" alt="Heatherlee holding a $1,000 Rotary entrepreneurship award check" loading="lazy"><figcaption>pitch winner, fall 2025</figcaption></figure>
+  </div>
+  <ul class="timeline" aria-label="Career timeline">
+   <li style="--r:-2deg"><b>2012</b><span>Best Buy</span><small>UX mobile analyst</small></li>
+   <li style="--r:1.5deg"><b>2014</b><span>Mayo Clinic, Securian, General Mills</span><small>Lead UX designer</small></li>
+   <li style="--r:-1deg"><b>2017</b><span>Optum</span><small>Senior UX designer</small></li>
+   <li style="--r:2deg"><b>2019</b><span>Optum</span><small>Creative director, Netra design system</small></li>
+   <li style="--r:-2.5deg"><b>2020</b><span>Black Designers Ignite</span><small>Founder</small></li>
+   <li style="--r:1deg"><b>2022</b><span>Apple (via Bitovi)</span><small>Senior product designer</small></li>
+   <li style="--r:-1.5deg"><b>2025</b><span>Aroris Health</span><small>Founding → principal product designer</small></li>
+  </ul>
  </div>
- <img class="st" src="img/st-journey.webp" alt="Journey mapping sticker">
+ <img class="sticker st1" src="img/st-thinking.webp" alt="" aria-hidden="true">
 </section>
+
+<style>
+/* ---------- methods: index cards, each with a sticker ---------- */
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(34px,4vw,60px) clamp(24px,3vw,44px);margin:0;padding:0;list-style:none}
+.card{position:relative;min-height:260px;padding:clamp(22px,2vw,30px) clamp(20px,2vw,28px) 26px;background:repeating-linear-gradient(transparent 0 29px,rgba(48,96,170,.18) 29px 30px) 0 70px,var(--paper);transform:rotate(var(--r,0deg));filter:drop-shadow(0 8px 8px rgba(40,20,0,.35));transition:transform .4s cubic-bezier(.2,.8,.2,1.4)}
+.card::before{content:"";position:absolute;left:0;right:0;top:66px;height:2px;background:rgba(216,38,45,.4)}
+.card:hover{transform:rotate(0deg) translateY(-6px)}
+.card .pin{left:calc(50% - 11px);top:-8px}
+.card h3{margin:0 0 30px;font:clamp(19px,1.6vw,23px)/1.15 var(--label);padding-right:84px}
+.card p{margin:0;font:clamp(17px,1.35vw,20px)/30px var(--note);font-weight:500;color:var(--ink)}
+.card img{position:absolute;right:-18px;top:-26px;width:clamp(92px,8vw,124px);transform:rotate(var(--sr,8deg));filter:drop-shadow(2px 5px 4px rgba(40,20,0,.35));transition:transform .5s cubic-bezier(.2,.8,.2,1.6)}
+.card:hover img{transform:rotate(calc(var(--sr,8deg) * -1)) scale(1.08)}
+.methods-wrap{position:relative}
+.methods-wrap .vl{position:absolute;width:30px;filter:drop-shadow(1px 3px 3px rgba(40,20,0,.3))}
+.methods-wrap .vl.a{left:-44px;top:0}.methods-wrap .vl.b{right:-44px;top:30%}
+@media (max-width:1000px){.methods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.methods{grid-template-columns:1fr}.methods-wrap .vl{display:none}}
+</style>
+<section class="scroll-sec" id="methods">
+ <h2 class="title">Methods</h2>
+ <div class="methods-wrap">
+  <img class="vl a" src="img/vl-ia.webp" alt="" aria-hidden="true">
+  <img class="vl b" src="img/vl-collab.webp" alt="" aria-hidden="true">
+  <ul class="methods" id="methodList"></ul>
+ </div>
+</section>
+
+<style>
+/* ---------- connect: a simple note form ---------- */
+.connect{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:clamp(30px,5vw,70px);align-items:start}
+.connect .page .pin{left:20px;top:-6px;--c:var(--red)}
+.connect form{display:grid;gap:16px}
+.connect label{display:grid;gap:6px;font:15px var(--type)}
+.connect input,.connect textarea{width:100%;padding:12px 14px;border:0;border-bottom:2px solid var(--ink);background:rgba(255,255,255,.55);font:16px/1.5 var(--body);color:var(--ink);border-radius:0}
+.connect textarea{min-height:140px;resize:vertical;background:repeating-linear-gradient(transparent 0 27px,rgba(48,96,170,.2) 27px 28px),rgba(255,255,255,.55);line-height:28px}
+.connect input:focus,.connect textarea:focus{outline:2px solid var(--blue);outline-offset:2px}
+.send{justify-self:start;min-height:48px;padding:0 26px;border:2px solid var(--ink);background:var(--neon);color:var(--ink);font:18px var(--label);cursor:pointer;transform:rotate(-1.5deg);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.send:hover{transform:rotate(0) translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
+.send:disabled{opacity:.6;cursor:wait}
+.status{min-height:1.4em;margin:0;font:700 20px var(--note)}
+.status.err{color:var(--red)}
+.side-notes{position:relative;display:grid;gap:22px;padding-top:10px}
+.side-notes .lbl{display:inline-block;padding:8px 14px 10px;background:var(--paper);clip-path:var(--torn);font:16px var(--type);transform:rotate(var(--r,0deg));filter:drop-shadow(0 3px 3px rgba(40,20,0,.28));justify-self:start}
+.side-notes a{font-weight:700}
+.side-notes img{width:min(100%,320px);transform:rotate(-5deg);filter:drop-shadow(2px 6px 5px rgba(40,20,0,.4))}
+@media (max-width:820px){.connect{grid-template-columns:1fr}}
+.foot{padding:30px clamp(16px,5vw,80px) 50px;text-align:center;font:14px var(--type)}
+.foot span{display:inline-block;padding:8px 16px 10px;background:var(--paper);clip-path:var(--torn)}
+</style>
+<section class="scroll-sec" id="connect">
+ <h2 class="title">Let’s connect</h2>
+ <div class="connect">
+  <div class="page"><i class="pin" aria-hidden="true"></i>
+   <form id="noteForm" novalidate>
+    <label>Your name <input id="fName" name="name" autocomplete="name" required></label>
+    <label>Your email <input id="fEmail" name="email" type="email" autocomplete="email" required></label>
+    <label>Your note <textarea id="fNote" name="message" required placeholder="Tell me about your team and what you’re building."></textarea></label>
+    <button class="send" id="sendBtn" type="submit">Send my note</button>
+    <p class="status" id="status" role="status"></p>
+   </form>
+  </div>
+  <div class="side-notes">
+   <span class="lbl" style="--r:-2deg">or email me: <a href="mailto:heatherlee.ux@gmail.com">heatherlee.ux@gmail.com</a></span>
+   <span class="lbl" style="--r:1.5deg">or find me on <a href="https://www.linkedin.com/in/heatherleenguyen/">LinkedIn</a></span>
+   <img src="img/st-feedback.webp" alt="" aria-hidden="true">
+  </div>
+ </div>
+</section>
+<footer class="foot"><span>© 2026 Heatherlee Nguyen · the indie consultant · scrapbook test page</span></footer>
+
 
 <style>
 /* ---------- phones: the board on top, the notebook page below ---------- */
@@ -198,7 +312,7 @@ img{display:block;max-width:100%}
  .sheet{bottom:200px}
  .name{font-size:clamp(38px,12.5vw,58px)}
  .arrow{margin-left:40vw}
- .monie{top:70px;right:auto;left:6px;width:112px}
+ .monie{display:none}
  .env{right:auto;left:18px;bottom:30px;width:118px}
  .cd{right:22px;bottom:84px;width:90px}
  .pencil{right:120px;bottom:14px;width:140px}
@@ -262,6 +376,38 @@ if (!reduce) {
  $("nameInk").style.clipPath = "none"; document.querySelector(".arrow path").style.strokeDashoffset = 0;
  document.querySelectorAll(".roles li").forEach(li=>li.style.opacity=1);
 }
+
+
+/* methods: [title, note, sticker, sticker tilt, card tilt, pin color] */
+const METHODS = [
+ ["Design Systems Leadership","Prima at Aroris, Netra at Optum: color and type foundations, component libraries, tokens and the adoption work that makes them stick.","st-resize",10,-1.5,"var(--red)"],
+ ["User Research & Usability Testing","Discovery research, interviews, contextual inquiry and usability testing, from call centers at Target to Calabrio, Securian and AARP.","st-research",-8,1.5,"var(--blue)"],
+ ["Product Research & Strategy","Turning what we learn into direction: personas, journey maps, service flows and design thinking workshops with the people who decide.","st-thinking",6,-1,"var(--yellow)"],
+ ["Content Writing / Voice","Plain words inside the product: onboarding, empty states, errors and the voice that ties a brand’s screens together.","st-feedback",-6,2,"#f4f4f4"],
+ ["Agentic UI + AI-Enabled Experiences","End-to-end agentic workflows for clinicians at Aroris, with human-in-the-loop review, approvals and agents that show their work.","st-proto",9,-2,"var(--red)"],
+ ["Digital Branding & Marketing","Logos, characters, illustration and campaigns: Quest, Bitovi, Mayo Clinic Continuous Care and the #WeAreCalabrio wall.","st-journey",-7,1,"var(--blue)"],
+];
+$("methodList").innerHTML = METHODS.map(([t,n,img,sr,r,c])=>`<li class="card" style="--r:${r}deg;--sr:${sr}deg"><i class="pin" style="--c:${c}" aria-hidden="true"></i><h3>${t}</h3><p>${n}</p><img src="img/${img}.webp" alt="" aria-hidden="true" loading="lazy"></li>`).join("");
+
+/* connect: send the note by email (same service as the Deck Room comments) */
+const form = $("noteForm"), status = $("status"), sendBtn = $("sendBtn");
+form.addEventListener("submit", async e => {
+ e.preventDefault(); status.className = "status";
+ const name = $("fName").value.trim(), email = $("fEmail").value.trim(), note = $("fNote").value.trim();
+ if (!name || !note || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { status.textContent = "Add your name, a valid email and a note, then send."; status.classList.add("err"); return; }
+ sendBtn.disabled = true; status.textContent = "Sending…";
+ const fd = new FormData();
+ Object.entries({ access_key: "b2dfd716-47fa-441c-a398-9f88b500eca4", subject: "Someone wrote you from your scrapbook site", from_name: "Scrapbook site", name, email, message: note, page: location.href.split("#")[0] }).forEach(([k,v])=>fd.append(k,v));
+ const ctl = new AbortController(), t = setTimeout(()=>ctl.abort(), 12000);
+ try {
+  const r = await fetch("https://api.web3forms.com/submit", { method: "POST", body: fd, headers: { Accept: "application/json" }, signal: ctl.signal });
+  const j = await r.json().catch(()=>({}));
+  if (!r.ok || j.success === false) throw new Error(j.message || r.status);
+  status.textContent = "Sent! Thanks, I’ll write back soon."; form.reset();
+ } catch (err) {
+  status.textContent = "Your note didn’t send from here. Email me at heatherlee.ux@gmail.com instead."; status.classList.add("err");
+ } finally { clearTimeout(t); sendBtn.disabled = false; }
+});
 
 /* pointer and scroll pull the layers apart */
 const layers = [...document.querySelectorAll("[data-d]")].map(el=>({el,d:+el.dataset.d}));
