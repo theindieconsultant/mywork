@@ -6,7 +6,7 @@
 <title>Scrapbook Site</title>
 <meta name="claude:search" content="A corkboard scrapbook hero for a product designer's personal site: a die-cut photo pinned in front of work clippings, hand-drawn method stickers and torn paper labels, with a label-maker name tag, a handwritten name and her roles on torn strips. Pushpins, paper, a CD, an envelope and a pencil link to her deck, prototype, records and email. Collage portfolio, mood board, bulletin board landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:wght@400;500&family=Archivo+Black&family=Big+Shoulders+Stencil+Display:wght@800&family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Homemade+Apple&family=Permanent+Marker&family=Space+Mono:wght@700&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Big+Shoulders+Stencil+Display:wght@800&family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Homemade+Apple&family=Permanent+Marker&family=Space+Mono:wght@700&family=Special+Elite&display=swap">
 <style>
 /* Corkboard scrapbook. Cork + white paper + black ink, pins in red/blue/yellow/white, HLUX neon only as a highlighter. */
 :root{color-scheme:light;--cork:#c8965f;--paper:#fbfaf6;--paper2:#f1ede4;--ink:#1d1c1f;--ink2:#46424a;--neon:#d5f53c;--dymo:#245c57;--red:#d8262d;--blue:#1f5fc8;--yellow:#f2c21b;
@@ -137,28 +137,15 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
   <i class="sheet" aria-hidden="true"></i><i class="pin a" aria-hidden="true"></i><i class="pin b" aria-hidden="true"></i>
   <span class="dymo" id="dymo">Hello, my name is…</span>
   <h1 class="name"><span id="nameInk">Heatherlee</span> <span class="last" id="lastInk">Nguyen</span></h1>
-  <p class="kicker">Principal product designer · 15 yrs</p>
-  <h2 class="mega" aria-label="I design systems, AI agents, platforms and workflows that scale.">
-   <span class="ln" aria-hidden="true"><span style="--i:0">I design</span></span>
-   <span class="ln" aria-hidden="true" style="overflow:visible"><span style="--i:1"><span class="sel" id="sel"><span class="sel-box"><i></i><i></i><i></i><i></i></span><span class="sel-word" id="selWord">systems</span><span class="sel-dim" id="selDim">— × —</span></span></span></span>
-   <span class="ln" aria-hidden="true"><span style="--i:2" class="ghost">that scale.</span></span>
-  </h2>
-  <p class="lede">Principal Product Designer at <b>Aroris Health</b>, designing agentic AI workflows for healthcare. Previously on <b>Apple</b>’s enterprise B2B team (via Bitovi) and Creative Director of <b>Optum</b>’s Netra design system.</p>
-  <div class="g-card">
-   <i class="h4 a"></i><i class="h4 b"></i><i class="h4 c"></i><i class="h4 d"></i>
-   <span class="frame-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private portfolio <em>· case studies</em></span>
-   <form id="heroForm" novalidate autocomplete="off">
-    <label for="heroPw">Password</label>
-    <div class="gfield">
-     <div class="gpw"><input id="heroPw" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" required>
-      <button type="button" class="geye" id="heroEye" aria-pressed="false" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-     <button class="gopen" id="heroGo" type="submit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    </div>
-    <p class="gmsg" id="heroStatus" role="status"></p>
-   </form>
-   <p class="device-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Note: This is best experienced on a desktop.</p>
-  </div>
-  <ul class="chips" aria-label="Hire me for"><li>Design Systems</li><li>Agentic UX</li><li>B2B &amp; Enterprise SaaS</li><li>Design Leadership</li><li>Human-in-the-Loop AI</li><li>UX Research</li><li>Discovery Design</li><li>Rapid Prototyping</li><li>Workshop Facilitation</li><li>User Testing</li></ul>
+  <svg class="arrow" viewBox="0 0 70 72" aria-hidden="true"><path d="M8 4 C 30 10, 40 30, 34 64 M22 52 L34 66 L46 50"/></svg>
+  <ul class="roles" id="roles">
+   <li style="--r:-1.5deg"><span class="r5">product design leader</span></li>
+   <li style="--r:2deg"><span class="r2">design <b>systems</b> that scale</span></li>
+   <li style="--r:-2deg"><span class="r3">agentic AI + human-in-the-loop</span></li>
+   <li style="--r:1.5deg"><span class="r4">researcher &amp; workshop facilitator</span></li>
+   <li style="--r:-1deg"><span class="r5">creative direction</span></li>
+   <li style="--r:2.5deg"><span class="r6">the indie consultant, since 2011</span></li>
+  </ul>
  </div>
  <img class="side" src="img/vl-learn.webp" alt="" aria-hidden="true">
  <div class="ticker" aria-label="Principal Product Designer, Design Systems, Agentic AI, UX Research, Workshop Facilitation, Creative Direction, Minneapolis–St. Paul"><div aria-hidden="true"><span>Principal Product Designer</span><i>✺</i><span>Design Systems</span><i>✺</i><span>Agentic AI</span><i>✺</i><span>UX Research</span><i>✺</i><span>Workshop Facilitation</span><i>✺</i><span>Creative Direction</span><i>✺</i><span>Minneapolis–St. Paul</span><i>✺</i><span>Principal Product Designer</span><i>✺</i><span>Design Systems</span><i>✺</i><span>Agentic AI</span><i>✺</i><span>UX Research</span><i>✺</i><span>Workshop Facilitation</span><i>✺</i><span>Creative Direction</span><i>✺</i><span>Minneapolis–St. Paul</span><i>✺</i></div></div>
@@ -461,86 +448,6 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
 .navend{margin-left:auto}
 .name #nameInk,.name .last{display:block}
 .name .last{margin:-.12em 0 0 .9em;font-size:.72em;line-height:1.1}
-/* ===== dark-mode fusion: the cork goes dusky, a faint blueprint grid floats over it, and the intro becomes the live site's dark canvas ===== */
-:root{--room:#121419;--gink:#ebe8e1;--gink2:#b9b6ae;--gink3:#8d919d;--ghair:rgba(235,232,225,.1);--disp:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
-body{background:#2a2219 url(img/cork.webp) 0 0/512px;background-blend-mode:multiply;color-scheme:dark}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
- background:linear-gradient(rgba(235,232,225,.045) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(90deg,rgba(235,232,225,.045) 1px,transparent 1px) 0 0/96px 96px,radial-gradient(40% 36% at 72% 22%,rgba(213,245,60,.08),transparent 70%),radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(8,9,12,.45))}
-.hero{box-shadow:inset 0 0 160px rgba(0,0,0,.55)}
-.nav.stuck{background:rgba(16,18,23,.86);background-image:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--ghair),0 10px 24px rgba(0,0,0,.4)}
-.intro{width:min(45vw,640px);top:clamp(104px,14vh,150px)}
-.sheet{inset:-38px -30px -38px -36px;background:linear-gradient(rgba(235,232,225,.05) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(235,232,225,.05) 1px,transparent 1px) 0 0/24px 24px,#111318;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
-.sheet::before{left:auto;right:0;top:0;bottom:auto;width:auto;height:auto}
-.intro::before{content:"";position:absolute;z-index:3;left:50%;top:-54px;width:150px;height:34px;margin-left:-75px;background:rgba(235,232,225,.62);clip-path:polygon(3% 8%,97% 0,100% 50%,96% 100%,2% 92%,0 45%);transform:rotate(-3deg)}
-.intro .name{color:var(--gink);font-size:clamp(36px,3.6vw,58px);line-height:1.05;margin-top:10px}
-.intro .arrow{display:none}
-.kicker{margin:18px 0 10px;display:flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--neon)}
-.kicker::before{content:"";width:28px;height:1px;background:var(--neon)}
-.mega{position:relative;z-index:1;margin:0;font-family:var(--disp);font-weight:800;font-variation-settings:"wdth" 82,"opsz" 96;font-size:clamp(46px,4.7vw,80px);line-height:.88;letter-spacing:-.045em;color:var(--gink)}
-.mega .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
-.mega .ln>span{display:inline-block}
-.mega .ghost{color:transparent;-webkit-text-stroke:1.5px rgba(235,232,225,.55)}
-.sel{position:relative;display:inline-flex;vertical-align:top;color:#15171d;padding:0 .08em;margin:.04em 0;transition:width .55s cubic-bezier(.2,.8,.2,1)}
-.sel::before{content:"";position:absolute;inset:0;background:var(--neon);transform-origin:left;z-index:-1}
-.sel-box{position:absolute;inset:-5px;border:1.5px solid #8fb4ff;pointer-events:none}
-.sel-box i{position:absolute;width:9px;height:9px;background:#fff;border:1.5px solid #8fb4ff}
-.sel-box i:nth-child(1){left:-5px;top:-5px}.sel-box i:nth-child(2){right:-5px;top:-5px}.sel-box i:nth-child(3){left:-5px;bottom:-5px}.sel-box i:nth-child(4){right:-5px;bottom:-5px}
-.sel-dim{letter-spacing:0;font-variation-settings:normal;position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);font:500 10.5px/1 var(--mono);color:#fff;background:#3d6ff2;padding:3px 6px;border-radius:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.sel-word{flex:none;display:inline-block;white-space:nowrap;transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1),filter .35s}
-.sel-word.swap{opacity:0;transform:translateY(30%);filter:blur(6px)}
-.lede{margin:18px 0 0;max-width:54ch;font:clamp(15px,1.15vw,17px)/1.6 var(--body);color:var(--gink2)}
-.lede b{color:var(--gink);font-weight:700}
-.g-card{position:relative;margin-top:38px;padding:16px 16px 12px;border-radius:4px;border:1.5px solid rgba(213,245,60,.65);background:rgba(16,18,23,.9);box-shadow:0 30px 70px -30px rgba(0,0,0,.7),0 0 0 6px rgba(213,245,60,.05)}
-.g-card .h4{position:absolute;width:8px;height:8px;background:var(--room);border:1.5px solid var(--neon)}
-.g-card .h4.a{left:-5px;top:-5px}.g-card .h4.b{right:-5px;top:-5px}.g-card .h4.c{left:-5px;bottom:-5px}.g-card .h4.d{right:-5px;bottom:-5px}
-.frame-tag{position:absolute;left:-1.5px;bottom:calc(100% + 7px);display:inline-flex;align-items:center;gap:6px;font:500 11.5px/1 var(--mono);letter-spacing:.04em;color:var(--neon);white-space:nowrap}
-.frame-tag svg{width:12px;height:12px}.frame-tag em{font-style:normal;color:var(--gink3)}
-.g-card label{display:block;margin-bottom:8px;font:500 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gink2)}
-.gfield{display:flex;gap:8px}
-.gpw{position:relative;flex:1;min-width:0;display:flex}
-.gpw input{flex:1;min-width:0;background:#0d0f13;border:1px solid rgba(235,232,225,.14);border-radius:3px;padding:13px 46px 13px 14px;font:15px/1 var(--mono);letter-spacing:.04em;color:var(--gink);-webkit-text-security:disc}
-.gpw input.show{-webkit-text-security:none}
-.gpw input:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 4px rgba(213,245,60,.14)}
-.geye{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;background:none;border:0;border-radius:4px;color:var(--gink3);cursor:pointer}
-.geye:hover,.geye[aria-pressed="true"]{color:var(--gink)}.geye svg{width:18px;height:18px}
-.gopen{display:inline-flex;align-items:center;gap:8px;padding:0 22px;border:0;border-radius:3px;background:var(--neon);color:#15171d;font:700 15px/1 var(--body);cursor:pointer;transition:transform .15s,box-shadow .25s}
-.gopen svg{width:16px;height:16px;transition:transform .25s cubic-bezier(.2,.8,.2,1.6)}
-.gopen:hover{box-shadow:0 10px 26px -8px rgba(213,245,60,.65);transform:translateY(-1px)}.gopen:hover svg{transform:translateX(4px)}
-.gopen:disabled{opacity:.6;cursor:progress}
-.gopen:focus-visible,.geye:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
-.gmsg{min-height:1.2em;margin:8px 0 4px;font:13px/1.4 var(--body);color:var(--gink3)}
-.gmsg.err{color:#ff8a7a}.gmsg a{color:var(--neon)}
-.device-note{margin:0;display:flex;align-items:center;gap:7px;font:12.5px/1.3 var(--body);color:var(--neon)}
-.device-note svg{width:14px;height:14px;flex:none}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 0;padding:0;list-style:none}
-.chips li{font:12.5px/1.2 var(--body);color:var(--gink2);border:1px solid var(--ghair);background:rgba(235,232,225,.03);border-radius:999px;padding:5px 11px;transition:transform .25s cubic-bezier(.2,.8,.2,1.6),border-color .2s,color .2s}
-.chips li:hover{transform:translateY(-3px) rotate(-2deg);border-color:rgba(213,245,60,.6);color:var(--gink)}
-@media (prefers-reduced-motion:no-preference){
- .mega .ln>span{animation:hl-rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(1.5s + var(--i,0)*.12s)}
- .sel::before{animation:hl-fill 1s cubic-bezier(.7,0,.2,1) 2s both}
- .sel-box,.sel-dim{animation:hl-fade .4s ease 2.7s both}
- .lede{animation:hl-up .9s cubic-bezier(.2,.8,.2,1) 2s both}
- .g-card{animation:hl-up .9s cubic-bezier(.2,.8,.2,1) 2.15s both}
- .chips{animation:hl-up .9s cubic-bezier(.2,.8,.2,1) 2.3s both}
- .kicker{animation:hl-fade .6s ease 1.4s both}
-}
-@keyframes hl-rise{from{transform:translateY(105%) rotate(4deg)}to{transform:none}}
-@keyframes hl-fill{from{transform:scaleX(0)}to{transform:none}}
-@keyframes hl-fade{from{opacity:0}to{opacity:1}}
-@keyframes hl-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.plate .hand,.writeme a{color:var(--gink)}
-.writeme path{stroke:var(--gink)}
-.intro .kicker{margin-top:24px}
-@media (min-width:821px){.cd{top:clamp(150px,20vh,200px);bottom:auto;right:clamp(40px,5.5vw,100px)}}
-@media (max-width:820px){
- .intro{width:auto;margin:60px 22px 0 26px;padding-bottom:250px}
- .intro::before{top:-46px}
- .sheet{inset:-30px -14px -20px -16px}
- .mega{font-size:clamp(42px,13vw,64px)}
- .sel-dim{display:none}
- .gfield{flex-wrap:wrap}.gopen{min-height:48px;justify-content:center;flex:1 0 100%}
- .kicker{font-size:11px;letter-spacing:.12em}
-}
 </style>
 
 <script>
@@ -640,58 +547,34 @@ form.addEventListener("submit", async e => {
 {
  const DECK_URL = "https://theindieconsultant.github.io/mywork/";
  const V = { salt: "wfLrox8jafw7qUvBWKA16g==", iter: 310000, hash: "a+g64Yajq+gj2AVyV+O59RiMIaf0WflY7WSOhkHYCKs=" };
- const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
- const wire = (formId, pwId, goId, stId, eyeId, errClass, linkId) => {
- const pw = $(pwId), st = $(stId), go = $(goId), eye = $(eyeId), base = st.className;
+ const pw = $("workPw"), st = $("workStatus"), go = $("workGo"), eye = $("workEye");
  eye.addEventListener("click", () => { const on = !pw.classList.contains("show"); pw.classList.toggle("show", on); eye.setAttribute("aria-pressed", on); eye.setAttribute("aria-label", on ? "Hide password" : "Show password"); });
- $(formId).addEventListener("submit", async e => {
-  e.preventDefault(); st.className = base;
+ const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+ $("workForm").addEventListener("submit", async e => {
+  e.preventDefault(); st.className = "status";
   const v = pw.value.trim();
-  if (!v) { st.textContent = "Enter the password you were sent."; st.classList.add(errClass); pw.focus(); return; }
+  if (!v) { st.textContent = "Enter the password you were sent."; st.classList.add("err"); pw.focus(); return; }
   go.disabled = true; st.textContent = "Checking…";
   try {
    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(v), "PBKDF2", false, ["deriveBits"]);
    const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: b64(V.salt), iterations: V.iter }, key, 256));
    const ok = btoa(String.fromCharCode(...bits)) === V.hash;
-   if (!ok) { st.textContent = "That password didn’t open the slide show. Check it and try again."; st.classList.add(errClass); go.disabled = false; return; }
+   if (!ok) { st.textContent = "That password didn’t open the slide show. Check it and try again."; st.classList.add("err"); go.disabled = false; return; }
    const url = DECK_URL + "#k=" + encodeURIComponent(btoa(unescape(encodeURIComponent(v))));
-   st.innerHTML = "Opening the slide show… <a id=\"" + linkId + "\">open it now</a>"; $(linkId).href = url;
+   st.innerHTML = "Opening the slide show… <a id=\"workLink\">open it now</a>"; $("workLink").href = url;
    pw.value = "";
    location.href = url;
-  } catch (err) { st.textContent = "Couldn’t check the password here. Refresh and try again."; st.classList.add(errClass); go.disabled = false; }
+  } catch (err) { st.textContent = "Couldn’t check the password here. Refresh and try again."; st.classList.add("err"); go.disabled = false; }
  });
- };
- wire("workForm","workPw","workGo","workStatus","workEye","err","workLink");
- wire("heroForm","heroPw","heroGo","heroStatus","heroEye","err","heroLink");
-}
-/* "I design ___ that scale." — the rotating word sits in a design-tool selection box with live W × H */
-{
- const sel = $("sel"), word = $("selWord"), dim = $("selDim"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
- const words = ["systems", "AI agents", "platforms", "workflows"]; let wi = 0;
- const measure = () => { const r = word.getBoundingClientRect(); dim.textContent = Math.round(r.width) + " × " + Math.round(r.height); };
- const fit = () => { sel.style.width = ""; sel.style.width = (word.offsetWidth + parseFloat(getComputedStyle(sel).paddingLeft) * 2) + "px"; measure(); };
- if (document.fonts) document.fonts.ready.then(fit); setTimeout(fit, 60); addEventListener("resize", fit);
- if (!reduce) setInterval(() => {
-  if (document.hidden) return;
-  word.classList.add("swap");
-  setTimeout(() => {
-   wi = (wi + 1) % words.length; word.textContent = words[wi];
-   sel.style.width = (word.offsetWidth + parseFloat(getComputedStyle(sel).paddingLeft) * 2) + "px";
-   word.classList.remove("swap");
-   const t0 = performance.now(); const tick = n => { measure(); if (n - t0 < 600) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
-  }, 280);
- }, 2600);
 }
 /* the neon bar and the menu stay on top while scrolling */
 {
  const nav = document.querySelector(".nav"), root = document.documentElement;
  try { if (sessionStorage.getItem("hl-bar-closed")) root.classList.add("nobar"); } catch (_) {}
- const hero = document.querySelector(".hero"), intro = $("intro");
- const size = () => { root.style.setProperty("--navh", nav.offsetHeight + "px");
-  hero.style.minHeight = innerWidth > 820 ? (intro.offsetTop + intro.offsetHeight + 210) + "px" : ""; };
+ const size = () => root.style.setProperty("--navh", nav.offsetHeight + "px");
  size(); addEventListener("resize", size); if (document.fonts) document.fonts.ready.then(size);
  const stick = () => nav.classList.toggle("stuck", scrollY > 30);
- stick(); addEventListener("scroll", stick, { passive: true }); setTimeout(size, 400);
+ stick(); addEventListener("scroll", stick, { passive: true });
  $("barClose").addEventListener("click", () => { root.classList.add("nobar"); try { sessionStorage.setItem("hl-bar-closed", "1"); } catch (_) {} });
 }
 /* pointer and scroll pull the layers apart */
