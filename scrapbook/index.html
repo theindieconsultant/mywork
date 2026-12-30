@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrapbook Site</title>
+<meta name="claude:search" content="A corkboard scrapbook hero for a product designer's personal site: a die-cut photo pinned in front of work clippings, hand-drawn method stickers and torn paper labels, with a label-maker name tag, a handwritten name and her roles on torn strips. Pushpins, paper, a CD, an envelope and a pencil link to her deck, prototype, records and email. Collage portfolio, mood board, bulletin board landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Big+Shoulders+Stencil+Display:wght@800&family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Homemade+Apple&family=Space+Mono:wght@700&family=Special+Elite&display=swap">
+<style>
+/* Corkboard scrapbook. Cork + white paper + black ink, pins in red/blue/yellow/white, HLUX neon only as a highlighter. */
+:root{color-scheme:light;--cork:#c8965f;--paper:#fbfaf6;--paper2:#f1ede4;--ink:#1d1c1f;--ink2:#46424a;--neon:#d5f53c;--dymo:#245c57;--red:#d8262d;--blue:#1f5fc8;--yellow:#f2c21b;
+ --hand:"Homemade Apple",cursive;--note:"Caveat",cursive;--type:"Special Elite","Courier New",monospace;--label:"Archivo Black","Arial Black",sans-serif;--body:"DM Sans",system-ui,sans-serif;
+ --torn:polygon(0 6%,5% 0,11% 5%,18% 1%,26% 6%,34% 0,42% 5%,50% 1%,58% 6%,66% 0,74% 5%,82% 1%,90% 6%,96% 0,100% 5%,99% 50%,100% 94%,94% 100%,87% 95%,79% 100%,71% 94%,63% 99%,55% 94%,47% 100%,39% 95%,31% 100%,23% 94%,15% 99%,7% 94%,0 100%,1% 50%)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cork) url(img/cork.webp) 0 0/512px;color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+/* a pushpin: colored head with a highlight and a soft shadow on the cork */
+.pin{position:absolute;z-index:5;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.85) 0 14%,transparent 30%),radial-gradient(circle at 50% 50%,var(--c,var(--red)) 0 62%,color-mix(in srgb,var(--c,var(--red)) 70%,#000) 100%);box-shadow:3px 5px 4px rgba(40,20,0,.45);pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* ---------- hero frame + nav strip ---------- */
+.hero{position:relative;min-height:max(740px,100svh);overflow:hidden;isolation:isolate;box-shadow:inset 0 0 120px rgba(70,35,5,.35)}
+.nav{position:relative;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px clamp(16px,3.5vw,52px) 0}
+.navstrip{position:relative;display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:12px 26px 13px;list-style:none;background:var(--paper);clip-path:var(--torn);font:15px/1 var(--type);transform:rotate(-1deg);filter:drop-shadow(0 3px 3px rgba(40,20,0,.25))}
+.navwrap{position:relative}
+.navwrap .pin{left:-6px;top:-4px;--c:var(--red)}
+.navstrip a{text-decoration:none;padding:4px 0;background:linear-gradient(var(--neon),var(--neon)) 0 85%/0 45% no-repeat;transition:background-size .3s}
+.navstrip a:hover,.navstrip a:focus-visible{background-size:100% 45%}
+.logo{position:relative;padding:8px 20px 10px;background:var(--paper);clip-path:var(--torn);font:clamp(20px,2vw,28px)/1.3 var(--hand);text-decoration:none;white-space:nowrap;transform:rotate(2deg)}
+.stamp{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--paper);border:2px dashed var(--ink2);font:700 15px/1 var(--body);text-decoration:none;transform:rotate(10deg);box-shadow:2px 4px 4px rgba(40,20,0,.3)}
+.stamp:hover,.stamp:focus-visible{background:var(--neon);border-style:solid}
+@media (max-width:820px){.navwrap{display:none}.nav{padding-top:16px}}
+</style>
+<header class="hero" id="top">
+ <nav class="nav" aria-label="Main">
+  <div class="navwrap"><i class="pin" aria-hidden="true"></i>
+   <ul class="navstrip">
+    <li><a href="#top">home</a></li>
+    <li><a href="https://theindieconsultant.github.io/mywork/">work</a></li>
+    <li><a href="#welcome">methods</a></li>
+    <li><a href="https://theindieconsultant.github.io/moveme/">move ♥ me</a></li>
+    <li><a href="https://theindieconsultant.github.io/myrecords/">records</a></li>
+    <li><a href="#write">connect</a></li>
+   </ul>
+  </div>
+  <a class="logo" href="#top">Heatherlee Nguyen</a>
+  <a class="stamp" href="https://www.linkedin.com/in/heatherleenguyen/" aria-label="LinkedIn">in</a>
+ </nav>
+
+<style>
+/* ---------- left: pinned work prints, method stickers, torn labels, and me ---------- */
+.board{position:absolute;left:0;top:clamp(96px,13vh,130px);bottom:0;width:min(60vw,900px)}
+.clip{position:absolute;margin:0;transform:rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.2,.8,.2,1.4);outline:none}
+.clip .ph{padding:7px;background:var(--paper);clip-path:var(--torn);filter:drop-shadow(0 6px 6px rgba(40,20,0,.35))}
+.clip.sticker .ph{padding:0;background:none;clip-path:none;filter:drop-shadow(2px 6px 5px rgba(40,20,0,.4))}
+.clip img{width:100%;height:auto}
+.clip.bw img{filter:grayscale(1) contrast(1.06)}
+.clip .pin{left:calc(50% - 11px);top:-6px}
+.clip figcaption{position:absolute;z-index:6;left:8px;bottom:-12px;max-width:92%;padding:4px 9px 5px;background:var(--paper);clip-path:var(--torn);font:700 15px/1.15 var(--note);transform:rotate(-2deg) translateY(4px);opacity:0;transition:opacity .2s,transform .25s;pointer-events:none}
+.clip:hover,.clip:focus-visible{z-index:12;transform:rotate(0deg) scale(1.07)}
+.clip:hover img{filter:none}
+.clip:hover figcaption,.clip:focus-visible figcaption{opacity:1;transform:rotate(-2deg) translateY(0)}
+.tag{position:absolute;z-index:7;padding:6px 14px 8px;background:var(--paper);clip-path:var(--torn);font:clamp(15px,1.5vw,23px)/1 var(--label);letter-spacing:-.01em;transform:rotate(var(--r,0deg));filter:drop-shadow(0 3px 3px rgba(40,20,0,.3))}
+.tag.dark{background:#6f6f72;color:#111}
+.me{position:absolute;z-index:12;left:clamp(30px,8vw,150px);bottom:0;height:min(80%,calc(100svh - 150px));width:auto;pointer-events:none;
+ filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(10px 14px 10px rgba(40,20,0,.45))}
+.mepin{z-index:13;--c:var(--yellow)}
+</style>
+ <div class="board" id="board" aria-label="Pinboard of work clippings and method stickers"></div>
+ <img class="me" id="me" src="img/me.webp" alt="Heatherlee Nguyen, smiling, chin resting on her hand">
+ <i class="pin mepin" id="mepin" aria-hidden="true"></i>
+
+<style>
+/* ---------- right: a torn notebook page with the name tag, handwritten name and roles ---------- */
+.intro{position:absolute;z-index:14;right:clamp(16px,4.5vw,84px);top:clamp(120px,17vh,170px);width:min(40vw,570px)}
+.sheet{position:absolute;inset:-34px -26px -40px -40px;z-index:-1;background:repeating-linear-gradient(transparent 0 33px,rgba(48,96,170,.2) 33px 34px) 0 52px,var(--paper);clip-path:polygon(2% 1%,98% 0,100% 6%,99% 30%,100% 58%,98% 82%,99% 99%,70% 98%,45% 100%,20% 98%,1% 100%,0 72%,2% 46%,0 20%);transform:rotate(1.5deg);filter:drop-shadow(0 10px 10px rgba(40,20,0,.35))}
+.sheet::before{content:"";position:absolute;left:46px;top:0;bottom:0;width:2px;background:rgba(216,38,45,.35)}
+.intro > .pin.a{left:-24px;top:-30px;--c:var(--blue)}
+.intro > .pin.b{right:-12px;top:-26px;--c:var(--red)}
+.dymo{display:inline-block;padding:9px 18px 10px;background:linear-gradient(#2c6a64,var(--dymo));color:#f4f8f6;font:700 clamp(16px,1.6vw,24px)/1 "Space Mono",monospace;letter-spacing:.04em;text-shadow:0 1px 0 rgba(0,0,0,.35);border-radius:3px;box-shadow:0 3px 6px rgba(0,0,0,.22);transform:rotate(-2.5deg);transform-origin:left;clip-path:polygon(0 0,100% 0,98.5% 50%,100% 100%,0 100%,1.5% 50%)}
+.name{margin:12px 0 0;font:400 clamp(40px,5vw,76px)/1.15 var(--hand);transform:rotate(-3deg);white-space:nowrap}
+.name span{display:inline-block;clip-path:inset(0 100% 0 0)}
+.arrow{display:block;width:64px;height:66px;margin:-4px 0 0 clamp(110px,12vw,190px);overflow:visible}
+.arrow path{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200}
+.roles{display:flex;flex-wrap:wrap;gap:10px 10px;margin:4px 0 0 10px;padding:0;list-style:none}
+.roles li{transform:rotate(var(--r,0deg));opacity:0}
+.roles span{display:inline-block;padding:6px 12px 8px;background:#fff;clip-path:var(--torn);box-shadow:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.r1{font:clamp(22px,2.2vw,32px)/1 "Big Shoulders Stencil Display",sans-serif;letter-spacing:.05em}
+.r2{font:700 clamp(20px,2vw,28px)/1.1 var(--note)}
+.r2 b{background:linear-gradient(transparent 55%,var(--neon) 55% 92%,transparent 92%)}
+.r3{font:clamp(15px,1.3vw,19px)/1.2 var(--type)}
+.r4{font:clamp(15px,1.5vw,21px)/1.2 var(--hand)}
+.r5{font:clamp(18px,1.8vw,26px)/1 var(--label);letter-spacing:-.02em}
+.r6{font:clamp(14px,1.2vw,17px)/1.2 var(--type)}
+.ticker{position:absolute;z-index:11;left:-2%;right:-2%;bottom:clamp(64px,10vh,96px);height:46px;overflow:hidden;background:var(--paper);clip-path:var(--torn);transform:rotate(-1.4deg);filter:drop-shadow(0 4px 4px rgba(40,20,0,.3))}
+.ticker div{display:flex;width:max-content;height:100%;align-items:center;font:19px/1 var(--type);white-space:nowrap;animation:tick 42s linear infinite}
+.ticker span{padding:0 18px}
+.ticker i{font-style:normal;color:var(--red)}
+.ticker:hover div{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.side{position:absolute;z-index:8;right:clamp(6px,1.2vw,20px);bottom:8vh;width:30px}
+</style>
+ <div class="intro" id="intro">
+  <i class="sheet" aria-hidden="true"></i><i class="pin a" aria-hidden="true"></i><i class="pin b" aria-hidden="true"></i>
+  <span class="dymo" id="dymo">Hello, my name is…</span>
+  <h1 class="name"><span id="nameInk">Heatherlee</span></h1>
+  <svg class="arrow" viewBox="0 0 70 72" aria-hidden="true"><path d="M8 4 C 30 10, 40 30, 34 64 M22 52 L34 66 L46 50"/></svg>
+  <ul class="roles" id="roles">
+   <li style="--r:-1.5deg"><span class="r1">PRODUCT DESIGN LEADER</span></li>
+   <li style="--r:2deg"><span class="r2">design <b>systems</b> that scale</span></li>
+   <li style="--r:-2deg"><span class="r3">agentic AI + human-in-the-loop</span></li>
+   <li style="--r:1.5deg"><span class="r4">researcher &amp; workshop facilitator</span></li>
+   <li style="--r:-1deg"><span class="r5">creative direction</span></li>
+   <li style="--r:2.5deg"><span class="r6">the indie consultant, since 2011</span></li>
+  </ul>
+ </div>
+ <img class="side" src="img/vl-learn.webp" alt="" aria-hidden="true">
+ <div class="ticker" aria-label="Principal Product Designer, Design Systems, Agentic AI, UX Research, Workshop Facilitation, Creative Direction, Minneapolis–St. Paul"><div aria-hidden="true"><span>Principal Product Designer</span><i>✺</i><span>Design Systems</span><i>✺</i><span>Agentic AI</span><i>✺</i><span>UX Research</span><i>✺</i><span>Workshop Facilitation</span><i>✺</i><span>Creative Direction</span><i>✺</i><span>Minneapolis–St. Paul</span><i>✺</i><span>Principal Product Designer</span><i>✺</i><span>Design Systems</span><i>✺</i><span>Agentic AI</span><i>✺</i><span>UX Research</span><i>✺</i><span>Workshop Facilitation</span><i>✺</i><span>Creative Direction</span><i>✺</i><span>Minneapolis–St. Paul</span><i>✺</i></div></div>
+
+<style>
+/* ---------- little objects that are also links ---------- */
+.obj{position:absolute;z-index:16;display:block;text-decoration:none;transform:rotate(var(--r,0deg));transition:transform .4s cubic-bezier(.2,.8,.2,1.6);filter:drop-shadow(3px 6px 5px rgba(40,20,0,.4))}
+.obj:hover,.obj:focus-visible{transform:rotate(0deg) scale(1.08)}
+.obj:focus-visible{outline:2px dashed var(--ink);outline-offset:6px}
+.obj .lbl{position:absolute;white-space:nowrap;padding:3px 9px 5px;background:var(--paper);clip-path:var(--torn);font:700 clamp(16px,1.3vw,20px)/1 var(--note);color:var(--ink)}
+.env{right:clamp(150px,20vw,330px);bottom:clamp(16px,4vh,50px);width:clamp(120px,10.5vw,165px);--r:-8deg}
+.env .lbl{left:14%;top:calc(100% - 4px)}
+.env .flap{transform-origin:50% 12px;transition:transform .45s}
+.env:hover .flap,.env:focus-visible .flap{transform:scaleY(-1)}
+.cd{right:clamp(26px,4.5vw,76px);bottom:clamp(120px,22vh,220px);width:clamp(96px,8.5vw,128px);--r:10deg}
+.cd svg{transition:transform 1.2s}
+.cd:hover svg,.cd:focus-visible svg{transform:rotate(360deg)}
+.cd .lbl{left:-10px;top:calc(100% + 4px);transform:rotate(-4deg)}
+.monie{right:clamp(14px,2vw,40px);top:clamp(80px,11vh,120px);--r:-10deg}
+.monie img{border-radius:50%;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)}
+.monie{width:clamp(140px,11.5vw,172px)}.monie img{position:absolute;inset:18%;width:64%;height:64%}
+.mring{display:block;width:100%;height:auto;overflow:visible;animation:spin 16s linear infinite}
+.mring text{font:700 19px var(--note);font-size:21px;fill:var(--ink);paint-order:stroke;stroke:#fbfaf6;stroke-width:4px;stroke-linejoin:round;letter-spacing:.08em}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pencil{right:clamp(330px,38vw,620px);bottom:clamp(12px,3vh,38px);width:clamp(150px,14vw,210px);--r:-22deg}
+.pencil .lbl{left:6%;top:-34px;transform:rotate(18deg)}
+</style>
+ <a class="obj env" href="https://theindieconsultant.github.io/mywork/" aria-label="Open my work (password-protected deck)">
+  <svg viewBox="0 0 160 110" aria-hidden="true"><rect x="2" y="12" width="156" height="96" rx="3" fill="#f4ecd9" stroke="#b9a782"/><path d="M2 108 L80 58 L158 108" fill="none" stroke="#c9b892" stroke-width="1.5"/><path class="flap" d="M2 12 L80 66 L158 12 Z" fill="#ebe0c6" stroke="#b9a782"/><circle cx="80" cy="62" r="11" fill="#8b2e2a"/><circle cx="80" cy="62" r="6.5" fill="none" stroke="#5f1d1a" stroke-width="1.5"/></svg>
+  <span class="lbl">click to read my work</span>
+ </a>
+ <a class="obj cd" href="https://theindieconsultant.github.io/myrecords/" aria-label="Open my records shelf">
+  <svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="sh" cx="35%" cy="30%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#cfe9f5"/><stop offset=".6" stop-color="#f3d6f0"/><stop offset=".8" stop-color="#e8f5c8"/><stop offset="1" stop-color="#bdbdc8"/></radialGradient></defs><circle cx="60" cy="60" r="58" fill="url(#sh)" stroke="#9a9aa6"/><circle cx="60" cy="60" r="20" fill="#d5f53c" stroke="#9a9aa6"/><circle cx="60" cy="60" r="7" fill="#c8965f" stroke="#9a9aa6"/><path d="M20 40 A46 46 0 0 1 48 16" stroke="#fff" stroke-width="5" fill="none" opacity=".7" stroke-linecap="round"/></svg>
+  <span class="lbl">spin my records</span>
+ </a>
+ <a class="obj monie" href="https://theindieconsultant.github.io/moveme/" aria-label="Try my Move ♥ Me prototype">
+  <svg class="mring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="mc" d="M100 100 m-82 0 a82 82 0 1 1 164 0 a82 82 0 1 1 -164 0"/></defs><text textLength="505" lengthAdjust="spacing"><textPath href="#mc" textLength="505" lengthAdjust="spacing">try my prototype ✺ move ♥ me ✺ </textPath></text></svg>
+  <img src="img/monie.webp" alt="" width="108" height="108">
+ </a>
+ <a class="obj pencil" id="write" href="mailto:heatherlee.ux@gmail.com" aria-label="Email heatherlee.ux@gmail.com">
+  <svg viewBox="0 0 210 30" aria-hidden="true"><path d="M2 15 L30 4 L30 26 Z" fill="#e9c99a"/><path d="M2 15 L11 11.5 L11 18.5 Z" fill="#2a2a2a"/><rect x="30" y="4" width="150" height="22" fill="#e9b32e"/><rect x="30" y="4" width="150" height="7" fill="#f2c64e"/><rect x="180" y="3" width="12" height="24" fill="#b8b8be"/><rect x="192" y="4" width="16" height="22" rx="3" fill="#f08a9c"/></svg>
+  <span class="lbl">write me</span>
+ </a>
+</header>
+
+<style>
+/* ---------- a first look below the hero: one pinned paper ---------- */
+.welcome{position:relative;padding:clamp(60px,9vh,110px) clamp(16px,5vw,80px) clamp(90px,12vh,150px)}
+.welcome .paper{position:relative;max-width:760px;padding:clamp(30px,4vw,54px);background:var(--paper);clip-path:polygon(1% 2%,99% 0,100% 50%,98% 99%,50% 100%,2% 98%,0 50%);transform:rotate(-1deg);filter:drop-shadow(0 10px 10px rgba(40,20,0,.35))}
+.welcome .pin{left:50%;top:-10px;--c:var(--blue)}
+.welcome h2{margin:0;font:400 clamp(48px,7vw,100px)/1.1 var(--hand);transform:rotate(-3deg)}
+.welcome p{max-width:58ch;margin:22px 0 0;font-size:clamp(17px,1.4vw,20px);color:var(--ink2)}
+.welcome .soon{display:inline-block;margin-top:24px;padding:6px 12px;background:var(--neon);font:15px var(--type);transform:rotate(-1.5deg)}
+.welcome small{display:block;margin-top:24px;font:13px var(--type);color:var(--ink2)}
+.welcome .st{position:absolute;right:clamp(10px,6vw,120px);top:clamp(40px,8vh,90px);width:min(28vw,320px);transform:rotate(5deg);filter:drop-shadow(2px 6px 5px rgba(40,20,0,.4))}
+@media (max-width:820px){.welcome .st{position:relative;right:auto;top:auto;width:70%;margin:40px auto 0}}
+</style>
+<section class="welcome" id="welcome">
+ <div class="paper"><i class="pin" aria-hidden="true"></i>
+  <h2>Welcome</h2>
+  <p>I’m a multi-faceted product design leader based in Minneapolis–St. Paul. I design systems, agentic AI workflows and B2B platforms, and I run the research and workshops that decide what gets built.</p>
+  <span class="soon">methods, testimonials and FAQs are coming next</span>
+  <small>Scrapbook test page · hero, first draft</small>
+ </div>
+ <img class="st" src="img/st-journey.webp" alt="Journey mapping sticker">
+</section>
+
+<style>
+/* ---------- phones: the board on top, the notebook page below ---------- */
+@media (max-width:820px){
+ .hero{min-height:0}
+ .board{position:relative;top:auto;width:100%;height:122vw;margin-top:14px}
+ .me{left:auto;right:3vw;top:calc(90px + 14vw);bottom:auto;height:110vw}
+ .ticker{bottom:auto;top:calc(80px + 112vw);height:40px}
+ .ticker div{font-size:16px}
+ .intro{position:relative;right:auto;top:auto;width:auto;margin:54px 26px 0 30px;padding-bottom:250px}
+ .sheet{bottom:200px}
+ .name{font-size:clamp(38px,12.5vw,58px)}
+ .arrow{margin-left:40vw}
+ .monie{top:70px;right:auto;left:6px;width:112px}
+ .env{right:auto;left:18px;bottom:30px;width:118px}
+ .cd{right:22px;bottom:84px;width:90px}
+ .pencil{right:120px;bottom:14px;width:140px}
+ .side{display:none}
+ .tag{font-size:13px}
+}
+</style>
+
+<script>
+{
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const $ = id => document.getElementById(id);
+const PINS = ["var(--red)","var(--blue)","var(--yellow)","#f4f4f4"];
+
+/* the board: [image, x%, y%, width%, tilt, kind, caption]; kind "sticker" = HLUX die-cut, "bw" = black-and-white print */
+const CLIPS = [
+ ["stickies",-3,-1,34,-3,"","Discovery workshop sticky wall"],
+ ["st-ux",29,-4,30,3,"sticker","UX design"],
+ ["prima-colors",60,3,25,-5,"bw","Prima color scales"],
+ ["calabrio-wall",-4,29,27,5,"bw","#WeAreCalabrio customer wall"],
+ ["dark-tablet",20,22,29,-3,"","Optum clinical dashboard, dark mode"],
+ ["st-research",50,21,27,5,"sticker","User research"],
+ ["netra-totes",77,30,23,-4,"","Netra design system swag"],
+ ["ig-stories",-3,55,23,-6,"","Health stories for Mayo Clinic"],
+ ["researchers",18,50,27,3,"bw","A research session"],
+ ["st-workshops",44,47,30,-2,"sticker","Design workshops"],
+ ["prima-mugs",76,52,19,5,"","Prima DS mugs"],
+ ["characters",12,76,29,-4,"","Character illustrations"],
+ ["sticky-session",42,73,26,4,"bw","Participatory design sessions"],
+ ["st-visual",68,74,27,-5,"sticker","Visual UI design"],
+];
+const TAGS = [["Design Systems",63,45,-5,""],["Agentic AI",59,16,4,""],["UX Design",1,27,-3,"dark"],["since 2011",2,82,6,""]];
+$("board").innerHTML = CLIPS.map(([img,x,y,w,r,kind,cap],i)=>{
+ const sticker = kind==="sticker";
+ const pin = sticker ? (i%2 ? `<i class="pin" style="--c:${PINS[i%4]};left:30%;top:4%"></i>` : "") : `<i class="pin" style="--c:${PINS[i%4]}"></i>`;
+ return `<figure class="clip ${sticker?"sticker":kind}" data-d="${(.3+(i%4)*.15).toFixed(2)}" style="left:${x}%;top:${y}%;width:${w}%;--r:${r}deg" tabindex="0">${pin}<div class="ph"><img src="img/${img}.webp" alt="${cap}" loading="${i<9?'eager':'lazy'}" decoding="async"></div><figcaption>${cap}</figcaption></figure>`;
+}).join("") + TAGS.map(([t,x,y,r,c])=>`<span class="tag ${c}" data-d=".9" style="left:${x}%;top:${y}%;--r:${r}deg">${t}</span>`).join("");
+
+/* pin her photo near the top of her head */
+const me = $("me"), mepin = $("mepin");
+const placePin = () => { const r = me.getBoundingClientRect(), h = me.closest(".hero").getBoundingClientRect(); mepin.style.left = (r.left - h.left + r.width*.52) + "px"; mepin.style.top = (r.top - h.top + 8) + "px"; };
+me.complete ? placePin() : me.addEventListener("load", placePin); addEventListener("resize", placePin);
+
+/* entrance: prints get pinned up, she rises, the tape prints, the name is written, the labels go up */
+const A = (el, kf, o) => el && el.animate(kf, Object.assign({ fill: "both", easing: "cubic-bezier(.2,.8,.2,1)" }, o));
+const done = a => a && a.finished.then(()=>a.cancel()).catch(()=>{});
+if (!reduce) {
+ document.querySelectorAll(".clip").forEach((c,i)=>{ const r = c.style.getPropertyValue("--r");
+  done(A(c,[{opacity:0,transform:`rotate(calc(${r} + 16deg)) scale(1.3) translateY(-40px)`},{opacity:1,transform:`rotate(${r})`}],{duration:620,delay:60+i*60,easing:"cubic-bezier(.2,1.3,.4,1)"})); });
+ document.querySelectorAll(".tag").forEach((w,i)=>done(A(w,[{opacity:0,transform:"scale(1.8)"},{opacity:1,transform:`rotate(${w.style.getPropertyValue("--r")})`}],{duration:420,delay:950+i*120,easing:"cubic-bezier(.2,1.6,.4,1)"})));
+ A(me,[{opacity:0,transform:"translateY(12%) rotate(3deg)"},{opacity:1,transform:"none"}],{duration:900,delay:420});
+ A(mepin,[{opacity:0,transform:"translateY(-30px) scale(1.6)"},{opacity:1,transform:"none"}],{duration:300,delay:1250});
+ A(document.querySelector(".sheet"),[{opacity:0,transform:"rotate(8deg) translateY(-30px)"},{opacity:1,transform:"rotate(1.5deg)"}],{duration:600,delay:500});
+ A($("dymo"),[{transform:"rotate(-2.5deg) scaleX(0)"},{transform:"rotate(-2.5deg) scaleX(1)"}],{duration:520,delay:900,easing:"cubic-bezier(.2,.9,.3,1.2)"});
+ A($("nameInk"),[{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)"}],{duration:1400,delay:1250,easing:"cubic-bezier(.5,0,.4,1)"});
+ A(document.querySelector(".arrow path"),[{strokeDashoffset:200},{strokeDashoffset:0}],{duration:700,delay:2450});
+ document.querySelectorAll(".roles li").forEach((li,i)=>{ const r = li.style.getPropertyValue("--r"); A(li,[{opacity:0,transform:`translateY(-14px) rotate(calc(${r} - 8deg))`},{opacity:1,transform:`rotate(${r})`}],{duration:460,delay:2700+i*130,easing:"cubic-bezier(.2,1.4,.4,1)"}); });
+ document.querySelectorAll(".obj").forEach((o,i)=>done(A(o,[{opacity:0,transform:"translateY(-40px) rotate(25deg)"},{opacity:1,transform:`rotate(${getComputedStyle(o).getPropertyValue("--r")})`}],{duration:700,delay:3300+i*150,easing:"cubic-bezier(.2,1.4,.4,1)"})));
+} else {
+ $("nameInk").style.clipPath = "none"; document.querySelector(".arrow path").style.strokeDashoffset = 0;
+ document.querySelectorAll(".roles li").forEach(li=>li.style.opacity=1);
+}
+
+/* pointer and scroll pull the layers apart */
+const layers = [...document.querySelectorAll("[data-d]")].map(el=>({el,d:+el.dataset.d}));
+let px=0, py=0, tx=0, ty=0;
+if (fine) addEventListener("pointermove", e => { tx = e.clientX/innerWidth - .5; ty = e.clientY/innerHeight - .5; });
+const intro = $("intro"), objs = [...document.querySelectorAll(".obj")];
+const frame = () => {
+ if (!reduce) {
+  px += (tx-px)*.06; py += (ty-py)*.06; const sy = scrollY;
+  for (const {el,d} of layers) el.style.translate = `${(-px*16*d).toFixed(1)}px ${(-py*12*d - sy*d*.08).toFixed(1)}px`;
+  me.style.translate = mepin.style.translate = `${(-px*26).toFixed(1)}px ${(-py*10 + sy*.12).toFixed(1)}px`;
+  intro.style.translate = `${(px*10).toFixed(1)}px ${(py*8 - sy*.16).toFixed(1)}px`;
+  objs.forEach((o,i)=>o.style.translate = `${(px*(18+i*6)).toFixed(1)}px ${(py*(14+i*4) - sy*(.22+i*.05)).toFixed(1)}px`);
+ }
+ requestAnimationFrame(frame);
+};
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
