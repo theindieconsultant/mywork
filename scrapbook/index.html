@@ -291,7 +291,7 @@ img{display:block;max-width:100%}
 .card:hover{transform:rotate(0deg) translateY(-6px)}
 .card .pin{left:calc(50% - 11px);top:-8px}
 .card h3{margin:0 0 30px;font:clamp(19px,1.6vw,23px)/1.15 var(--label);padding-right:84px}
-.card p{margin:0;font:clamp(17px,1.35vw,20px)/30px var(--note);font-weight:500;color:var(--ink)}
+.card p{margin:0;font:clamp(15px,1.1vw,16px)/30px var(--body);color:var(--ink2)}
 .card img{position:absolute;right:-18px;top:-26px;width:clamp(92px,8vw,124px);transform:rotate(var(--sr,8deg));filter:drop-shadow(2px 5px 4px rgba(40,20,0,.35));transition:transform .5s cubic-bezier(.2,.8,.2,1.6)}
 .card:hover img{transform:rotate(calc(var(--sr,8deg) * -1)) scale(1.08)}
 .methods-wrap{position:relative}
@@ -429,6 +429,11 @@ img{display:block;max-width:100%}
  .side{display:none}
  .tag{font-size:13px}
 }
+/* every HLUX sticker gets a neon outline, like the original HLUX branding */
+:root{--neonline:drop-shadow(3px 0 0 var(--neon)) drop-shadow(-3px 0 0 var(--neon)) drop-shadow(0 3px 0 var(--neon)) drop-shadow(0 -3px 0 var(--neon))}
+.clip.sticker .ph{filter:var(--neonline) drop-shadow(2px 6px 5px rgba(40,20,0,.4))}
+.card img{filter:var(--neonline) drop-shadow(2px 5px 4px rgba(40,20,0,.35))}
+.side-notes img,.welcome .st{filter:var(--neonline) drop-shadow(2px 6px 5px rgba(40,20,0,.4))}
 </style>
 
 <script>
