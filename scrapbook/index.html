@@ -6,12 +6,15 @@
 <title>Scrapbook Site</title>
 <meta name="claude:search" content="A corkboard scrapbook hero for a product designer's personal site: a die-cut photo pinned in front of work clippings, hand-drawn method stickers and torn paper labels, with a label-maker name tag, a handwritten name and her roles on torn strips. Pushpins, paper, a CD, an envelope and a pencil link to her deck, prototype, records and email. Collage portfolio, mood board, bulletin board landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Big+Shoulders+Stencil+Display:wght@800&family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Homemade+Apple&family=Space+Mono:wght@700&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Big+Shoulders+Stencil+Display:wght@800&family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Homemade+Apple&family=Permanent+Marker&family=Space+Mono:wght@700&family=Special+Elite&display=swap">
 <style>
 /* Corkboard scrapbook. Cork + white paper + black ink, pins in red/blue/yellow/white, HLUX neon only as a highlighter. */
 :root{color-scheme:light;--cork:#c8965f;--paper:#fbfaf6;--paper2:#f1ede4;--ink:#1d1c1f;--ink2:#46424a;--neon:#d5f53c;--dymo:#245c57;--red:#d8262d;--blue:#1f5fc8;--yellow:#f2c21b;
- --hand:"Homemade Apple",cursive;--note:"Caveat",cursive;--type:"Special Elite","Courier New",monospace;--label:"Archivo Black","Arial Black",sans-serif;--body:"DM Sans",system-ui,sans-serif;
+ --hand:"Next Chapter","Permanent Marker",cursive;--note:"Next Chapter","Permanent Marker",cursive;--type:"Special Elite","Courier New",monospace;--label:"Archivo Black","Arial Black",sans-serif;--body:"DM Sans",system-ui,sans-serif;
  --torn:polygon(0 6%,5% 0,11% 5%,18% 1%,26% 6%,34% 0,42% 5%,50% 1%,58% 6%,66% 0,74% 5%,82% 1%,90% 6%,96% 0,100% 5%,99% 50%,100% 94%,94% 100%,87% 95%,79% 100%,71% 94%,63% 99%,55% 94%,47% 100%,39% 95%,31% 100%,23% 94%,15% 99%,7% 94%,0 100%,1% 50%)}
+/* Next Chapter Marker (Sam Parrett). Add the licensed webfont files to scrapbook/fonts/ and these names will pick them up;
+   until then the marker fallback, Permanent Marker, is used. */
+@font-face{font-family:"Next Chapter";src:url(fonts/NextChapter.woff2) format("woff2"),url(fonts/NextChapter.woff) format("woff"),url(fonts/NextChapter.otf) format("opentype"),url(fonts/NextChapter.ttf) format("truetype");font-display:swap}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--cork) url(img/cork.webp) 0 0/512px;color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
 a{color:inherit}
