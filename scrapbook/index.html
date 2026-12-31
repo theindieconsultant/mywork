@@ -627,7 +627,23 @@ const MORE = ["journey","bitovi","st-proto","booth","icons","netra-colors","card
   const top0 = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh")) || 90) + 6;
   const tTop = tk.offsetTop + 10, h = Math.min(me.offsetHeight, tTop - top0);
   me.style.height = h + "px"; me.style.top = (tTop - h) + "px";
+  spread();
  };
+ /* on wide screens the grid paper leaves the name card and spreads left, behind the right half of her cut-out,
+    stopping short of the vertical label on the right edge */
+ const sheet = document.querySelector(".intro .sheet") || document.querySelector(".hero > .sheet");
+ const hero = me.closest(".hero"), intro = $("intro"), side = document.querySelector(".hero .side");
+ function spread() {
+  if (innerWidth > 820) {
+   if (sheet.parentNode !== hero) hero.insertBefore(sheet, me);
+   const L = me.offsetLeft + me.offsetWidth * .55, R = (side ? side.offsetLeft : hero.offsetWidth) - 30;
+   Object.assign(sheet.style, { inset: "auto", left: L + "px", width: Math.max(0, R - L) + "px", top: (intro.offsetTop - 34) + "px", height: (intro.offsetHeight + 74) + "px" });
+  } else {
+   if (sheet.parentNode !== intro) intro.prepend(sheet);
+   Object.assign(sheet.style, { inset: "", left: "", width: "", top: "", height: "" });
+  }
+ }
+ window.__sheet = sheet;
  me.complete ? stand() : me.addEventListener("load", stand);
  addEventListener("resize", stand); setTimeout(stand, 300); if (document.fonts) document.fonts.ready.then(stand);
 }
@@ -748,6 +764,7 @@ const frame = () => {
   for (const {el,d} of layers) el.style.translate = `${(-px*16*d).toFixed(1)}px ${(-py*12*d - sy*d*.08).toFixed(1)}px`;
   me.style.translate = mepin.style.translate = `${(-px*26).toFixed(1)}px 0px`;
   intro.style.translate = `${(px*10).toFixed(1)}px ${(py*8 - sy*.16).toFixed(1)}px`;
+  if (window.__sheet && window.__sheet.parentNode !== intro) window.__sheet.style.translate = intro.style.translate;
   objs.forEach((o,i)=>o.style.translate = `${(px*(18+i*6)).toFixed(1)}px ${(py*(14+i*4) - sy*(.22+i*.05)).toFixed(1)}px`);
  }
  requestAnimationFrame(frame);
