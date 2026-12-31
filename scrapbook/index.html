@@ -68,7 +68,7 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
    <ul class="navstrip">
     <li><a href="#top">home</a></li>
     <li><a href="#about">about me</a></li>
-    <li><a href="#methods">methods</a></li>
+    <li><a href="#methods">ask me about</a></li>
     <li><a href="#connect">connect</a></li>
    </ul>
   </div>
@@ -305,7 +305,7 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
 @media (max-width:620px){.methods{grid-template-columns:1fr}.methods-wrap .vl{display:none}}
 </style>
 <section class="scroll-sec" id="methods">
- <h2 class="title">Methods</h2>
+ <h2 class="title">Ask Me About…</h2>
  <div class="methods-wrap">
   <img class="vl a" src="img/vl-ia.webp" alt="" aria-hidden="true">
   <img class="vl b" src="img/vl-collab.webp" alt="" aria-hidden="true">
@@ -564,6 +564,11 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 @media (max-width:1100px){.nav,.nav.stuck{grid-template-columns:1fr auto;row-gap:10px}.nav .navwrap{grid-column:1 / -1;grid-row:2;justify-self:center}}
 @media (max-width:820px){.loc{font-size:0;gap:0}.nav .brand img{width:170px}.nav,.nav.stuck{padding:10px 14px}.monie-av{width:40px;height:40px}.barlink{font-size:13px;gap:9px}}
 :root{--barh:0px}
+/* collage: subtle, starts under the ribbon, runs behind Ask Me About */
+.hero{z-index:2}
+#methods{position:relative;z-index:1}
+#board .clip .ph,.aboutboard .clip .ph{opacity:.45}
+#board .clip:hover .ph{opacity:.45}
 </style>
 
 <script>
@@ -594,12 +599,22 @@ const TAGS = [["UX Design",1,27,-3,"dark"]];
 const MORE = ["journey","bitovi","st-proto","booth","icons","netra-colors","card-journey-map","quest-icons","rotary","aroris-devices","word-wheel","st-thinking","workshop","hand-phone","card-research","st-feedback","card-ux-design","st-journey","card-workshops"];
 {
  const HB = { "st-ux":1, "st-research":1, "st-workshops":1, "st-visual":1 };
- const list = CLIPS.map(c => c[0]).concat(MORE);
- const SZ = {"stickies":[520,489],"st-ux":[405,325],"prima-colors":[380,221],"calabrio-wall":[380,309],"dark-tablet":[420,336],"st-research":[385,313],"netra-totes":[420,248],"ig-stories":[380,373],"researchers":[420,315],"st-workshops":[440,265],"prima-mugs":[380,507],"characters":[400,212],"sticky-session":[400,269],"st-visual":[440,321],"journey":[400,332],"bitovi":[360,224],"st-proto":[405,315],"booth":[360,301],"icons":[360,251],"netra-colors":[400,208],"card-journey-map":[340,328],"quest-icons":[360,206],"rotary":[340,252],"aroris-devices":[520,299],"word-wheel":[380,285],"st-thinking":[440,278],"workshop":[420,261],"hand-phone":[320,421],"card-research":[340,333],"st-feedback":[440,312],"card-ux-design":[340,332],"st-journey":[440,459],"card-workshops":[340,330],"hb-ux":[405,325],"hb-research":[385,313],"hb-workshops":[440,265],"hb-visual":[440,321]};
+ /* project pieces (none showing her, so no repeats of her) woven with her headshots, event photos and trading cards */
+ const SKIP = { "calabrio-wall":1, "researchers":1, "booth":1, "rotary":1 };
+ const work = CLIPS.map(c => c[0]).concat(MORE).filter(x => !SKIP[x]);
+ const mine = ["bg-card2","bg-headshot","bg-htg1","bg-card3","bg-sobd","bg-card4","bg-htg2","bg-apple","bg-card1","bg-sushi","bg-card5","bg-htg3","bg-workshop","bg-card7","bg-htg4","bg-card6","bg-card8","bg-card9"];
+ /* each photo of her appears once, spread evenly through the whole collage; project pieces repeat to fill the gaps
+    (the phone mock-ups only once) */
+ const workAgain = work.filter(x => x !== "ig-stories");
+ let slots = {};
+ const plan = total => { slots = {}; mine.forEach((m, j) => slots[Math.min(total - 1, Math.round((j + .5) * total * .9 / mine.length))] = m); };
+ let wi = 0;
+ const nextWork = () => { const w = wi < work.length ? work[wi] : workAgain[(wi - work.length) % workAgain.length]; wi++; return w; };
+ const SZ = {"bg-headshot":[520,347],"bg-htg1":[520,693],"bg-htg2":[520,693],"bg-htg3":[520,693],"bg-htg4":[520,693],"bg-sushi":[469,700],"bg-sobd":[520,346],"bg-apple":[520,318],"bg-workshop":[520,252],"bg-card1":[458,700],"bg-card2":[458,700],"bg-card3":[458,700],"bg-card4":[458,700],"bg-card5":[455,700],"bg-card6":[455,700],"bg-card7":[455,700],"bg-card8":[455,700],"bg-card9":[455,700],"stickies":[520,489],"st-ux":[405,325],"prima-colors":[380,221],"calabrio-wall":[380,309],"dark-tablet":[420,336],"st-research":[385,313],"netra-totes":[420,248],"ig-stories":[380,373],"researchers":[420,315],"st-workshops":[440,265],"prima-mugs":[380,507],"characters":[400,212],"sticky-session":[400,269],"st-visual":[440,321],"journey":[400,332],"bitovi":[360,224],"st-proto":[405,315],"booth":[360,301],"icons":[360,251],"netra-colors":[400,208],"card-journey-map":[340,328],"quest-icons":[360,206],"rotary":[340,252],"aroris-devices":[520,299],"word-wheel":[380,285],"st-thinking":[440,278],"workshop":[420,261],"hand-phone":[320,421],"card-research":[340,333],"st-feedback":[440,312],"card-ux-design":[340,332],"st-journey":[440,459],"card-workshops":[340,330],"hb-ux":[405,325],"hb-research":[385,313],"hb-workshops":[440,265],"hb-visual":[440,321]};
  const rnd = i => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
  const bd = $("board");
  const piece = i => {
-  const img = list[i % list.length], sticker = img.startsWith("st-");
+  const img = slots[i] || nextWork(), sticker = img.startsWith("st-");
   const src = HB[img] ? "hb-" + img.slice(3) : img, wh = SZ[src] || [400, 300];
   const bw = (CLIPS.find(c => c[0] === img) || [])[5] === "bw" ? " bw" : "";
   const r = ((rnd(i) - .5) * 10).toFixed(1), dx = ((rnd(i + 99) - .5) * 14).toFixed(1);
@@ -612,7 +627,18 @@ const MORE = ["journey","bitovi","st-proto","booth","icons","netra-colors","card
   const colW = bd.querySelector(".clip")?.offsetWidth || 200;
   while (n < 400 && bd.scrollWidth <= bd.clientWidth + colW * .5) { let h = ""; for (let k = 0; k < 6; k++) h += piece(n++); bd.insertAdjacentHTML("beforeend", h); }
  };
- fill(); addEventListener("resize", fill); setTimeout(fill, 800);
+ /* the collage starts right under the scrolling ribbon and runs on behind the "Ask me about" cards */
+ const span = () => {
+  const tk = document.querySelector(".hero .ticker").getBoundingClientRect(), ab = $("about").getBoundingClientRect(), me2 = $("methods").getBoundingClientRect();
+  const top = Math.min(0, tk.bottom - ab.top - 4);
+  const h = me2.bottom - ab.top - top + 40;
+  if (Math.abs((parseFloat(bd.style.height) || 0) - h) < 2 && n) return fill();
+  bd.style.top = top + "px"; bd.style.bottom = "auto"; bd.style.height = h + "px";
+  /* first pass counts how many pieces the space takes, second pass lays them out with her photos spread through it */
+  bd.querySelectorAll(".clip").forEach(c => c.remove()); n = 0; wi = 0; slots = {}; fill();
+  const total = n; bd.querySelectorAll(".clip").forEach(c => c.remove()); n = 0; wi = 0; plan(total); fill();
+ };
+ span(); addEventListener("resize", span); setTimeout(span, 800); addEventListener("load", span); if (document.fonts) document.fonts.ready.then(span);
 }
 
 /* her cut-out stands on the ribbon: the bottom of the photo tucks just under the ticker's top edge */
@@ -682,12 +708,12 @@ if (!reduce) {
 
 /* methods: [title, note, sticker, sticker tilt, card tilt, pin color] */
 const METHODS = [
- ["Design Systems Leadership","Prima at Aroris, Netra at Optum: color and type foundations, component libraries, tokens and the adoption work that makes them stick.","st-resize",10,-1.5,"var(--red)"],
- ["User Research & Usability Testing","Discovery research, interviews, contextual inquiry and usability testing, from call centers at Target to Calabrio, Securian and AARP.","st-research",-8,1.5,"var(--blue)"],
- ["Product Research & Strategy","Turning what we learn into direction: personas, journey maps, service flows and design thinking workshops with the people who decide.","st-thinking",6,-1,"var(--yellow)"],
- ["Content Writing / Voice","Plain words inside the product: onboarding, empty states, errors and the voice that ties a brand’s screens together.","st-feedback",-6,2,"#f4f4f4"],
- ["Agentic UI + AI-Enabled Experiences","End-to-end agentic workflows for clinicians at Aroris, with human-in-the-loop review, approvals and agents that show their work.","st-proto",9,-2,"var(--red)"],
- ["Digital Branding & Marketing","Logos, characters, illustration and campaigns: Quest, Bitovi, Mayo Clinic Continuous Care and the #WeAreCalabrio wall.","st-journey",-7,1,"var(--blue)"],
+ ["Move ♥ Me Prototype","Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.","st-resize",10,-1.5,"var(--red)"],
+ ["The Prima Design System","Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.","st-research",-8,1.5,"var(--blue)"],
+ ["Consulting with Apple","Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.","st-thinking",6,-1,"var(--yellow)"],
+ ["The Netra Design System","Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.","st-feedback",-6,2,"#f4f4f4"],
+ ["Calabrio Merger Research","Curabitur pretium tincidunt lacus, nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit.","st-proto",9,-2,"var(--red)"],
+ ["AARP / UnitedHealth Research","Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Maecenas faucibus mollis interdum, sed posuere consectetur.","st-journey",-7,1,"var(--blue)"],
 ];
 $("methodList").innerHTML = METHODS.map(([t,n,img,sr,r,c])=>`<li class="card" style="--r:${r}deg;--sr:${sr}deg"><i class="pin" style="--c:${c}" aria-hidden="true"></i><h3>${t}</h3><p>${n}</p><img src="img/${img}.webp" alt="" aria-hidden="true" loading="lazy"></li>`).join("");
 
