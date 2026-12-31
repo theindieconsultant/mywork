@@ -62,10 +62,6 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
 </style>
 <div class="ruler x" aria-hidden="true"><i class="mk"></i></div><div class="ruler y" aria-hidden="true"><i class="mk"></i></div>
 <div class="xhair" aria-hidden="true"><i class="h"></i><i class="v"></i><span class="coord" id="coord">x 0  y 0</span></div>
-<div class="topbar" id="topbar" role="region" aria-label="Announcement">
- <a class="barlink" href="https://theindieconsultant.github.io/moveme/"><img class="monie-av" src="img/monie.webp" width="216" height="216" alt=""><span>Try my Move ♥ Me Prototype →</span></a>
- <button type="button" id="barClose" aria-label="Close announcement">×</button>
-</div>
 <nav class="nav" aria-label="Main">
   <a class="brand" href="#top" aria-label="HLUX · the indie consultant, back to top"><img src="img/hlux-logo-light.webp" width="1100" height="98" alt=""></a>
   <div class="navwrap"><i class="pin" aria-hidden="true"></i>
@@ -571,6 +567,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 .barlink:hover .monie-av{transform:rotate(6deg) scale(1.06);transition:transform .3s cubic-bezier(.2,.8,.2,1.6)}
 @media (max-width:1100px){.nav,.nav.stuck{grid-template-columns:1fr auto;row-gap:10px}.nav .navwrap{grid-column:1 / -1;grid-row:2;justify-self:center}}
 @media (max-width:820px){.loc{font-size:0;gap:0}.nav .brand img{width:170px}.nav,.nav.stuck{padding:10px 14px}.monie-av{width:40px;height:40px}.barlink{font-size:13px;gap:9px}}
+:root{--barh:0px}
 </style>
 
 <script>
@@ -735,12 +732,10 @@ form.addEventListener("submit", async e => {
 /* the neon bar and the menu stay on top while scrolling */
 {
  const nav = document.querySelector(".nav"), root = document.documentElement;
- try { if (sessionStorage.getItem("hl-bar-closed")) root.classList.add("nobar"); } catch (_) {}
  const size = () => root.style.setProperty("--navh", nav.offsetHeight + "px");
  size(); addEventListener("resize", size); if (document.fonts) document.fonts.ready.then(size);
  const stick = () => nav.classList.toggle("stuck", scrollY > 30);
  stick(); addEventListener("scroll", stick, { passive: true });
- $("barClose").addEventListener("click", () => { root.classList.add("nobar"); try { sessionStorage.setItem("hl-bar-closed", "1"); } catch (_) {} });
 }
 /* pointer and scroll pull the layers apart */
 const layers = [...document.querySelectorAll("[data-d]")].map(el=>({el,d:+el.dataset.d}));
