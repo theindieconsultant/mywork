@@ -63,10 +63,11 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
 <div class="ruler x" aria-hidden="true"><i class="mk"></i></div><div class="ruler y" aria-hidden="true"><i class="mk"></i></div>
 <div class="xhair" aria-hidden="true"><i class="h"></i><i class="v"></i><span class="coord" id="coord">x 0  y 0</span></div>
 <div class="topbar" id="topbar" role="region" aria-label="Announcement">
- <p>Have you tried my Move ♥ Me prototype yet? <a href="https://theindieconsultant.github.io/moveme/">TRY IT NOW</a></p>
+ <a class="barlink" href="https://theindieconsultant.github.io/moveme/"><img class="monie-av" src="img/monie.webp" width="216" height="216" alt=""><span>Try my Move ♥ Me Prototype →</span></a>
  <button type="button" id="barClose" aria-label="Close announcement">×</button>
 </div>
 <nav class="nav" aria-label="Main">
+  <a class="brand" href="#top" aria-label="HLUX · the indie consultant, back to top"><img src="img/hlux-logo-light.webp" width="1100" height="98" alt=""></a>
   <div class="navwrap"><i class="pin" aria-hidden="true"></i>
    <ul class="navstrip">
     <li><a href="#top">home</a></li>
@@ -76,7 +77,7 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
    </ul>
   </div>
   <div class="navend">
-   <a class="brand" href="#top" aria-label="HLUX · the indie consultant, back to top"><img src="img/hlux-logo.webp" width="1200" height="171" alt=""></a>
+   <span class="loc"><i class="dot" aria-hidden="true"></i>Minneapolis–St. Paul, MN</span>
    <a class="stamp" href="https://www.linkedin.com/in/heatherleenguyen/" aria-label="LinkedIn">in</a>
   </div>
  </nav>
@@ -548,6 +549,28 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
  .tl .lab::after{content:"";position:absolute;left:-12px;top:2px;width:12px;height:12px;border-radius:50%;background:#56544f}
  .tl .lab[style*="--o:8"]::after{background:var(--neon);box-shadow:0 0 0 2px var(--ink)}
 }
+/* ===== header like the live site: dark cork bar, logo left, links centre, location right ===== */
+.nav,.nav.stuck{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:12px clamp(16px,3.5vw,52px);background:#2b2621 url(img/cork.webp) 0 0/512px;background-blend-mode:multiply;box-shadow:0 1px 0 rgba(255,255,255,.06),0 8px 18px rgba(0,0,0,.35);backdrop-filter:none}
+.nav::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,9,8,.55);pointer-events:none}
+.nav .brand{justify-self:start;display:block;padding:0;background:none;clip-path:none;transform:none;filter:none}
+.nav .brand img{display:block;width:clamp(200px,17vw,270px);height:auto}
+.nav .navwrap{justify-self:center;order:0;width:auto}
+.nav .navend{justify-self:end;margin:0;gap:18px}
+.loc{display:inline-flex;align-items:center;gap:10px;font:13px/1 "Space Mono",monospace;color:#d9d5cc;white-space:nowrap}
+.loc .dot{position:relative;width:10px;height:10px;border-radius:50%;background:var(--neon);box-shadow:0 0 0 4px rgba(213,245,60,.18)}
+.loc .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--neon)}
+@media (prefers-reduced-motion:no-preference){.loc .dot::after{animation:ping 2s cubic-bezier(0,0,.2,1) infinite}}
+@keyframes ping{0%{transform:scale(1);opacity:.75}80%,100%{transform:scale(2.6);opacity:0}}
+.me{z-index:10}
+/* banner: Monie avatar with a blue sticker edge */
+.topbar{overflow:visible}
+.barlink{display:inline-flex;align-items:center;gap:12px;color:#111;font:clamp(14px,1.15vw,17px)/1 var(--type);text-decoration:none;font-weight:700}
+.barlink span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.barlink:hover span{text-decoration-thickness:3px}
+.monie-av{width:50px;height:50px;margin:2px 0 -10px;border-radius:50%;background:#fff;border:3px solid #fff;box-shadow:0 0 0 4px var(--blue),2px 4px 6px rgba(0,0,0,.35);transform:rotate(-8deg);object-fit:cover}
+.barlink:hover .monie-av{transform:rotate(6deg) scale(1.06);transition:transform .3s cubic-bezier(.2,.8,.2,1.6)}
+@media (max-width:1100px){.nav,.nav.stuck{grid-template-columns:1fr auto;row-gap:10px}.nav .navwrap{grid-column:1 / -1;grid-row:2;justify-self:center}}
+@media (max-width:820px){.loc{font-size:0;gap:0}.nav .brand img{width:170px}.nav,.nav.stuck{padding:10px 14px}.monie-av{width:40px;height:40px}.barlink{font-size:13px;gap:9px}}
 </style>
 
 <script>
@@ -599,6 +622,18 @@ const MORE = ["journey","bitovi","st-proto","booth","icons","netra-colors","card
  fill(); addEventListener("resize", fill); setTimeout(fill, 800);
 }
 
+/* her cut-out stands on the ribbon: the bottom of the photo tucks just under the ticker's top edge */
+{
+ const me = $("me"), tk = document.querySelector(".hero .ticker");
+ const stand = () => {
+  me.style.height = ""; me.style.bottom = "auto";
+  const top0 = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh")) || 90) + 6;
+  const tTop = tk.offsetTop + 10, h = Math.min(me.offsetHeight, tTop - top0);
+  me.style.height = h + "px"; me.style.top = (tTop - h) + "px";
+ };
+ me.complete ? stand() : me.addEventListener("load", stand);
+ addEventListener("resize", stand); setTimeout(stand, 300); if (document.fonts) document.fonts.ready.then(stand);
+}
 /* pin her photo near the top of her head */
 const me = $("me"), mepin = $("mepin");
 const placePin = () => { const r = me.getBoundingClientRect(), h = me.closest(".hero").getBoundingClientRect(); mepin.style.left = (r.left - h.left + r.width*.52) + "px"; mepin.style.top = (r.top - h.top + 8) + "px"; };
@@ -716,7 +751,7 @@ const frame = () => {
  if (!reduce) {
   px += (tx-px)*.06; py += (ty-py)*.06; const sy = scrollY;
   for (const {el,d} of layers) el.style.translate = `${(-px*16*d).toFixed(1)}px ${(-py*12*d - sy*d*.08).toFixed(1)}px`;
-  me.style.translate = mepin.style.translate = `${(-px*26).toFixed(1)}px ${(-py*10 + sy*.12).toFixed(1)}px`;
+  me.style.translate = mepin.style.translate = `${(-px*26).toFixed(1)}px 0px`;
   intro.style.translate = `${(px*10).toFixed(1)}px ${(py*8 - sy*.16).toFixed(1)}px`;
   objs.forEach((o,i)=>o.style.translate = `${(px*(18+i*6)).toFixed(1)}px ${(py*(14+i*4) - sy*(.22+i*.05)).toFixed(1)}px`);
  }
