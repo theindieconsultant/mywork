@@ -25,21 +25,6 @@ img{display:block;max-width:100%}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <filter id="puffL" x="-20%" y="-20%" width="140%" height="140%">
-  <feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/>
-  <feSpecularLighting in="b" surfaceScale="4" specularConstant="1.1" specularExponent="18" lighting-color="#fffbe6" result="s"><fePointLight x="-40" y="-80" z="120"/></feSpecularLighting>
-  <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
-  <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k2="1" k3=".9" result="lit"/>
-  <feDropShadow in="lit" dx="1.5" dy="2.5" stdDeviation="1.5" flood-color="#5a3605" flood-opacity=".55"/>
- </filter>
- <filter id="puff" x="-10%" y="-10%" width="120%" height="120%">
-  <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/>
-  <feSpecularLighting in="b" surfaceScale="6" specularConstant=".9" specularExponent="22" lighting-color="#fff4cf" result="s"><fePointLight x="-60" y="-120" z="160"/></feSpecularLighting>
-  <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
-  <feComposite in="s2" in2="SourceGraphic" operator="arithmetic" k2="1" k3="1"/>
- </filter>
-</svg>
 
 <style>
 /* ---------- hero frame + nav strip ---------- */
@@ -697,14 +682,6 @@ html,body{overflow-x:clip}
 .me-toon img{display:block;width:100%;height:100%}
 .me-toy{transform-origin:50% 100%;object-fit:contain}
 #methods .title.ransom{margin-bottom:clamp(44px,5vw,64px)}
-/* headings as gold foil balloon letters (same place and tilt as the cut-outs) */
-.ransom{filter:drop-shadow(0 6px 6px rgba(40,20,0,.35))!important;gap:.06em .4em!important}
-.ransom .rw{gap:.06em}
-.ransom .rl{position:relative;display:inline-grid!important;place-items:center;width:.84em;height:1.04em;padding:0!important;background:none!important;clip-path:none!important;color:#f0c75e!important;font-style:normal!important;text-transform:none!important;filter:url(#puff)}
-.ransom .rl::before{content:"";position:absolute;inset:0;border-radius:24%/20%;background:radial-gradient(130% 100% at 28% 18%,#fffbe2 0,#f7dc8c 14%,#d9a43c 40%,#a26b16 70%,#6b4206 100%)}
-.ransom .rl::after{content:"";position:absolute;inset:.035em;border-radius:22%/18%;border:.018em dashed rgba(110,70,10,.55)}
-.ransom .rl b{position:relative;z-index:1;font:700 .7em/1 "DM Sans",Arial,sans-serif;color:#f0c75e;-webkit-text-stroke:.05em #9a6614;paint-order:stroke fill;filter:url(#puffL)}
-.plate .ransom .rl b{padding:0!important;background:none!important;clip-path:none!important;transform:none!important;letter-spacing:0!important;text-decoration:none!important;box-shadow:none!important;font:700 .7em/1 "DM Sans",Arial,sans-serif!important;color:#f0c75e!important;filter:url(#puffL)!important}
 </style>
 
 <script>
@@ -968,7 +945,7 @@ form.addEventListener("submit", async e => {
    const r = ((rnd(i + 7) - .5) * 16).toFixed(1), y = ((rnd(i + 13) - .5) * 10).toFixed(0), sz = (.82 + rnd(i + 19) * .42).toFixed(2);
    const up = rnd(i + 23) > .55 ? "uppercase" : "none", it = rnd(i + 29) > .8 ? "italic" : "normal";
    const cut = ["polygon(3% 6%,96% 0,100% 92%,4% 100%)", "polygon(0 3%,97% 8%,93% 100%,6% 95%)", "polygon(5% 0,100% 5%,96% 97%,0 92%)", "polygon(2% 9%,92% 2%,98% 96%,7% 100%)"][i % 4];
-   return `<span class="rl" style="font-family:${f};background:${p[0]};color:${p[1]};--r:${r}deg;--y:${y}px;font-size:${sz}em;text-transform:${up};font-style:${it};clip-path:${cut}"><b>${ch}</b></span>`;
+   return `<span class="rl" style="font-family:${f};background:${p[0]};color:${p[1]};--r:${r}deg;--y:${y}px;font-size:${sz}em;text-transform:${up};font-style:${it};clip-path:${cut}">${ch}</span>`;
   }).join("") + '</span>').join('<span class="rsp"> </span>');
  });
 }
