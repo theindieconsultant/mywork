@@ -273,7 +273,7 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
    <figure class="vid"><picture><source srcset="img/big-check-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/big-check.webp" alt="Heatherlee holding a giant $1,000 Rotary entrepreneurship award check, surrounded by doodled stars" loading="lazy" decoding="async"></picture></figure>
   </div>
  </div>
- <ul class="hiretags" aria-label="What I do"><li class="neo" style="--r:-3deg">Design Systems</li><li class="neo" style="--r:2deg">Agentic UX</li><li class="kraft" style="--r:-1.5deg">B2B &amp; Enterprise SaaS</li><li class="neo" style="--r:3deg">Design Leadership</li><li class="t5" style="--r:-2deg">Human-in-the-Loop AI</li><li class="kraft" style="--r:1.5deg">UX Research</li><li class="neo" style="--r:-2.5deg">Discovery Design</li><li class="kraft" style="--r:2.5deg">Rapid Prototyping</li><li class="neo" style="--r:-1deg">Workshop Facilitation</li><li class="kraft" style="--r:1deg">User Testing</li></ul>
+ <ul class="hiretags" aria-label="What I do"><li class="neo" style="--r:-3deg">Design Systems</li><li class="neo" style="--r:2deg">Agentic UX</li><li class="neo" style="--r:-1.5deg">B2B &amp; Enterprise SaaS</li><li class="neo" style="--r:3deg">User Experience</li><li class="neo" style="--r:-2deg">Human-in-the-Loop AI</li><li class="neo" style="--r:1.5deg">UX Research</li><li class="neo" style="--r:-2.5deg">Discovery Design</li><li class="neo" style="--r:2.5deg">Rapid Prototyping</li><li class="neo" style="--r:1.5deg">AI Design</li><li class="neo" style="--r:-1deg">Workshop Facilitation</li><li class="neo" style="--r:1deg">User Testing</li></ul>
  <div class="tl-sheet">
   <h3 class="tl-head">I have over a decade of B2B experience doing research, UI design, and UX strategy.</h3>
   <div class="tl-scroll"><div class="tl" role="img" aria-label="Career timeline: Best Buy UX mobile analyst 2012; Optum senior UX designer 2014; lead UX designer for Mayo Clinic, Securian Financial and General Mills 2017; Azul 7 staff UXer 2018; Optum creative director for UX and design systems 2019; Black Designers Ignite founder 2020; Apple via Bitovi senior product designer 2022; Aroris Health founding to principal designer 2025 to now.">
@@ -601,6 +601,10 @@ html,body{overflow-x:clip}
  mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
 .aboutboard .tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .aboutboard .tile.face img{object-position:50% 25%}
+/* all tags: neon label tape; hover zooms in with bold text */
+.hiretags li{transition:transform .25s cubic-bezier(.2,.8,.2,1.4),font-weight .1s}
+.hiretags .neo:hover{transform:rotate(var(--r)) scale(1.2);font-weight:700;z-index:2}
+.tl-head{color:var(--ink)!important}
 </style>
 
 <script>
