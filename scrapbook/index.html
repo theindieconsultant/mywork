@@ -618,8 +618,20 @@ const TAGS = [["UX Design",1,27,-3,"dark"]];
   for (let i = 0; i < WORK.length + MINE.length; i++) { if (m < MINE.length && (i >= Math.floor(m * step + step / 2) || w >= WORK.length)) out.push(MINE[m++]); else out.push(WORK[w++]); }
   return out; };
  const bd = $("board");
+ /* around "Experienced UX Professional" and the tags, the collage gives way to two feature collages:
+    the design-system work on the left and Workshopping @ Apple on the right */
+ const FEAT = [["ft-ds", 700, 713], ["ft-apple", 694, 900]];
+ const zoneOf = W => {
+  const b = bd.getBoundingClientRect(), xp = document.querySelector("#about .xp"), tg = document.querySelector("#about .hiretags");
+  if (!xp || !tg) return null;
+  const t = (W > 820 ? xp : tg).getBoundingClientRect().top - b.top, btm = tg.getBoundingClientRect().bottom - b.top;   /* on phones the label sits far above the tags */
+  const fw = W > 820 ? Math.min(W * .3, 440) : W * .44;
+  const fh = Math.max(...FEAT.map(f => fw * f[2] / f[1]));
+  const mid = (t + btm) / 2, half = Math.max(btm - t, fh) / 2 + 24;
+  return { top: mid - half, bottom: mid + half, fw, mid };
+ };
  const place = (order, W, H) => {
-  const gap = 14, pad = 10;
+  const gap = 14, pad = 10, Z = zoneOf(W);
   /* pick the column count that the pieces can fill on their own, without repeats */
   let cols = 2;
   for (let c = 8; c >= 2; c--) { const cw = (W - pad * 2) / c - gap; const tot = order.reduce((t, k) => t + cw * SZ[k][1] / SZ[k][0] + gap, 0); if (tot / c >= H * 1.03) { cols = c; break; } }
@@ -629,11 +641,16 @@ const TAGS = [["UX Design",1,27,-3,"dark"]];
    let c = 0; for (let k = 1; k < cols; k++) if (hs[k] < hs[c]) c = k;
    if (hs[c] >= H) break;
    const k = order[i], w = cw - gap, h = w * SZ[k][1] / SZ[k][0];
+   if (Z && hs[c] < Z.bottom && hs[c] + h > Z.top) { hs[c] = Z.bottom + gap; i--; continue; }   /* skip over the feature band */
    const x = pad + c * cw + gap / 2 + (rnd(i + 3) - .5) * 10, r = ((rnd(i) - .5) * 5).toFixed(1);
    const sticker = k.startsWith("hb-") ? " sticker" : "";
    html += `<figure class="clip${sticker}" style="left:${x.toFixed(0)}px;top:${hs[c].toFixed(0)}px;width:${w.toFixed(0)}px;--r:${r}deg"><div class="ph"><img src="img/${k}.webp" width="${SZ[k][0]}" height="${SZ[k][1]}" alt="" loading="lazy" decoding="async"></div></figure>`;
    hs[c] += h + gap; n++;
   }
+  if (Z) FEAT.forEach(([k, iw, ih], j) => {
+   const w = Z.fw, h = w * ih / iw, x = j ? W - pad - W * .05 - w : pad + W * .05, r = j ? 1.5 : -1.5;
+   html += `<figure class="clip feat" style="left:${x.toFixed(0)}px;top:${(Z.mid - h / 2).toFixed(0)}px;width:${w.toFixed(0)}px;--r:${r}deg"><div class="ph"><img src="img/${k}.webp" width="${iw}" height="${ih}" alt="" decoding="async"></div></figure>`;
+  });
   return { html, n };
  };
  const lay = () => {
