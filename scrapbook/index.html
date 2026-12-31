@@ -569,6 +569,13 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 #methods{position:relative;z-index:1}
 #board .clip .ph,.aboutboard .clip .ph{opacity:.45}
 #board .clip:hover .ph{opacity:.45}
+/* hand-laid collage: absolutely placed, no neon edges, soft and see-through */
+.aboutboard{columns:auto!important}
+.aboutboard .clip{position:absolute!important;margin:0!important;transform:rotate(var(--r))!important}
+#board .clip .ph,.aboutboard .clip .ph{border:0!important;border-radius:6px;opacity:.45;filter:drop-shadow(0 4px 6px rgba(40,20,0,.35))}
+#board .clip.sticker .ph{border-radius:0;filter:drop-shadow(2px 4px 5px rgba(40,20,0,.35))}
+#board .clip .ph img{width:100%;height:auto}
+#board .clip:hover .ph{opacity:.45}
 </style>
 
 <script>
@@ -596,47 +603,48 @@ const CLIPS = [
  ["st-visual",68,74,27,-5,"sticker","Visual UI design"],
 ];
 const TAGS = [["UX Design",1,27,-3,"dark"]];
-const MORE = ["journey","bitovi","st-proto","booth","icons","netra-colors","card-journey-map","quest-icons","rotary","aroris-devices","word-wheel","st-thinking","workshop","hand-phone","card-research","st-feedback","card-ux-design","st-journey","card-workshops"];
+/* ---------- About + Ask Me About background: a hand-laid collage, every image used once ---------- */
 {
- const HB = { "st-ux":1, "st-research":1, "st-workshops":1, "st-visual":1 };
- /* project pieces (none showing her, so no repeats of her) woven with her headshots, event photos and trading cards */
- const SKIP = { "calabrio-wall":1, "researchers":1, "booth":1, "rotary":1 };
- const work = CLIPS.map(c => c[0]).concat(MORE).filter(x => !SKIP[x]);
- const mine = ["bg-card2","bg-headshot","bg-htg1","bg-card3","bg-sobd","bg-card4","bg-htg2","bg-apple","bg-card1","bg-sushi","bg-card5","bg-htg3","bg-workshop","bg-card7","bg-htg4","bg-card6","bg-card8","bg-card9"];
- /* each photo of her appears once, spread evenly through the whole collage; project pieces repeat to fill the gaps
-    (the phone mock-ups only once) */
- const workAgain = work.filter(x => x !== "ig-stories");
- let slots = {};
- const plan = total => { slots = {}; mine.forEach((m, j) => slots[Math.min(total - 1, Math.round((j + .5) * total * .9 / mine.length))] = m); };
- let wi = 0;
- const nextWork = () => { const w = wi < work.length ? work[wi] : workAgain[(wi - work.length) % workAgain.length]; wi++; return w; };
- const SZ = {"bg-headshot":[520,347],"bg-htg1":[520,693],"bg-htg2":[520,693],"bg-htg3":[520,693],"bg-htg4":[520,693],"bg-sushi":[469,700],"bg-sobd":[520,346],"bg-apple":[520,318],"bg-workshop":[520,252],"bg-card1":[458,700],"bg-card2":[458,700],"bg-card3":[458,700],"bg-card4":[458,700],"bg-card5":[455,700],"bg-card6":[455,700],"bg-card7":[455,700],"bg-card8":[455,700],"bg-card9":[455,700],"stickies":[520,489],"st-ux":[405,325],"prima-colors":[380,221],"calabrio-wall":[380,309],"dark-tablet":[420,336],"st-research":[385,313],"netra-totes":[420,248],"ig-stories":[380,373],"researchers":[420,315],"st-workshops":[440,265],"prima-mugs":[380,507],"characters":[400,212],"sticky-session":[400,269],"st-visual":[440,321],"journey":[400,332],"bitovi":[360,224],"st-proto":[405,315],"booth":[360,301],"icons":[360,251],"netra-colors":[400,208],"card-journey-map":[340,328],"quest-icons":[360,206],"rotary":[340,252],"aroris-devices":[520,299],"word-wheel":[380,285],"st-thinking":[440,278],"workshop":[420,261],"hand-phone":[320,421],"card-research":[340,333],"st-feedback":[440,312],"card-ux-design":[340,332],"st-journey":[440,459],"card-workshops":[340,330],"hb-ux":[405,325],"hb-research":[385,313],"hb-workshops":[440,265],"hb-visual":[440,321]};
+ const SZ = {"dk-0317c":[560,401],"dk-040d3":[560,533],"dk-0cd34":[539,560],"dk-0db08":[560,336],"dk-0ddb8":[540,560],"dk-10f79":[481,560],"dk-1217":[540,560],"dk-128e":[539,560],"dk-12eff":[560,221],"dk-1e8ef":[539,560],"dk-2209":[540,560],"dk-24a4c":[481,560],"dk-283e6":[481,560],"dk-3059":[560,420],"dk-4117":[560,333],"dk-41b7":[481,560],"dk-4482":[481,560],"dk-54f1":[540,560],"dk-57fcc":[540,560],"dk-6b8b":[450,560],"dk-6bd96":[560,390],"dk-6d40":[539,560],"dk-7245":[540,560],"dk-76bd":[529,560],"dk-7720":[560,322],"dk-785e":[560,217],"dk-7d84":[560,340],"dk-7f3a":[481,560],"dk-820f":[560,342],"dk-830f":[540,560],"dk-8312":[560,404],"dk-9569":[539,560],"dk-9953":[540,560],"dk-99ec":[372,232],"dk-9f29":[560,366],"dk-a0411":[560,334],"dk-a85f":[540,560],"dk-a8b2":[539,560],"dk-ad35":[540,560],"dk-b02e":[560,333],"dk-b0cf":[540,560],"dk-b3d1":[481,560],"dk-b7a8":[425,560],"dk-b8ef":[560,316],"dk-c0b6":[560,533],"dk-c4b8":[560,326],"dk-c872":[560,311],"dk-cb7d":[481,560],"dk-cdd7":[420,560],"dk-d201":[560,189],"dk-d3f6":[540,560],"dk-d498":[560,550],"dk-df73":[560,244],"dk-e12b":[540,560],"dk-e2ee":[560,315],"dk-eee3":[481,560],"dk-fbf7":[481,560],"bg-headshot":[520,347],"bg-htg1":[520,693],"bg-htg2":[520,693],"bg-htg3":[520,693],"bg-htg4":[520,693],"bg-sushi":[469,700],"bg-sobd":[520,346],"bg-apple":[520,318],"bg-workshop":[520,252],"bg-card1":[458,700],"bg-card2":[458,700],"bg-card3":[458,700],"bg-card4":[458,700],"bg-card5":[455,700],"bg-card6":[455,700],"bg-card7":[455,700],"bg-card8":[455,700],"bg-card9":[455,700],"hb-ux":[405,325],"hb-research":[385,313],"hb-workshops":[440,265],"hb-visual":[440,321]};
+ const WORK = ["dk-0cd34", "dk-1e8ef", "dk-24a4c", "dk-2209", "dk-0db08", "dk-a0411", "hb-ux", "dk-283e6", "dk-3059", "dk-d498", "dk-9569", "dk-7720", "dk-12eff", "dk-6bd96", "dk-d201", "dk-0ddb8", "dk-1217", "dk-4117", "hb-research", "dk-6d40", "dk-e2ee", "dk-9953", "dk-040d3", "dk-8312", "dk-7245", "dk-10f79", "dk-0317c", "dk-57fcc", "dk-128e", "dk-41b7", "hb-workshops", "dk-4482", "dk-54f1", "dk-6b8b", "dk-76bd", "dk-785e", "dk-7d84", "dk-7f3a", "dk-820f", "dk-830f", "dk-99ec", "dk-9f29", "hb-visual", "dk-a85f", "dk-a8b2", "dk-ad35", "dk-b02e", "dk-b0cf", "dk-b3d1", "dk-b7a8", "dk-b8ef", "dk-c0b6", "dk-c4b8", "dk-c872", "dk-cb7d", "dk-cdd7", "dk-d3f6", "dk-df73", "dk-e12b", "dk-eee3", "dk-fbf7"];   /* best slides first; whatever doesn't fit is simply left out, never repeated */
+ const MINE = ["bg-card2", "bg-headshot", "bg-htg1", "bg-card3", "bg-sobd", "bg-card4", "bg-htg2", "bg-apple", "bg-card1", "bg-sushi", "bg-card5", "bg-htg3", "bg-workshop", "bg-card7", "bg-htg4", "bg-card6", "bg-card8", "bg-card9"];   /* her photos and trading cards, spread evenly top to bottom */
  const rnd = i => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
+ /* weave her photos evenly into the first `count` pieces, so every one of them lands on the board */
+ const weave = count => { const n = Math.max(count, MINE.length + 1), step = n / MINE.length, out = []; let w = 0, m = 0;
+  for (let i = 0; i < WORK.length + MINE.length; i++) { if (m < MINE.length && (i >= Math.floor(m * step + step / 2) || w >= WORK.length)) out.push(MINE[m++]); else out.push(WORK[w++]); }
+  return out; };
  const bd = $("board");
- const piece = i => {
-  const img = slots[i] || nextWork(), sticker = img.startsWith("st-");
-  const src = HB[img] ? "hb-" + img.slice(3) : img, wh = SZ[src] || [400, 300];
-  const bw = (CLIPS.find(c => c[0] === img) || [])[5] === "bw" ? " bw" : "";
-  const r = ((rnd(i) - .5) * 10).toFixed(1), dx = ((rnd(i + 99) - .5) * 14).toFixed(1);
-  return `<figure class="clip${sticker ? " sticker" : bw}" style="--r:${r}deg;--dx:${dx}%"><div class="ph"><img src="img/${src}.webp" width="${wh[0]}" height="${wh[1]}" alt="" loading="lazy" decoding="async"></div></figure>`;
+ const place = (order, W, H) => {
+  const gap = 14, pad = 10;
+  /* pick the column count that the pieces can fill on their own, without repeats */
+  let cols = 2;
+  for (let c = 8; c >= 2; c--) { const cw = (W - pad * 2) / c - gap; const tot = order.reduce((t, k) => t + cw * SZ[k][1] / SZ[k][0] + gap, 0); if (tot / c >= H * 1.03) { cols = c; break; } }
+  const cw = (W - pad * 2) / cols, hs = Array.from({ length: cols }, (_, c) => -20 - rnd(c + 7) * 60);
+  let html = "", n = 0;
+  for (let i = 0; i < order.length; i++) {
+   let c = 0; for (let k = 1; k < cols; k++) if (hs[k] < hs[c]) c = k;
+   if (hs[c] >= H) break;
+   const k = order[i], w = cw - gap, h = w * SZ[k][1] / SZ[k][0];
+   const x = pad + c * cw + gap / 2 + (rnd(i + 3) - .5) * 10, r = ((rnd(i) - .5) * 5).toFixed(1);
+   const sticker = k.startsWith("hb-") ? " sticker" : "";
+   html += `<figure class="clip${sticker}" style="left:${x.toFixed(0)}px;top:${hs[c].toFixed(0)}px;width:${w.toFixed(0)}px;--r:${r}deg"><div class="ph"><img src="img/${k}.webp" width="${SZ[k][0]}" height="${SZ[k][1]}" alt="" loading="lazy" decoding="async"></div></figure>`;
+   hs[c] += h + gap; n++;
+  }
+  return { html, n };
  };
- bd.innerHTML = `<span class="tag dark" style="left:2%;top:3%;--r:-3deg">UX Design</span>`;
- /* keep adding pieces until every visible column is full (the next one starts off to the right) */
- let n = 0;
- const fill = () => {
-  const colW = bd.querySelector(".clip")?.offsetWidth || 200;
-  while (n < 400 && bd.scrollWidth <= bd.clientWidth + colW * .5) { let h = ""; for (let k = 0; k < 6; k++) h += piece(n++); bd.insertAdjacentHTML("beforeend", h); }
+ const lay = () => {
+  const W = bd.clientWidth, H = bd.clientHeight;
+  const first = place(weave(WORK.length + MINE.length), W, H);      /* how many pieces fit */
+  const final = place(weave(Math.max(1, first.n - 4)), W, H);                        /* then spread her photos across exactly that many */
+  bd.innerHTML = `<span class="tag dark" style="left:2%;top:3%;--r:-3deg">UX Design</span>` + final.html;
  };
  /* the collage starts right under the scrolling ribbon and runs on behind the "Ask me about" cards */
+ let lastW = 0, lastH = 0;
  const span = () => {
   const tk = document.querySelector(".hero .ticker").getBoundingClientRect(), ab = $("about").getBoundingClientRect(), me2 = $("methods").getBoundingClientRect();
-  const top = Math.min(0, tk.bottom - ab.top - 4);
-  const h = me2.bottom - ab.top - top + 40;
-  if (Math.abs((parseFloat(bd.style.height) || 0) - h) < 2 && n) return fill();
+  const top = Math.min(0, tk.bottom - ab.top - 4), h = me2.bottom - ab.top - top + 40;
   bd.style.top = top + "px"; bd.style.bottom = "auto"; bd.style.height = h + "px";
-  /* first pass counts how many pieces the space takes, second pass lays them out with her photos spread through it */
-  bd.querySelectorAll(".clip").forEach(c => c.remove()); n = 0; wi = 0; slots = {}; fill();
-  const total = n; bd.querySelectorAll(".clip").forEach(c => c.remove()); n = 0; wi = 0; plan(total); fill();
+  if (Math.abs(bd.clientWidth - lastW) > 2 || Math.abs(h - lastH) > 40) { lastW = bd.clientWidth; lastH = h; lay(); }
  };
  span(); addEventListener("resize", span); setTimeout(span, 800); addEventListener("load", span); if (document.fonts) document.fonts.ready.then(span);
 }
