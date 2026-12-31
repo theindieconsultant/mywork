@@ -269,7 +269,7 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
    <figure class="bigshot shot-c"><i class="tape2" style="left:calc(50% - 55px);--tr:3deg" aria-hidden="true"></i><img src="img/about-mug.webp" alt="Heatherlee holding a Prima DS mug in front of the Aroris mission wall" loading="lazy"></figure>
   </div>
   <div class="mid">
-   <div class="plate"><h2 data-balloon="1" data-paint='[["#1f5fc8","#fbfaf6"],["#1f5fc8","#fbfaf6"]]' class="ransom" aria-label="About me">About me</h2></div>
+   <div class="plate"><h2 data-balloon="about" data-paint='[["#1f5fc8","#fbfaf6"],["#1f5fc8","#fbfaf6"]]' class="ransom" aria-label="About me">About me</h2></div>
    <div class="journal">
     <h3>From enterprise product designer to 0→1 builder</h3>
     <p>In early 2025 I moved into the startup world to stretch my design skills and AI fluency and to build agentic experiences. I bring a deep background in B2B enterprise UX, a track record of driving design system adoption at scale, and a platform mindset.</p>
@@ -291,7 +291,7 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
    <div class="years"><span style="left:0%">2012</span><span style="left:6.1%">2014</span><span style="left:20.9%">2017</span><span style="left:37.6%">2018</span><span style="left:45.9%">2019</span><span style="left:58.9%">2020</span><span style="left:72.5%">2022</span><span style="left:86.3%">2025</span><span class="nowy" style="left:100%">Now</span></div>
   </div></div>
  </div>
- <h3 data-paint='[["#d5f53c","#1d1c1f"],["#d5f53c","#1d1c1f"],["#d5f53c","#1d1c1f"]]' class="hire-head ransom" aria-label="Hire me for:">Hire me for:</h3>
+ <h3 data-balloon="hire" data-paint='[["#d5f53c","#1d1c1f"],["#d5f53c","#1d1c1f"],["#d5f53c","#1d1c1f"]]' class="hire-head ransom" aria-label="Hire me for:">Hire me for:</h3>
  <ul class="hire"><li style="--r:-1.5deg"><span class="hx"><img src="img/hlux-mark.webp" alt=""></span><h4>Platform level B2B Product Design</h4><p>complex workflows, agentic experiences, platform users</p></li><li style="--r:1deg"><span class="hx"><img src="img/hlux-mark.webp" alt=""></span><h4>Design System Leadership</h4><p>color and type foundations, component libraries, tokens</p></li><li style="--r:-0.8deg"><span class="hx"><img src="img/hlux-mark.webp" alt=""></span><h4>User Testing // Product Research</h4><p>discovery research, testing, user interviews, validation</p></li><li style="--r:1.6deg"><span class="hx"><img src="img/hlux-mark.webp" alt=""></span><h4>Discovery // Design Workshops</h4><p>human-centered design thinking workshops + strategy</p></li></ul>
 </section>
 
@@ -313,7 +313,7 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
 @media (max-width:620px){.methods{grid-template-columns:1fr}.methods-wrap .vl{display:none}}
 </style>
 <section class="scroll-sec" id="methods">
- <h2 data-paint='[["#1d1c1f","#fbfaf6"],["#1d1c1f","#fbfaf6"],["#1d1c1f","#fbfaf6"]]' class="title ransom" aria-label="Ask Me About…">Ask Me About…</h2>
+ <h2 data-balloon="ask" data-paint='[["#1d1c1f","#fbfaf6"],["#1d1c1f","#fbfaf6"],["#1d1c1f","#fbfaf6"]]' class="title ransom" aria-label="Ask Me About…">Ask Me About…</h2>
  <div class="methods-wrap">
   <img class="vl a" src="img/vl-ia.webp" alt="" aria-hidden="true">
   <img class="vl b" src="img/vl-collab.webp" alt="" aria-hidden="true">
@@ -376,7 +376,7 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
 .foot span{display:inline-block;padding:8px 16px 10px;background:var(--paper);clip-path:var(--torn)}
 </style>
 <section class="scroll-sec" id="connect">
- <h2 data-paint='[null,["#1d1c1f","#fbfaf6"]]' class="title ransom" aria-label="Let’s connect">Let’s connect</h2>
+ <h2 data-balloon="lets" data-paint='[null,["#1d1c1f","#fbfaf6"]]' class="title ransom" aria-label="Let’s connect">Let’s connect</h2>
  <div class="connect">
   <div class="page"><i class="pin" aria-hidden="true"></i>
    <form id="noteForm" novalidate>
@@ -683,9 +683,10 @@ html,body{overflow-x:clip}
 .me-toy{transform-origin:50% 100%;object-fit:contain}
 #methods .title.ransom{margin-bottom:clamp(44px,5vw,64px)}
 /* real gold balloon letters */
-.ransom.gold{filter:drop-shadow(0 8px 8px rgba(40,20,0,.35))!important;gap:0 .5em!important}
+.ransom.gold{filter:drop-shadow(0 2px 1px rgba(30,15,0,.55)) drop-shadow(0 10px 12px rgba(20,10,0,.5))!important;gap:0 .45em!important;font-size:clamp(40px,5.2vw,76px)!important}
 .ransom.gold .rw{gap:0}
-.ransom .gbl{display:block;height:1.25em;width:auto;margin:0 -.04em;transform:translateY(var(--y)) rotate(var(--r))}
+.ransom.gold .rw{align-items:flex-end}
+.ransom .gbl{display:block;height:calc(var(--h,1) * 1.25em);width:auto;margin:0 -.02em calc(var(--b,0) * 1.25em);transform:translateY(var(--y)) rotate(var(--r))}
 </style>
 
 <script>
@@ -942,15 +943,14 @@ form.addEventListener("submit", async e => {
  const PAPER = [["#fbfaf6","#1d1c1f"],["#1d1c1f","#fbfaf6"],["#d5f53c","#1d1c1f"],["#f2c21b","#1d1c1f"],["#e9dcc4","#1d1c1f"],["#d8262d","#fbfaf6"],["#c9a274","#2a1d10"],["#1f5fc8","#fbfaf6"],["#ffffff","#d8262d"],["#dcdcd6","#1d1c1f"]];
  const rnd = i => { const x = Math.sin(i * 78.233 + 4.1) * 43758.5453; return x - Math.floor(x); };
  let n = 0;
- /* headings with real photographed gold balloon letters */
- const GB = { A: 1, b: 1, o: 1, u: 1, t: 1, m: 1, e: 1 };
+ /* headings spelled in real photographed balloons, recolored gold: [file, height, lift] per letter */
+ const GB = {"about":[[["gb-A",1,0],["gb-b",1,0],["gb-o",1,0],["gb-u",1,0],["gb-t",1,0]],[["gb-m",1,0],["gb-e",1,0]]],"hire":[[["gb-hire-H",0.957,0.051],["gb-hire-i",0.945,0.055],["gb-hire-r",0.783,0.043],["gb-hire-E1",0.929,0.063]],[["gb-hire-m",0.78,0.039],["gb-hire-E2",0.941,0.051]],[["gb-hire-F",1.0,0.031],["gb-hire-o",0.866,0.008],["gb-hire-r2",0.925,0.0],["gb-hire-colon",0.882,0.004]]],"ask":[[["gb-ask-A",1.0,0.0],["gb-ask-s",0.606,0.191],["gb-ask-K",0.668,0.171]],[["gb-ask-M",0.682,0.162],["gb-ask-e",0.591,0.188]],[["gb-ask-A2",0.712,0.156],["gb-ask-B",0.685,0.162],["gb-ask-O",0.706,0.162],["gb-ask-U",0.662,0.188],["gb-ask-t",0.647,0.174],["gb-ask-d1",0.218,0.179],["gb-ask-d2",0.215,0.176],["gb-ask-d3",0.221,0.171]]],"lets":[[["gb-lets-L",0.878,0.206],["gb-lets-E",0.988,0.096],["gb-lets-t",0.762,0.172],["gb-ask-d1",0.18,0.62],["gb-lets-S",0.988,0.058]],[["gb-lets-C",1.0,0.0],["gb-lets-o",0.765,0.195],["gb-lets-n",0.753,0.145],["gb-lets-n2",0.855,0.064],["gb-lets-E2",0.855,0.076],["gb-lets-c",0.834,0.09],["gb-lets-t2",0.834,0.052]]]};
  document.querySelectorAll(".ransom[data-balloon]").forEach(el => {
-  const words = el.textContent.trim().split(/\s+/);
-  if (![...words.join("")].every(c => GB[c])) return;
+  const set = GB[el.dataset.balloon]; if (!set) return;
   el.classList.add("gold");
-  el.innerHTML = words.map(w => '<span class="rw" aria-hidden="true">' + [...w].map(ch => {
-   const i = n++, r = ((rnd(i + 7) - .5) * 12).toFixed(1), y = ((rnd(i + 13) - .5) * 8).toFixed(0);
-   return `<img class="gbl" src="img/gb-${ch}.webp" alt="" style="--r:${r}deg;--y:${y}px">`;
+  el.innerHTML = set.map(w => '<span class="rw" aria-hidden="true">' + w.map(([f, h, lift]) => {
+   const i = n++, r = ((rnd(i + 7) - .5) * 10).toFixed(1), y = ((rnd(i + 13) - .5) * 6).toFixed(0);
+   return `<img class="gbl" src="img/${f}.webp" alt="" style="--h:${h};--b:${lift};--r:${r}deg;--y:${y}px">`;
   }).join("") + '</span>').join('<span class="rsp"> </span>');
   el.dataset.done = "1";
  });
