@@ -595,6 +595,12 @@ html,body{overflow-x:clip}
 #board .clip.art .ph img{object-position:55% 50%}
 #board .clip.big{background:#b88a57 url(img/cork.webp) 0 0/512px;border-radius:6px}
 #board .clip.lift{z-index:4}
+/* tiled collage: edge to edge, soft seams, no overlaps */
+.aboutboard .tile{position:absolute;margin:0;overflow:hidden;opacity:.45;
+ -webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;
+ mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+.aboutboard .tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.aboutboard .tile.face img{object-position:50% 25%}
 </style>
 
 <script>
@@ -622,117 +628,87 @@ const CLIPS = [
  ["st-visual",68,74,27,-5,"sticker","Visual UI design"],
 ];
 const TAGS = [["UX Design",1,27,-3,"dark"]];
-/* ---------- About + Ask Me About background: a hand-laid collage, every image used once ---------- */
+/* ---------- About + Ask Me About background: a tiled collage ----------
+   Pieces sit edge to edge in columns and never overlap; soft edges let them bleed into each other.
+   The column count steps with the screen, and pieces stretch to fill the width and height exactly.
+   Photos with her face are kept clear of text blocks and cards where possible. Nothing repeats. */
 {
- const SZ = {"bg-workshop2":[640,432],"rs-calabrio":[825,900],"rs-activity":[640,391],"dk-0317c":[560,401],"dk-040d3":[560,533],"dk-0cd34":[539,560],"dk-0db08":[560,336],"dk-0ddb8":[540,560],"dk-10f79":[481,560],"dk-1217":[540,560],"dk-128e":[539,560],"dk-12eff":[560,221],"dk-1e8ef":[539,560],"dk-2209":[540,560],"dk-24a4c":[481,560],"dk-283e6":[481,560],"dk-3059":[560,420],"dk-4117":[560,333],"dk-41b7":[481,560],"dk-4482":[481,560],"dk-54f1":[540,560],"dk-57fcc":[540,560],"dk-6b8b":[450,560],"dk-6bd96":[560,390],"dk-6d40":[539,560],"dk-7245":[540,560],"dk-76bd":[529,560],"dk-7720":[560,322],"dk-785e":[560,217],"dk-7d84":[560,340],"dk-7f3a":[481,560],"dk-820f":[560,342],"dk-830f":[540,560],"dk-8312":[560,404],"dk-9569":[539,560],"dk-9953":[540,560],"dk-99ec":[372,232],"dk-9f29":[560,366],"dk-a0411":[560,334],"dk-a85f":[540,560],"dk-a8b2":[539,560],"dk-ad35":[540,560],"dk-b02e":[560,333],"dk-b0cf":[540,560],"dk-b3d1":[481,560],"dk-b7a8":[425,560],"dk-b8ef":[560,316],"dk-c0b6":[560,533],"dk-c4b8":[560,326],"dk-c872":[560,311],"dk-cb7d":[481,560],"dk-cdd7":[420,560],"dk-d201":[560,189],"dk-d3f6":[540,560],"dk-d498":[560,550],"dk-df73":[560,244],"dk-e12b":[540,560],"dk-e2ee":[560,315],"dk-eee3":[481,560],"dk-fbf7":[481,560],"bg-headshot":[520,347],"bg-htg1":[520,693],"bg-htg2":[520,693],"bg-htg3":[520,693],"bg-htg4":[520,693],"bg-sushi":[469,700],"bg-sobd":[520,346],"bg-apple":[520,318],"bg-workshop":[520,252],"bg-card1":[458,700],"bg-card2":[458,700],"bg-card3":[458,700],"bg-card4":[458,700],"bg-card5":[455,700],"bg-card6":[455,700],"bg-card7":[455,700],"bg-card8":[455,700],"bg-card9":[455,700],"hb-ux":[405,325],"hb-research":[385,313],"hb-workshops":[440,265],"hb-visual":[440,321]};
- const WORK = ["dk-0cd34", "dk-1e8ef", "dk-24a4c", "dk-2209", "dk-0db08", "dk-a0411", "hb-ux", "dk-283e6", "dk-d498", "dk-9569", "dk-7720", "dk-12eff", "dk-6bd96", "dk-d201", "dk-0ddb8", "dk-1217", "dk-4117", "hb-research", "dk-6d40", "dk-e2ee", "dk-9953", "dk-8312", "dk-7245", "dk-10f79", "dk-0317c", "dk-57fcc", "dk-128e", "dk-41b7", "hb-workshops", "dk-4482", "dk-54f1", "dk-6b8b", "dk-76bd", "dk-785e", "dk-7d84", "dk-7f3a", "dk-820f", "dk-830f", "dk-99ec", "dk-9f29", "hb-visual", "dk-a85f", "dk-a8b2", "dk-ad35", "dk-b02e", "dk-b0cf", "dk-b3d1", "dk-b7a8", "dk-b8ef", "dk-c0b6", "dk-c4b8", "dk-c872", "dk-cb7d", "dk-cdd7", "dk-d3f6", "dk-df73", "dk-e12b", "dk-eee3", "dk-fbf7"];   /* best slides first; whatever doesn't fit is simply left out, never repeated */
- const MINE = ["bg-card2", "bg-headshot", "bg-card3", "bg-sobd", "bg-card4", "bg-htg2", "bg-apple", "bg-card5", "bg-sushi", "bg-card1", "bg-htg3", "bg-workshop2", "bg-card7", "bg-htg4", "bg-card8", "bg-card9"];   /* her photos and trading cards, spread evenly top to bottom */
- const rnd = i => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
- /* weave her photos evenly into the first `count` pieces, so every one of them lands on the board */
- const weave = count => { const n = Math.max(count, MINE.length + 1), step = n / MINE.length, out = []; let w = 0, m = 0;
-  for (let i = 0; i < WORK.length + MINE.length; i++) { if (m < MINE.length && (i >= Math.floor(m * step + step / 2) || w >= WORK.length)) out.push(MINE[m++]); else out.push(WORK[w++]); }
-  return out; };
+ const SZ = {"bg-workshop2":[640,432],"rs-calabrio":[825,900],"rs-activity":[640,391],"dk-0317c":[560,401],"dk-040d3":[560,533],"dk-0cd34":[539,560],"dk-0db08":[560,336],"dk-0ddb8":[540,560],"dk-10f79":[481,560],"dk-1217":[540,560],"dk-128e":[539,560],"dk-12eff":[560,221],"dk-1e8ef":[539,560],"dk-2209":[540,560],"dk-24a4c":[481,560],"dk-283e6":[481,560],"dk-3059":[560,420],"dk-4117":[560,333],"dk-41b7":[481,560],"dk-4482":[481,560],"dk-54f1":[540,560],"dk-57fcc":[540,560],"dk-6b8b":[450,560],"dk-6bd96":[560,390],"dk-6d40":[539,560],"dk-7245":[540,560],"dk-76bd":[529,560],"dk-7720":[560,322],"dk-785e":[560,217],"dk-7d84":[560,340],"dk-7f3a":[481,560],"dk-820f":[560,342],"dk-830f":[540,560],"dk-8312":[560,404],"dk-9569":[539,560],"dk-9953":[540,560],"dk-99ec":[372,232],"dk-9f29":[560,366],"dk-a0411":[560,334],"dk-a85f":[540,560],"dk-a8b2":[539,560],"dk-ad35":[540,560],"dk-b02e":[560,333],"dk-b0cf":[540,560],"dk-b3d1":[481,560],"dk-b7a8":[425,560],"dk-b8ef":[560,316],"dk-c0b6":[560,533],"dk-c4b8":[560,326],"dk-c872":[560,311],"dk-cb7d":[481,560],"dk-cdd7":[420,560],"dk-d201":[560,189],"dk-d3f6":[540,560],"dk-d498":[560,550],"dk-df73":[560,244],"dk-e12b":[540,560],"dk-e2ee":[560,315],"dk-eee3":[481,560],"dk-fbf7":[481,560],"bg-headshot":[520,347],"bg-htg1":[520,693],"bg-htg2":[520,693],"bg-htg3":[520,693],"bg-htg4":[520,693],"bg-sushi":[469,700],"bg-sobd":[520,346],"bg-apple":[520,318],"bg-workshop":[520,252],"bg-card1":[458,700],"bg-card2":[458,700],"bg-card3":[458,700],"bg-card4":[458,700],"bg-card5":[455,700],"bg-card6":[455,700],"bg-card7":[455,700],"bg-card8":[455,700],"bg-card9":[455,700],"hb-ux":[405,325],"hb-research":[385,313],"hb-workshops":[440,265],"hb-visual":[440,321],"ft-ds":[700,713],"ft-apple":[694,900],"rs-board":[1042,1134],"art-saves":[600,527]};
+ const WORK = ["dk-0cd34", "dk-24a4c", "dk-2209", "dk-0db08", "dk-a0411", "hb-ux", "dk-283e6", "dk-d498", "dk-9569", "dk-7720", "dk-12eff", "dk-6bd96", "dk-d201", "dk-0ddb8", "dk-1217", "dk-4117", "hb-research", "dk-6d40", "dk-e2ee", "dk-9953", "dk-8312", "dk-7245", "dk-10f79", "dk-0317c", "dk-57fcc", "dk-128e", "dk-41b7", "hb-workshops", "dk-4482", "dk-54f1", "dk-6b8b", "dk-76bd", "dk-785e", "dk-7d84", "dk-7f3a", "dk-820f", "dk-830f", "dk-99ec", "dk-9f29", "hb-visual", "dk-a85f", "dk-a8b2", "dk-ad35", "dk-b02e", "dk-b0cf", "dk-b3d1", "dk-b7a8", "dk-b8ef", "dk-c0b6", "dk-c4b8", "dk-c872", "dk-cb7d", "dk-cdd7", "dk-d3f6", "dk-df73", "dk-e12b", "dk-eee3", "dk-fbf7"];
+ const MINE = ["bg-card2", "bg-headshot", "bg-card3", "bg-sobd", "bg-card4", "bg-card5", "bg-sushi", "bg-card1", "bg-htg3", "bg-card7", "bg-htg4", "bg-card8", "bg-card9"];
+ const WIDE = ["ft-ds", "rs-board", "ft-apple", "rs-calabrio", "art-saves", "rs-activity", "bg-workshop2"];   /* larger feature pieces that span two columns */
+ const FACES = new Set(["bg-card2", "bg-headshot", "bg-card3", "bg-sobd", "bg-card4", "bg-card5", "bg-sushi", "bg-card1", "bg-htg3", "bg-card7", "bg-htg4", "bg-card8", "bg-card9", "rs-calabrio", "ft-apple", "bg-workshop2", "dk-0ddb8", "dk-283e6", "dk-d3f6"]);
  const bd = $("board");
- /* around "Experienced UX Professional" and the tags, the collage gives way to two feature collages:
-    the design-system work on the left and Workshopping @ Apple on the right */
- const FEAT = [["ft-apple", 694, 900]];
- const zoneOf = W => {
-  const b = bd.getBoundingClientRect(), xp = document.querySelector("#about .xp"), tg = document.querySelector("#about .hiretags");
-  if (!xp || !tg) return null;
-  const jr = document.querySelector("#about .journal");
-  const t = (W > 820 ? jr || xp : tg).getBoundingClientRect().top - b.top, btm = tg.getBoundingClientRect().bottom - b.top;   /* on phones the label sits far above the tags */
-  const fw = W > 820 ? Math.min(W * .3, 440) : W * .44;
-  const fh = Math.max(...FEAT.map(f => fw * f[2] / f[1]));
-  const mid = (t + btm) / 2, half = Math.max(btm - t, fh) / 2 + 24;
-  const xt = xp.getBoundingClientRect().top - b.top, fmid = W > 820 ? (xt + btm) / 2 : mid;
-  return { top: Math.min(t, mid - half), bottom: Math.max(btm + 24, mid + half), fw, mid: fmid };
+ const colsFor = W => W >= 1200 ? 5 : W >= 900 ? 4 : W >= 600 ? 3 : 2;
+ /* the order: feature pieces spread down the page, her photos woven evenly between project pieces */
+ const sequence = () => {
+  const out = [], step = (WORK.length + MINE.length) / MINE.length; let w = 0, m = 0;
+  for (let i = 0; i < WORK.length + MINE.length; i++) { if (m < MINE.length && (i >= Math.floor(m * step + step / 2) || w >= WORK.length)) out.push(MINE[m++]); else out.push(WORK[w++]); }
+  WIDE.forEach((k, j) => out.splice(Math.round((j + .3) * out.length / WIDE.length) + j, 0, k));
+  return out;
  };
- /* the research-activity photo sits behind the Netra and Calabrio cards in "Ask me about" */
- const rsZone = () => {
-  const cards = document.querySelectorAll("#methodList > li"); if (cards.length < 5) return null;
-  const b = bd.getBoundingClientRect(), a = cards[3].getBoundingClientRect(), c = cards[4].getBoundingClientRect();
-  const left = a.left - b.left - 20, right = c.right - b.left + 20, w = right - left, h = w * 391 / 640;
-  const mid = (Math.min(a.top, c.top) + Math.max(a.bottom, c.bottom)) / 2 - b.top;
-  return { left, right, top: mid - h / 2, bottom: mid + h / 2, w, h };
+ /* text blocks, cards and photos that sit on top of the collage */
+ const blockers = () => {
+  const B = bd.getBoundingClientRect();
+  return [...document.querySelectorAll("#about .title, #about .plate, #about .journal, #about .bigshot, #about .vid, #about .xp, #about .hiretags li, #about .tl-sheet, #about .hire-head, #about .hire > li, #methods .title, #methods .card, #connect .title")]
+   .map(e => { const r = e.getBoundingClientRect(); return { l: r.left - B.left, t: r.top - B.top, r: r.right - B.left, b: r.bottom - B.top }; });
  };
- /* the Calabrio booth photo fills the space under the timeline, behind the last two "Hire me for" cards */
- const calZone = W => {
-  const hire = document.querySelectorAll("#about .hire > li"), sheet = document.querySelector("#about .tl-sheet");
-  if (hire.length < 4 || !sheet || W <= 820) return null;
-  const b = bd.getBoundingClientRect(), c3 = hire[2].getBoundingClientRect(), c4 = hire[3].getBoundingClientRect();
-  const left = c3.left - b.left - 24, right = W - 8, top = sheet.getBoundingClientRect().bottom - b.top - 60, bottom = Math.max(c3.bottom, c4.bottom) - b.top + 30;
-  return { left, right, top, bottom };
- };
- const place = (order, W, H) => {
-  const gap = 14, pad = 10, Z = zoneOf(W), R = rsZone();
-  const C = calZone(W);
-  const tp = document.querySelector("#about .plate") || document.querySelector("#about .title");
-  const D = { top: 0, bottom: Math.max(260, Math.min(W > 820 ? 440 : 300, tp ? tp.getBoundingClientRect().top - bd.getBoundingClientRect().top + 40 : 360)), left: -1e4, right: 1e4 };
-  const zones = [D]; if (Z) zones.push({ top: Z.top, bottom: Z.bottom, left: -1e4, right: 1e4 }); if (R) zones.push(R); if (C) zones.push(C);
-  /* pick the column count that the pieces can fill on their own, without repeats */
-  let cols = 2;
-  for (let c = 8; c >= 2; c--) { const cw = (W - pad * 2) / c - gap; const tot = order.reduce((t, k) => t + cw * SZ[k][1] / SZ[k][0] + gap, 0); if (tot / c >= H * 1.03) { cols = c; break; } }
-  const cw = (W - pad * 2) / cols, hs = Array.from({ length: cols }, (_, c) => -20 - rnd(c + 7) * 60);
-  let html = "", n = 0; const gone = [];
-  for (let i = 0; i < order.length; i++) {
-   let c = 0; for (let k = 1; k < cols; k++) if (hs[k] < hs[c]) c = k;
-   if (hs[c] >= H) break;
-   const k = order[i], w = cw - gap, h = w * SZ[k][1] / SZ[k][0];
-   const x0 = pad + c * cw, x1 = x0 + cw;
-   const hit = zones.find(z => hs[c] < z.bottom && hs[c] + h > z.top && x1 > z.left && x0 < z.right);
-   if (hit) { hs[c] = hit.bottom + gap; i--; continue; }   /* step over the feature images */
-   const x = pad + c * cw + gap / 2 + (rnd(i + 3) - .5) * 10, r = ((rnd(i) - .5) * 5).toFixed(1);
-   if (k === "dk-1e8ef") { hs[c] += h + gap; n++; continue; }   /* slot left open so the workshop collage beside it shows whole */
-   if (k === "bg-htg2" || k === "bg-apple") { gone.push({ x, y: hs[c], w, h }); hs[c] += h + gap; n++; continue; }   /* keep their slots, show "art saves lives" there instead */
-   const sticker = (k.startsWith("hb-") ? " sticker" : "") + (k === "bg-workshop2" ? " big" : "");
-   const xs = k === "bg-workshop2" ? Math.max(8, Math.min(W - 8 - w * 1.45, x)) : x;   /* grown piece stays fully on the page */
-   const top3 = k === "bg-card7" ? " lift" : "";
-   const op = k === "rs-activity" ? ";--op:.4" : "";
-   html += `<figure class="clip${sticker}${top3}" style="--op:.45${op};left:${xs.toFixed(0)}px;top:${hs[c].toFixed(0)}px;width:${w.toFixed(0)}px;--r:${r}deg"><div class="ph"><img src="img/${k}.webp" width="${SZ[k][0]}" height="${SZ[k][1]}" alt="" loading="lazy" decoding="async"></div></figure>`;
-   hs[c] += h + gap; n++;
-  }
-  html = `<figure class="clip feat fill under" style="--op:.45;left:0;top:${D.top}px;width:${W}px;height:${D.bottom.toFixed(0)}px;--r:0deg"><div class="ph"><img src="img/ft-ds.webp" width="700" height="713" alt="" decoding="async"></div></figure>` + html;
-  if (Z) html = `<figure class="clip feat fill under" style="--op:.4;left:0;top:${Z.top.toFixed(0)}px;width:${W}px;height:${(Z.bottom - Z.top).toFixed(0)}px;--r:0deg"><div class="ph"><img src="img/rs-board.webp" width="1042" height="1134" alt="" decoding="async"></div></figure>` + html;
-  if (Z) FEAT.forEach(([k, iw, ih], j) => {
-   const w = Z.fw, h = w * ih / iw, x = W - pad - W * .05 - w, r = 1.5;
-   html += `<figure class="clip feat" style="left:${x.toFixed(0)}px;top:${(Z.mid - h / 2).toFixed(0)}px;width:${w.toFixed(0)}px;--r:${r}deg"><div class="ph"><img src="img/${k}.webp" width="${iw}" height="${ih}" alt="" decoding="async"></div></figure>`;
-  });
-  if (C) html += `<figure class="clip feat fill" style="--op:.4;left:${C.left.toFixed(0)}px;top:${C.top.toFixed(0)}px;width:${(C.right - C.left).toFixed(0)}px;height:${(C.bottom - C.top).toFixed(0)}px;--r:.6deg"><div class="ph"><img src="img/rs-calabrio.webp" width="825" height="900" alt="" decoding="async"></div></figure>`;
-  if (R) html += `<figure class="clip feat" style="--op:.4;left:${R.left.toFixed(0)}px;top:${R.top.toFixed(0)}px;width:${R.w.toFixed(0)}px;--r:-1deg"><div class="ph"><img src="img/rs-activity.webp" width="640" height="391" alt="" decoding="async"></div></figure>`;
-  if (gone.length) {
-   let g = Object.assign({}, gone[0]);
-   if (gone[1] && Math.abs((gone[1].y + gone[1].h / 2) - (g.y + g.h / 2)) < 400) {
-    const x0 = Math.min(g.x, gone[1].x), y0 = Math.min(g.y, gone[1].y), x1 = Math.max(g.x + g.w, gone[1].x + gone[1].w), y1 = Math.max(g.y + g.h, gone[1].y + gone[1].h);
-    g = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
-   }
-   /* on wider screens it always sits in the gap above "Ask Me About…", reaching up behind the
-      Design System Leadership and User Testing cards; on phones it takes the two photos' slot */
-   const hire = document.querySelectorAll("#about .hire > li"), ask = document.querySelector("#methods .title");
-   if (W > 820 && hire.length >= 3 && ask) {
-    const B = bd.getBoundingClientRect(), c2 = hire[1].getBoundingClientRect(), c3 = hire[2].getBoundingClientRect(), at = ask.getBoundingClientRect();
-    g = { x: c2.left - B.left - 30, w: c3.right - c2.left + 60, y: c2.top - B.top + c2.height * .35, h: 0 };
-    g.h = at.top - B.top + 30 - g.y;
-   }
-   const w = g.w, h = Math.max(g.h, w * .42);
-   html += `<figure class="clip feat fill art" style="--op:.45;left:${g.x.toFixed(0)}px;top:${(g.y + g.h - h).toFixed(0)}px;width:${w.toFixed(0)}px;height:${h.toFixed(0)}px;--r:-3deg"><div class="ph"><img src="img/art-saves.webp" width="600" height="527" alt="" decoding="async"></div></figure>`;
-  }
-  return { html, n };
+ /* faces sit in the upper-middle of these photos; keep that window clear */
+ const faceBlocked = (x, y, w, h, bl) => {
+  const fx0 = x + w * .2, fx1 = x + w * .8, fy0 = y + h * .08, fy1 = y + h * .62, area = (fx1 - fx0) * (fy1 - fy0);
+  let hit = 0; for (const o of bl) { const ix = Math.min(fx1, o.r) - Math.max(fx0, o.l), iy = Math.min(fy1, o.b) - Math.max(fy0, o.t); if (ix > 0 && iy > 0) hit += ix * iy; }
+  return hit / area > .12;
  };
  const lay = () => {
-  const W = bd.clientWidth, H = bd.clientHeight;
-  const first = place(weave(WORK.length + MINE.length), W, H);      /* how many pieces fit */
-  const final = place(weave(Math.max(1, first.n - 4)), W, H);                        /* then spread her photos across exactly that many */
-  bd.innerHTML = final.html;
+  const W = bd.clientWidth, H = bd.clientHeight, cols = colsFor(W), cw = W / cols;
+  const bl = blockers(), queue = sequence(), colH = new Array(cols).fill(0), colLast = new Array(cols).fill(null), tiles = [];
+  const spanOf = k => WIDE.includes(k) && cols >= 3 ? 2 : 1;
+  let guard = 0;
+  while (queue.length && Math.min(...colH) < H && guard++ < 800) {
+   let c = 0; for (let k = 1; k < cols; k++) if (colH[k] < colH[c]) c = k;
+   let pick = -1, pc = c;
+   for (let q = 0; q < queue.length && q < 14; q++) {
+    const k = queue[q], sp = spanOf(k);
+    let cc = c;
+    if (sp === 2) {
+     /* a two-column piece needs a neighbour at the same height, otherwise it waits */
+     const nb = [c - 1, c + 1].filter(n => n >= 0 && n < cols && Math.abs(colH[n] - colH[c]) < 2);
+     if (!nb.length) continue;
+     cc = Math.min(c, nb[0]);
+    }
+    const w = cw * sp, h = w * SZ[k][1] / SZ[k][0];
+    if (sp === 2 && colH[c] + h > H - 300) continue;   /* no wide pieces at the very bottom */
+    if (FACES.has(k) && faceBlocked(cc * cw, colH[c], w, h, bl)) continue;   /* try it further down */
+    pick = q; pc = cc; break;
+   }
+   if (pick < 0) { pick = queue.findIndex(k => !FACES.has(k) && spanOf(k) === 1); if (pick < 0) pick = queue.findIndex(k => spanOf(k) === 1); if (pick < 0) break; pc = c; }
+   const k = queue.splice(pick, 1)[0], sp = spanOf(k), w = cw * sp, h = w * SZ[k][1] / SZ[k][0], y = colH[c];
+   const t = { k, c: pc, x: pc * cw, y, w, h, span: sp }; tiles.push(t);
+   for (let j = 0; j < sp; j++) { colH[pc + j] = y + h; colLast[pc + j] = t; }
+  }
+  /* finish every column exactly at the bottom: the last piece in each column stretches to fit */
+  if (cols < 3) {   /* single-column pieces only: spread any shortfall evenly down each column */
+   for (let c = 0; c < cols; c++) { const ts = tiles.filter(t => t.c === c), f = colH[c] ? H / colH[c] : 1; ts.forEach(t => { t.y *= f; t.h *= f; }); colH[c] = H; colLast[c] = null; }
+  }
+  const done = new Set();
+  for (let c = 0; c < cols; c++) {
+   const t = colLast[c]; if (!t || done.has(t)) continue; done.add(t);
+   if (t.span === 1) t.h += H - colH[c];
+   else if (colLast[t.c] === t && colLast[t.c + 1] === t) t.h += H - colH[c];
+  }
+  bd.innerHTML = tiles.map(t => `<figure class="tile${FACES.has(t.k) ? " face" : ""}" style="left:${(t.x / W * 100).toFixed(3)}%;top:${t.y.toFixed(0)}px;width:${(t.w / W * 100).toFixed(3)}%;height:${Math.max(1, t.h).toFixed(0)}px"><img src="img/${t.k}.webp" width="${SZ[t.k][0]}" height="${SZ[t.k][1]}" alt="" loading="lazy" decoding="async"></figure>`).join("");
  };
- /* the collage starts right under the scrolling ribbon and runs on behind the "Ask me about" cards */
- let lastW = 0, lastH = 0;
- const span = () => {
+ /* the collage runs from right under the ribbon to just past the "Ask me about" cards;
+    wider screens just stretch the pieces (widths are percentages), re-tiling only when the column count or height changes */
+ let lastCols = 0, lastH = 0, lastW = 0;
+ const span = force => {
   const tk = document.querySelector(".hero .ticker").getBoundingClientRect(), ab = $("about").getBoundingClientRect(), me2 = $("methods").getBoundingClientRect();
   const top = Math.min(0, tk.bottom - ab.top - 4), h = me2.bottom - ab.top - top + 40;
   bd.style.top = top + "px"; bd.style.bottom = "auto"; bd.style.height = h + "px";
-  if (Math.abs(bd.clientWidth - lastW) > 2 || Math.abs(h - lastH) > 40) { lastW = bd.clientWidth; lastH = h; lay(); }
+  const W = bd.clientWidth, cols = colsFor(W);
+  if (force === true || cols !== lastCols || Math.abs(h - lastH) > 30 || Math.abs(W - lastW) > 120) { lastCols = cols; lastH = h; lastW = W; lay(); }
  };
- span(); addEventListener("resize", span); setTimeout(span, 800); addEventListener("load", span); if (document.fonts) document.fonts.ready.then(span);
+ span(); addEventListener("resize", span); setTimeout(() => span(true), 800); addEventListener("load", () => span(true)); if (document.fonts) document.fonts.ready.then(() => span(true));
 }
 
 /* her cut-out stands on the ribbon: the bottom of the photo tucks just under the ticker's top edge */
