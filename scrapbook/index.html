@@ -669,7 +669,7 @@ const TAGS = [["UX Design",1,27,-3,"dark"]];
   let cols = 2;
   for (let c = 8; c >= 2; c--) { const cw = (W - pad * 2) / c - gap; const tot = order.reduce((t, k) => t + cw * SZ[k][1] / SZ[k][0] + gap, 0); if (tot / c >= H * 1.03) { cols = c; break; } }
   const cw = (W - pad * 2) / cols, hs = Array.from({ length: cols }, (_, c) => -20 - rnd(c + 7) * 60);
-  let html = "", n = 0;
+  let html = "", n = 0; const gone = [];
   for (let i = 0; i < order.length; i++) {
    let c = 0; for (let k = 1; k < cols; k++) if (hs[k] < hs[c]) c = k;
    if (hs[c] >= H) break;
@@ -678,6 +678,7 @@ const TAGS = [["UX Design",1,27,-3,"dark"]];
    const hit = zones.find(z => hs[c] < z.bottom && hs[c] + h > z.top && x1 > z.left && x0 < z.right);
    if (hit) { hs[c] = hit.bottom + gap; i--; continue; }   /* step over the feature images */
    const x = pad + c * cw + gap / 2 + (rnd(i + 3) - .5) * 10, r = ((rnd(i) - .5) * 5).toFixed(1);
+   if (k === "bg-htg2" || k === "bg-apple") { gone.push({ x, y: hs[c], w, h }); hs[c] += h + gap; n++; continue; }   /* keep their slots, show "art saves lives" there instead */
    const sticker = (k.startsWith("hb-") ? " sticker" : "") + (k === "bg-workshop2" ? " big" : "");
    const op = k === "rs-activity" ? ";--op:.4" : "";
    html += `<figure class="clip${sticker}" style="--op:.45${op};left:${x.toFixed(0)}px;top:${hs[c].toFixed(0)}px;width:${w.toFixed(0)}px;--r:${r}deg"><div class="ph"><img src="img/${k}.webp" width="${SZ[k][0]}" height="${SZ[k][1]}" alt="" loading="lazy" decoding="async"></div></figure>`;
@@ -691,6 +692,15 @@ const TAGS = [["UX Design",1,27,-3,"dark"]];
   });
   if (C) html += `<figure class="clip feat fill" style="--op:.4;left:${C.left.toFixed(0)}px;top:${C.top.toFixed(0)}px;width:${(C.right - C.left).toFixed(0)}px;height:${(C.bottom - C.top).toFixed(0)}px;--r:.6deg"><div class="ph"><img src="img/rs-calabrio.webp" width="825" height="900" alt="" decoding="async"></div></figure>`;
   if (R) html += `<figure class="clip feat" style="--op:.4;left:${R.left.toFixed(0)}px;top:${R.top.toFixed(0)}px;width:${R.w.toFixed(0)}px;--r:-1deg"><div class="ph"><img src="img/rs-activity.webp" width="640" height="391" alt="" decoding="async"></div></figure>`;
+  if (gone.length) {
+   let g = gone[0];
+   if (gone[1] && Math.abs((gone[1].y + gone[1].h / 2) - (g.y + g.h / 2)) < 400) {
+    const x0 = Math.min(g.x, gone[1].x), y0 = Math.min(g.y, gone[1].y), x1 = Math.max(g.x + g.w, gone[1].x + gone[1].w), y1 = Math.max(g.y + g.h, gone[1].y + gone[1].h);
+    g = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+   }
+   const w = Math.min(g.w * .62, g.h * 1.1 * 600 / 527, 420), h = w * 527 / 600;
+   html += `<figure class="clip feat" style="--op:.45;left:${(g.x + (g.w - w) / 2).toFixed(0)}px;top:${(g.y + (g.h - h) / 2).toFixed(0)}px;width:${w.toFixed(0)}px;--r:-6deg"><div class="ph"><img src="img/art-saves.webp" width="600" height="527" alt="" decoding="async"></div></figure>`;
+  }
   return { html, n };
  };
  const lay = () => {
