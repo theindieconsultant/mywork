@@ -72,6 +72,7 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
     <li><a href="#top">home</a></li>
     <li><a href="#about">about me</a></li>
     <li><a href="#methods">methods</a></li>
+    <li><a href="#systems">design systems</a></li>
     <li><a href="#connect">connect</a></li>
    </ul>
   </div>
@@ -318,6 +319,19 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
  </div>
 </section>
 
+<section class="scroll-sec" id="systems">
+ <div class="aboutboard sysboard" id="sysBoard" aria-hidden="true"></div>
+ <h2 class="title">Design Systems</h2>
+ <div class="syswrap">
+  <div class="journal sysnote">
+   <h3>Design System Leadership</h3>
+   <p>Filler for now: I build design systems as products, with their own users, roadmap and release notes. At Aroris I lead Prima, the foundation under our agentic healthcare platform: tokens, components and the patterns that let a small team ship like a big one.</p>
+   <p>Before that I was Creative Director of Optum’s Netra design system, scaling color, type and component guidance across product teams, and teaching the rest of the org how to use it well.</p>
+   <p>And yes, I put the color ramps on mugs. Adoption starts with a little delight.</p>
+  </div>
+ </div>
+</section>
+
 <style>
 /* ---------- the work: a sealed folder; the password opens the slide show ---------- */
 .work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
@@ -493,6 +507,18 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 .aboutboard .clip.bw img{filter:grayscale(1) contrast(1.06)}
 .aboutboard .tag{position:absolute;z-index:3}
 @media (max-width:820px){.aboutboard{columns:3 110px}.aboutboard .clip{margin-bottom:-14px}}
+/* collages: no neon edges; pieces cut off below the timeline are hidden */
+#board .clip .ph,.aboutboard .clip .ph{border:0;opacity:.92}
+#board .clip.sticker .ph,.aboutboard .clip.sticker .ph{filter:drop-shadow(2px 6px 6px rgba(40,20,0,.45))}
+.aboutboard .clip.off{visibility:hidden}
+.scroll-sec>*:not(.aboutboard){position:relative;z-index:1}
+#systems{position:relative;padding-top:clamp(70px,8vw,120px);padding-bottom:clamp(110px,12vw,180px)}
+.sysboard{columns:6 200px}
+.aboutboard .clip.tall{width:58%;margin-left:auto;margin-right:auto}
+.syswrap{display:flex;justify-content:center;margin-top:clamp(40px,5vw,70px)}
+.sysnote{width:min(640px,100%);text-align:center;transform:rotate(.8deg)}
+.sysnote p{text-align:center}
+@media (max-width:820px){.sysboard{columns:2 140px}}
 </style>
 
 <script>
@@ -525,23 +551,31 @@ const MORE = ["journey","bitovi","st-proto","booth","icons","netra-colors","card
  const HB = { "st-ux":1, "st-research":1, "st-workshops":1, "st-visual":1 };
  const list = CLIPS.map(c => c[0]).concat(MORE);
  const SZ = {"stickies":[520,489],"st-ux":[405,325],"prima-colors":[380,221],"calabrio-wall":[380,309],"dark-tablet":[420,336],"st-research":[385,313],"netra-totes":[420,248],"ig-stories":[380,373],"researchers":[420,315],"st-workshops":[440,265],"prima-mugs":[380,507],"characters":[400,212],"sticky-session":[400,269],"st-visual":[440,321],"journey":[400,332],"bitovi":[360,224],"st-proto":[405,315],"booth":[360,301],"icons":[360,251],"netra-colors":[400,208],"card-journey-map":[340,328],"quest-icons":[360,206],"rotary":[340,252],"aroris-devices":[520,299],"word-wheel":[380,285],"st-thinking":[440,278],"workshop":[420,261],"hand-phone":[320,421],"card-research":[340,333],"st-feedback":[440,312],"card-ux-design":[340,332],"st-journey":[440,459],"card-workshops":[340,330],"hb-ux":[405,325],"hb-research":[385,313],"hb-workshops":[440,265],"hb-visual":[440,321]};
+ Object.assign(SZ, {"pm-stack":[458,634],"pm-tumbler":[235,681],"pm-stack2":[445,698],"pp-a":[440,512],"pp-b":[440,601]});
  const rnd = i => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
+ /* a collage that fills its whole section; pieces whose top falls below `stopAt` (an element inside the section) are hidden */
+ const collage = (bd, list, stopAt, seed) => {
+  const piece = i => {
+   const img = list[i % list.length], sticker = img.startsWith("st-") || img.startsWith("pm-");
+   const src = HB[img] ? "hb-" + img.slice(3) : img, wh = SZ[src] || [400, 300];
+   const bw = (CLIPS.find(c => c[0] === img) || [])[5] === "bw" ? " bw" : "";
+   const r = ((rnd(i + seed) - .5) * 10).toFixed(1), dx = ((rnd(i + seed + 99) - .5) * 14).toFixed(1);
+   const tall = wh[1] / wh[0] > 1.8 ? " tall" : "";
+   return `<figure class="clip${sticker ? " sticker" : bw}${tall}" style="--r:${r}deg;--dx:${dx}%"><div class="ph"><img src="img/${src}.webp" width="${wh[0]}" height="${wh[1]}" alt="" loading="lazy" decoding="async"></div></figure>`;
+  };
+  let n = 0;
+  const fill = () => {
+   const colW = bd.querySelector(".clip")?.offsetWidth || 200;
+   while (n < 400 && bd.scrollWidth <= bd.clientWidth + colW * .5) { let h = ""; for (let k = 0; k < 6; k++) h += piece(n++); bd.insertAdjacentHTML("beforeend", h); }
+   if (stopAt) { const cut = stopAt.getBoundingClientRect().top - bd.getBoundingClientRect().top - 10;
+    bd.querySelectorAll(".clip").forEach(c => c.classList.toggle("off", c.offsetTop > cut)); }
+  };
+  fill(); addEventListener("resize", fill); setTimeout(fill, 800); addEventListener("load", fill);
+ };
  const bd = $("board");
- const piece = i => {
-  const img = list[i % list.length], sticker = img.startsWith("st-");
-  const src = HB[img] ? "hb-" + img.slice(3) : img, wh = SZ[src] || [400, 300];
-  const bw = (CLIPS.find(c => c[0] === img) || [])[5] === "bw" ? " bw" : "";
-  const r = ((rnd(i) - .5) * 10).toFixed(1), dx = ((rnd(i + 99) - .5) * 14).toFixed(1);
-  return `<figure class="clip${sticker ? " sticker" : bw}" style="--r:${r}deg;--dx:${dx}%"><div class="ph"><img src="img/${src}.webp" width="${wh[0]}" height="${wh[1]}" alt="" loading="lazy" decoding="async"></div></figure>`;
- };
  bd.innerHTML = `<span class="tag dark" style="left:2%;top:3%;--r:-3deg">UX Design</span>`;
- /* keep adding pieces until every visible column is full (the next one starts off to the right) */
- let n = 0;
- const fill = () => {
-  const colW = bd.querySelector(".clip")?.offsetWidth || 200;
-  while (n < 400 && bd.scrollWidth <= bd.clientWidth + colW * .5) { let h = ""; for (let k = 0; k < 6; k++) h += piece(n++); bd.insertAdjacentHTML("beforeend", h); }
- };
- fill(); addEventListener("resize", fill); setTimeout(fill, 800);
+ collage(bd, list, document.querySelector("#about .timeline"), 0);
+ collage($("sysBoard"), ["pm-stack","pp-a","pm-tumbler","prima-mugs","pm-stack2","pp-b","prima-colors","pm-tumbler","pm-stack","pp-b","pm-stack2","pp-a"], null, 40);
 }
 
 /* pin her photo near the top of her head */
