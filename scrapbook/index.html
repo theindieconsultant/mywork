@@ -171,10 +171,6 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
 .pencil{right:clamp(330px,38vw,620px);bottom:clamp(12px,3vh,38px);width:clamp(150px,14vw,210px);--r:-22deg}
 .pencil .lbl{left:6%;top:-34px;transform:rotate(18deg)}
 </style>
- <a class="obj pencil" href="#connect" aria-label="Write me a note">
-  <svg viewBox="0 0 210 30" aria-hidden="true"><path d="M2 15 L30 4 L30 26 Z" fill="#e9c99a"/><path d="M2 15 L11 11.5 L11 18.5 Z" fill="#2a2a2a"/><rect x="30" y="4" width="150" height="22" fill="#e9b32e"/><rect x="30" y="4" width="150" height="7" fill="#f2c64e"/><rect x="180" y="3" width="12" height="24" fill="#b8b8be"/><rect x="192" y="4" width="16" height="22" rx="3" fill="#f08a9c"/></svg>
-  <span class="lbl">write me</span>
- </a>
 </header>
 
 <style>
@@ -637,9 +633,19 @@ const MORE = ["journey","bitovi","st-proto","booth","icons","netra-colors","card
   if (innerWidth > 820) {
    if (sheet.parentNode !== hero) hero.insertBefore(sheet, me);
    const L = me.offsetLeft + me.offsetWidth * .55, R = (side ? side.offsetLeft : hero.offsetWidth) - 30;
+   /* centre the name card in the open paper between her shoulder and the right edge, with margin inside the paper */
+   intro.style.right = ""; intro.style.top = "";
+   const nh = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh")) || 90) + 56;
+   if (intro.offsetTop < nh) intro.style.top = nh + "px";
+   const w = intro.offsetWidth, a = me.offsetLeft + me.offsetWidth * .9, b = R - 48;
+   const x = Math.min(b - w, Math.max(a, (a + b) / 2 - w / 2));
+   intro.style.right = (hero.offsetWidth - x - w) + "px";
+   const need = intro.offsetTop + intro.offsetHeight + 150;
+   if (need > hero.offsetHeight + 2) { hero.style.minHeight = need + "px"; requestAnimationFrame(stand); }
    Object.assign(sheet.style, { inset: "auto", left: L + "px", width: Math.max(0, R - L) + "px", top: (intro.offsetTop - 34) + "px", height: (intro.offsetHeight + 74) + "px" });
   } else {
    if (sheet.parentNode !== intro) intro.prepend(sheet);
+   intro.style.right = ""; intro.style.top = ""; hero.style.minHeight = "";
    Object.assign(sheet.style, { inset: "", left: "", width: "", top: "", height: "" });
   }
  }
