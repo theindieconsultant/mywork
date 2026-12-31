@@ -576,6 +576,10 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 #board .clip.sticker .ph{border-radius:0;filter:drop-shadow(2px 4px 5px rgba(40,20,0,.35))}
 #board .clip .ph img{width:100%;height:auto}
 #board .clip:hover .ph{opacity:.45}
+/* let the last row of the collage finish below the section instead of being sliced off */
+.aboutboard{overflow:visible!important;box-shadow:none!important}
+#connect,footer{position:relative;z-index:1}
+html,body{overflow-x:clip}
 </style>
 
 <script>
