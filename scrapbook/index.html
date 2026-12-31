@@ -25,6 +25,12 @@ img{display:block;max-width:100%}
 </style>
 </head>
 <body>
+<div class="intro-film" id="introFilm" aria-hidden="true">
+ <video id="introVid" muted playsinline preload="auto" poster="media/intro-end.jpg"><source src="media/intro.mp4" type="video/mp4"></video>
+ <button type="button" class="intro-skip" id="introSkip">skip intro</button>
+</div>
+<script>/* the scrapbook intro runs on every load unless the visitor prefers less motion */
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.getElementById("introFilm").remove(); else document.documentElement.classList.add("filming");</script>
 
 <style>
 /* ---------- hero frame + nav strip ---------- */
@@ -620,6 +626,16 @@ html,body{overflow-x:clip}
 .plate h2{margin:0}
 #methods .title.ransom,.hire-head.ransom{display:flex;justify-content:flex-start;text-shadow:none;color:inherit}
 .hire-head.ransom{font-size:clamp(28px,3.4vw,48px);max-width:1200px}
+/* intro: the scrapbook being made, then the page settles in underneath */
+.intro-film{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#f6efe8;transition:opacity .9s ease,visibility 0s linear .9s}
+.intro-film video{height:100svh;width:auto;max-width:100vw;object-fit:cover;display:block;transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
+@media (max-aspect-ratio:9/16){.intro-film video{width:100vw;height:auto}}
+.intro-film.out{opacity:0;visibility:hidden}
+.intro-film video{clip-path:inset(0 0 .6% 0)}
+.intro-film{transition:opacity .7s ease .5s,visibility 0s linear 1.2s,background .5s ease}
+.intro-skip{position:absolute;right:18px;bottom:16px;padding:8px 14px;border:0;border-radius:2px;background:rgba(29,28,31,.78);color:#fbfaf6;font:13px/1 "Space Mono",monospace;cursor:pointer}
+.intro-skip:hover,.intro-skip:focus-visible{background:var(--ink);outline:2px solid var(--neon);outline-offset:2px}
+html.filming,html.filming body{overflow:hidden}
 </style>
 
 <script>
@@ -910,6 +926,38 @@ const frame = () => {
  requestAnimationFrame(frame);
 };
 requestAnimationFrame(frame);
+}
+
+/* intro film: hold the page's entrance animations until the scrapbook has been made, then hand over */
+{
+ const film = document.getElementById("introFilm");
+ if (film) {
+  const vid = document.getElementById("introVid"), held = document.getAnimations();
+  held.forEach(a => a.pause());
+  let done = false;
+  const finish = () => {
+   if (done) return; done = true;
+   /* she glides from the film to her spot on the board, then the film lifts away */
+   const me = document.getElementById("me"), vr = vid.getBoundingClientRect(), mr = me && me.getBoundingClientRect();
+   if (mr && mr.height && vid.currentTime > 3) {
+    const fh = vr.height * .8, fcx = vr.left + vr.width * .48, fcy = vr.top + vr.height * .5;   /* where she sits in the film's last frame */
+    const k = mr.height / fh, dx = (mr.left + mr.width / 2) - fcx, dy = (mr.top + mr.height / 2) - fcy;
+    vid.style.transformOrigin = `${fcx - vr.left}px ${fcy - vr.top}px`;
+    vid.style.transform = `translate(${dx}px,${dy}px) scale(${k})`;
+    film.style.background = "transparent";
+   }
+   film.classList.add("out"); document.documentElement.classList.remove("filming");
+   setTimeout(() => held.forEach(a => { try { a.play(); } catch (_) {} }), 250);
+   setTimeout(() => film.remove(), 1200);
+  };
+  vid.addEventListener("ended", () => { vid.pause(); finish(); });
+  document.getElementById("introSkip").addEventListener("click", finish);
+  film.addEventListener("click", e => { if (e.target === film) finish(); });
+  addEventListener("keydown", e => { if (e.key === "Escape") finish(); });
+  const p = vid.play(); if (p && p.catch) p.catch(finish);      /* autoplay blocked: go straight to the page */
+  setTimeout(() => { if (vid.paused && vid.currentTime === 0) finish(); }, 2500);
+  setTimeout(finish, 9000);                                       /* never hold the page longer than this */
+ }
 }
 </script>
 </body>
