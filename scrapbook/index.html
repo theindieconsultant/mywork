@@ -580,6 +580,8 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 .aboutboard{overflow:visible!important;box-shadow:none!important}
 #connect,footer{position:relative;z-index:1}
 html,body{overflow-x:clip}
+#board .clip:not(.feat) .ph{opacity:var(--op,.45)}
+#board .clip.feat .ph{opacity:var(--op,.45)}
 </style>
 
 <script>
@@ -609,9 +611,9 @@ const CLIPS = [
 const TAGS = [["UX Design",1,27,-3,"dark"]];
 /* ---------- About + Ask Me About background: a hand-laid collage, every image used once ---------- */
 {
- const SZ = {"dk-0317c":[560,401],"dk-040d3":[560,533],"dk-0cd34":[539,560],"dk-0db08":[560,336],"dk-0ddb8":[540,560],"dk-10f79":[481,560],"dk-1217":[540,560],"dk-128e":[539,560],"dk-12eff":[560,221],"dk-1e8ef":[539,560],"dk-2209":[540,560],"dk-24a4c":[481,560],"dk-283e6":[481,560],"dk-3059":[560,420],"dk-4117":[560,333],"dk-41b7":[481,560],"dk-4482":[481,560],"dk-54f1":[540,560],"dk-57fcc":[540,560],"dk-6b8b":[450,560],"dk-6bd96":[560,390],"dk-6d40":[539,560],"dk-7245":[540,560],"dk-76bd":[529,560],"dk-7720":[560,322],"dk-785e":[560,217],"dk-7d84":[560,340],"dk-7f3a":[481,560],"dk-820f":[560,342],"dk-830f":[540,560],"dk-8312":[560,404],"dk-9569":[539,560],"dk-9953":[540,560],"dk-99ec":[372,232],"dk-9f29":[560,366],"dk-a0411":[560,334],"dk-a85f":[540,560],"dk-a8b2":[539,560],"dk-ad35":[540,560],"dk-b02e":[560,333],"dk-b0cf":[540,560],"dk-b3d1":[481,560],"dk-b7a8":[425,560],"dk-b8ef":[560,316],"dk-c0b6":[560,533],"dk-c4b8":[560,326],"dk-c872":[560,311],"dk-cb7d":[481,560],"dk-cdd7":[420,560],"dk-d201":[560,189],"dk-d3f6":[540,560],"dk-d498":[560,550],"dk-df73":[560,244],"dk-e12b":[540,560],"dk-e2ee":[560,315],"dk-eee3":[481,560],"dk-fbf7":[481,560],"bg-headshot":[520,347],"bg-htg1":[520,693],"bg-htg2":[520,693],"bg-htg3":[520,693],"bg-htg4":[520,693],"bg-sushi":[469,700],"bg-sobd":[520,346],"bg-apple":[520,318],"bg-workshop":[520,252],"bg-card1":[458,700],"bg-card2":[458,700],"bg-card3":[458,700],"bg-card4":[458,700],"bg-card5":[455,700],"bg-card6":[455,700],"bg-card7":[455,700],"bg-card8":[455,700],"bg-card9":[455,700],"hb-ux":[405,325],"hb-research":[385,313],"hb-workshops":[440,265],"hb-visual":[440,321]};
- const WORK = ["dk-0cd34", "dk-1e8ef", "dk-24a4c", "dk-2209", "dk-0db08", "dk-a0411", "hb-ux", "dk-283e6", "dk-3059", "dk-d498", "dk-9569", "dk-7720", "dk-12eff", "dk-6bd96", "dk-d201", "dk-0ddb8", "dk-1217", "dk-4117", "hb-research", "dk-6d40", "dk-e2ee", "dk-9953", "dk-040d3", "dk-8312", "dk-7245", "dk-10f79", "dk-0317c", "dk-57fcc", "dk-128e", "dk-41b7", "hb-workshops", "dk-4482", "dk-54f1", "dk-6b8b", "dk-76bd", "dk-785e", "dk-7d84", "dk-7f3a", "dk-820f", "dk-830f", "dk-99ec", "dk-9f29", "hb-visual", "dk-a85f", "dk-a8b2", "dk-ad35", "dk-b02e", "dk-b0cf", "dk-b3d1", "dk-b7a8", "dk-b8ef", "dk-c0b6", "dk-c4b8", "dk-c872", "dk-cb7d", "dk-cdd7", "dk-d3f6", "dk-df73", "dk-e12b", "dk-eee3", "dk-fbf7"];   /* best slides first; whatever doesn't fit is simply left out, never repeated */
- const MINE = ["bg-card2", "bg-headshot", "bg-htg1", "bg-card3", "bg-sobd", "bg-card4", "bg-htg2", "bg-apple", "bg-card1", "bg-sushi", "bg-card5", "bg-htg3", "bg-workshop", "bg-card7", "bg-htg4", "bg-card6", "bg-card8", "bg-card9"];   /* her photos and trading cards, spread evenly top to bottom */
+ const SZ = {"rs-activity":[640,391],"dk-0317c":[560,401],"dk-040d3":[560,533],"dk-0cd34":[539,560],"dk-0db08":[560,336],"dk-0ddb8":[540,560],"dk-10f79":[481,560],"dk-1217":[540,560],"dk-128e":[539,560],"dk-12eff":[560,221],"dk-1e8ef":[539,560],"dk-2209":[540,560],"dk-24a4c":[481,560],"dk-283e6":[481,560],"dk-3059":[560,420],"dk-4117":[560,333],"dk-41b7":[481,560],"dk-4482":[481,560],"dk-54f1":[540,560],"dk-57fcc":[540,560],"dk-6b8b":[450,560],"dk-6bd96":[560,390],"dk-6d40":[539,560],"dk-7245":[540,560],"dk-76bd":[529,560],"dk-7720":[560,322],"dk-785e":[560,217],"dk-7d84":[560,340],"dk-7f3a":[481,560],"dk-820f":[560,342],"dk-830f":[540,560],"dk-8312":[560,404],"dk-9569":[539,560],"dk-9953":[540,560],"dk-99ec":[372,232],"dk-9f29":[560,366],"dk-a0411":[560,334],"dk-a85f":[540,560],"dk-a8b2":[539,560],"dk-ad35":[540,560],"dk-b02e":[560,333],"dk-b0cf":[540,560],"dk-b3d1":[481,560],"dk-b7a8":[425,560],"dk-b8ef":[560,316],"dk-c0b6":[560,533],"dk-c4b8":[560,326],"dk-c872":[560,311],"dk-cb7d":[481,560],"dk-cdd7":[420,560],"dk-d201":[560,189],"dk-d3f6":[540,560],"dk-d498":[560,550],"dk-df73":[560,244],"dk-e12b":[540,560],"dk-e2ee":[560,315],"dk-eee3":[481,560],"dk-fbf7":[481,560],"bg-headshot":[520,347],"bg-htg1":[520,693],"bg-htg2":[520,693],"bg-htg3":[520,693],"bg-htg4":[520,693],"bg-sushi":[469,700],"bg-sobd":[520,346],"bg-apple":[520,318],"bg-workshop":[520,252],"bg-card1":[458,700],"bg-card2":[458,700],"bg-card3":[458,700],"bg-card4":[458,700],"bg-card5":[455,700],"bg-card6":[455,700],"bg-card7":[455,700],"bg-card8":[455,700],"bg-card9":[455,700],"hb-ux":[405,325],"hb-research":[385,313],"hb-workshops":[440,265],"hb-visual":[440,321]};
+ const WORK = ["dk-0cd34", "dk-1e8ef", "dk-24a4c", "dk-2209", "dk-0db08", "dk-a0411", "hb-ux", "dk-283e6", "dk-d498", "dk-9569", "dk-7720", "dk-12eff", "dk-6bd96", "dk-d201", "dk-0ddb8", "dk-1217", "dk-4117", "hb-research", "dk-6d40", "dk-e2ee", "dk-9953", "dk-8312", "dk-7245", "dk-10f79", "dk-0317c", "dk-57fcc", "dk-128e", "dk-41b7", "hb-workshops", "dk-4482", "dk-54f1", "dk-6b8b", "dk-76bd", "dk-785e", "dk-7d84", "dk-7f3a", "dk-820f", "dk-830f", "dk-99ec", "dk-9f29", "hb-visual", "dk-a85f", "dk-a8b2", "dk-ad35", "dk-b02e", "dk-b0cf", "dk-b3d1", "dk-b7a8", "dk-b8ef", "dk-c0b6", "dk-c4b8", "dk-c872", "dk-cb7d", "dk-cdd7", "dk-d3f6", "dk-df73", "dk-e12b", "dk-eee3", "dk-fbf7"];   /* best slides first; whatever doesn't fit is simply left out, never repeated */
+ const MINE = ["bg-card2", "bg-headshot", "bg-htg1", "bg-card3", "bg-sobd", "bg-card4", "bg-htg2", "bg-apple", "bg-card1", "bg-sushi", "bg-card5", "bg-htg3", "bg-workshop", "bg-card7", "bg-htg4", "bg-card8", "bg-card9"];   /* her photos and trading cards, spread evenly top to bottom */
  const rnd = i => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
  /* weave her photos evenly into the first `count` pieces, so every one of them lands on the board */
  const weave = count => { const n = Math.max(count, MINE.length + 1), step = n / MINE.length, out = []; let w = 0, m = 0;
@@ -630,8 +632,17 @@ const TAGS = [["UX Design",1,27,-3,"dark"]];
   const mid = (t + btm) / 2, half = Math.max(btm - t, fh) / 2 + 24;
   return { top: mid - half, bottom: mid + half, fw, mid };
  };
+ /* the research-activity photo sits behind the Netra and Calabrio cards in "Ask me about" */
+ const rsZone = () => {
+  const cards = document.querySelectorAll("#methodList > li"); if (cards.length < 5) return null;
+  const b = bd.getBoundingClientRect(), a = cards[3].getBoundingClientRect(), c = cards[4].getBoundingClientRect();
+  const left = a.left - b.left - 20, right = c.right - b.left + 20, w = right - left, h = w * 391 / 640;
+  const mid = (Math.min(a.top, c.top) + Math.max(a.bottom, c.bottom)) / 2 - b.top;
+  return { left, right, top: mid - h / 2, bottom: mid + h / 2, w, h };
+ };
  const place = (order, W, H) => {
-  const gap = 14, pad = 10, Z = zoneOf(W);
+  const gap = 14, pad = 10, Z = zoneOf(W), R = rsZone();
+  const zones = []; if (Z) zones.push({ top: Z.top, bottom: Z.bottom, left: -1e4, right: 1e4 }); if (R) zones.push(R);
   /* pick the column count that the pieces can fill on their own, without repeats */
   let cols = 2;
   for (let c = 8; c >= 2; c--) { const cw = (W - pad * 2) / c - gap; const tot = order.reduce((t, k) => t + cw * SZ[k][1] / SZ[k][0] + gap, 0); if (tot / c >= H * 1.03) { cols = c; break; } }
@@ -641,16 +652,20 @@ const TAGS = [["UX Design",1,27,-3,"dark"]];
    let c = 0; for (let k = 1; k < cols; k++) if (hs[k] < hs[c]) c = k;
    if (hs[c] >= H) break;
    const k = order[i], w = cw - gap, h = w * SZ[k][1] / SZ[k][0];
-   if (Z && hs[c] < Z.bottom && hs[c] + h > Z.top) { hs[c] = Z.bottom + gap; i--; continue; }   /* skip over the feature band */
+   const x0 = pad + c * cw, x1 = x0 + cw;
+   const hit = zones.find(z => hs[c] < z.bottom && hs[c] + h > z.top && x1 > z.left && x0 < z.right);
+   if (hit) { hs[c] = hit.bottom + gap; i--; continue; }   /* step over the feature images */
    const x = pad + c * cw + gap / 2 + (rnd(i + 3) - .5) * 10, r = ((rnd(i) - .5) * 5).toFixed(1);
    const sticker = k.startsWith("hb-") ? " sticker" : "";
-   html += `<figure class="clip${sticker}" style="left:${x.toFixed(0)}px;top:${hs[c].toFixed(0)}px;width:${w.toFixed(0)}px;--r:${r}deg"><div class="ph"><img src="img/${k}.webp" width="${SZ[k][0]}" height="${SZ[k][1]}" alt="" loading="lazy" decoding="async"></div></figure>`;
+   const op = k === "rs-activity" ? ";--op:.4" : "";
+   html += `<figure class="clip${sticker}" style="--op:.45${op};left:${x.toFixed(0)}px;top:${hs[c].toFixed(0)}px;width:${w.toFixed(0)}px;--r:${r}deg"><div class="ph"><img src="img/${k}.webp" width="${SZ[k][0]}" height="${SZ[k][1]}" alt="" loading="lazy" decoding="async"></div></figure>`;
    hs[c] += h + gap; n++;
   }
   if (Z) FEAT.forEach(([k, iw, ih], j) => {
    const w = Z.fw, h = w * ih / iw, x = j ? W - pad - W * .05 - w : pad + W * .05, r = j ? 1.5 : -1.5;
    html += `<figure class="clip feat" style="left:${x.toFixed(0)}px;top:${(Z.mid - h / 2).toFixed(0)}px;width:${w.toFixed(0)}px;--r:${r}deg"><div class="ph"><img src="img/${k}.webp" width="${iw}" height="${ih}" alt="" decoding="async"></div></figure>`;
   });
+  if (R) html += `<figure class="clip feat" style="--op:.4;left:${R.left.toFixed(0)}px;top:${R.top.toFixed(0)}px;width:${R.w.toFixed(0)}px;--r:-1deg"><div class="ph"><img src="img/rs-activity.webp" width="640" height="391" alt="" decoding="async"></div></figure>`;
   return { html, n };
  };
  const lay = () => {
