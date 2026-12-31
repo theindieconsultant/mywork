@@ -260,7 +260,7 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
    <figure class="bigshot shot-c"><i class="tape2" style="left:calc(50% - 55px);--tr:3deg" aria-hidden="true"></i><img src="img/about-mug.webp" alt="Heatherlee holding a Prima DS mug in front of the Aroris mission wall" loading="lazy"></figure>
   </div>
   <div class="mid">
-   <div class="plate"><span class="hand">I’m Heatherlee</span><b>ABOUT ME</b></div>
+   <div class="plate"><b>ABOUT ME</b></div>
    <div class="journal">
     <h3>From enterprise product designer to 0→1 builder</h3>
     <p>In early 2025 I moved into the startup world to stretch my design skills and AI fluency and to build agentic experiences. I bring a deep background in B2B enterprise UX, a track record of driving design system adoption at scale, and a platform mindset.</p>
@@ -271,10 +271,9 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
   </div>
   <div class="col-r">
    <figure class="vid"><picture><source srcset="img/big-check-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/big-check.webp" alt="Heatherlee holding a giant $1,000 Rotary entrepreneurship award check, surrounded by doodled stars" loading="lazy" decoding="async"></picture></figure>
-   <div class="writeme"><a href="#connect">write me<svg viewBox="0 0 60 46" aria-hidden="true"><path d="M50 2 C 30 6, 20 18, 18 40 M8 30 L18 42 L28 30" fill="none" stroke="#1d1c1f" stroke-width="2.2" stroke-linecap="round"/></svg></a></div>
   </div>
  </div>
- <ul class="hiretags" aria-label="What I do"><li class="t1" style="--r:-3deg">Design Systems</li><li class="t2" style="--r:2deg">Agentic UX</li><li class="t3" style="--r:-1.5deg">B2B &amp; Enterprise SaaS</li><li class="t4" style="--r:3deg">Design Leadership</li><li class="t5" style="--r:-2deg">Human-in-the-Loop AI</li><li class="t6" style="--r:1.5deg">UX Research</li><li class="t7" style="--r:-2.5deg">Discovery Design</li><li class="t8" style="--r:2.5deg">Rapid Prototyping</li><li class="t9" style="--r:-1deg">Workshop Facilitation</li><li class="t10" style="--r:1deg">User Testing</li></ul>
+ <ul class="hiretags" aria-label="What I do"><li class="neo" style="--r:-3deg">Design Systems</li><li class="neo" style="--r:2deg">Agentic UX</li><li class="kraft" style="--r:-1.5deg">B2B &amp; Enterprise SaaS</li><li class="neo" style="--r:3deg">Design Leadership</li><li class="t5" style="--r:-2deg">Human-in-the-Loop AI</li><li class="kraft" style="--r:1.5deg">UX Research</li><li class="neo" style="--r:-2.5deg">Discovery Design</li><li class="kraft" style="--r:2.5deg">Rapid Prototyping</li><li class="neo" style="--r:-1deg">Workshop Facilitation</li><li class="kraft" style="--r:1deg">User Testing</li></ul>
  <div class="tl-sheet">
   <h3 class="tl-head">I have over a decade of B2B experience doing research, UI design, and UX strategy.</h3>
   <div class="tl-scroll"><div class="tl" role="img" aria-label="Career timeline: Best Buy UX mobile analyst 2012; Optum senior UX designer 2014; lead UX designer for Mayo Clinic, Securian Financial and General Mills 2017; Azul 7 staff UXer 2018; Optum creative director for UX and design systems 2019; Black Designers Ignite founder 2020; Apple via Bitovi senior product designer 2022; Aroris Health founding to principal designer 2025 to now.">
@@ -588,6 +587,10 @@ html,body{overflow-x:clip}
 #board .clip.under{z-index:0}
 #board .clip.under .ph{border-radius:0;filter:none}
 #board .clip.under .ph img{object-position:50% 50%}
+/* tags: two styles only (neon label tape, kraft with stitching) plus the ticket stub */
+.hiretags .neo{background:linear-gradient(#e2fb6a,var(--neon));font:15px/1 var(--type);letter-spacing:.12em;text-transform:uppercase;padding:11px 16px;border-radius:3px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);color:var(--ink)}
+.hiretags .kraft{background:#c9a274;color:#2a1d10;border-radius:4px;outline:2px dashed rgba(255,255,255,.75);outline-offset:-6px;padding:12px 20px;font:600 16px/1.2 var(--body)}
+@media (max-width:820px){.hiretags .neo{font-size:13px}.hiretags .kraft{font-size:14px}}
 </style>
 
 <script>
@@ -694,7 +697,7 @@ const TAGS = [["UX Design",1,27,-3,"dark"]];
   const W = bd.clientWidth, H = bd.clientHeight;
   const first = place(weave(WORK.length + MINE.length), W, H);      /* how many pieces fit */
   const final = place(weave(Math.max(1, first.n - 4)), W, H);                        /* then spread her photos across exactly that many */
-  bd.innerHTML = `<span class="tag dark" style="left:2%;top:3%;--r:-3deg">UX Design</span>` + final.html;
+  bd.innerHTML = final.html;
  };
  /* the collage starts right under the scrolling ribbon and runs on behind the "Ask me about" cards */
  let lastW = 0, lastH = 0;
