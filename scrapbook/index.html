@@ -276,6 +276,7 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
     <p>Today I’m the founding, now principal, product designer at Aroris Health, designing end-to-end agentic workflows for clinicians across the US.</p>
    </div>
    <p class="xp">Experienced UX Professional</p>
+   <img class="xp-st" src="img/st-research.webp" alt="" aria-hidden="true">
   </div>
   <div class="col-r">
    <figure class="vid"><picture><source srcset="img/big-check-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/big-check.webp" alt="Heatherlee holding a giant $1,000 Rotary entrepreneurship award check, surrounded by doodled stars" loading="lazy" decoding="async"></picture></figure>
@@ -390,7 +391,7 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
   <div class="side-notes">
    <span class="lbl" style="--r:-2deg">or email me: <a href="mailto:heatherlee.ux@gmail.com">heatherlee.ux@gmail.com</a></span>
    <span class="lbl" style="--r:1.5deg">or find me on <a href="https://www.linkedin.com/in/heatherleenguyen/">LinkedIn</a></span>
-   <img src="img/st-feedback.webp" alt="" aria-hidden="true">
+   <img src="img/st-journey.webp" alt="" aria-hidden="true">
   </div>
  </div>
 </section>
@@ -696,9 +697,7 @@ html,body{overflow-x:clip}
 .hero{perspective:1400px}
 .pop-bit{position:absolute;z-index:14;width:9px;height:14px;border-radius:2px;pointer-events:none}
 .me-peel{position:absolute;z-index:35;pointer-events:none;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(10px 14px 10px rgba(40,20,0,.4))}
-/* About: the text box sits in front of the big-check cut-out so no words are covered; the check shifts right a touch */
-#about .mid{position:relative;z-index:6}
-#about .vid{margin-left:-8%!important;width:132%!important}
+.xp-st{display:block;width:clamp(150px,13vw,210px);margin:6px auto -6px;transform:rotate(-4deg);filter:var(--neonline) drop-shadow(2px 6px 5px rgba(40,20,0,.4))}
 </style>
 
 <script>
@@ -880,14 +879,14 @@ if (!reduce) {
 
 /* methods: [title, note, sticker, sticker tilt, card tilt, pin color] */
 const METHODS = [
- ["Move ♥ Me Prototype","monie","st-resize",10,-1.5,"var(--red)"],
- ["The Prima Design System","prima-mugs","st-research",-8,1.5,"var(--blue)"],
- ["Consulting with Apple","ft-apple","st-thinking",6,-1,"var(--yellow)"],
- ["The Netra Design System","netra-colors","st-feedback",-6,2,"#f4f4f4"],
- ["Calabrio Merger Research","rs-calabrio","st-proto",9,-2,"var(--red)"],
+ ["Move ♥ Me Prototype","ask-moveme","st-resize",10,-1.5,"var(--red)"],
+ ["The Prima Design System","ask-prima","st-research",-8,1.5,"var(--blue)"],
+ ["Consulting with Apple","ask-apple","st-thinking",6,-1,"var(--yellow)"],
+ ["The Netra Design System","ask-netra","st-feedback",-6,2,"#f4f4f4"],
+ ["Calabrio Merger Research","ask-calabrio","st-proto",9,-2,"var(--red)"],
  ["AARP / UnitedHealth Research","rs-activity","st-journey",-7,1,"var(--blue)"],
 ];
-$("methodList").innerHTML = METHODS.map(([t,n,img,sr,r,c])=>`<li class="card" style="--r:${r}deg;--sr:${sr}deg"><i class="pin" style="--c:${c}" aria-hidden="true"></i><h3>${t}</h3><figure class="cardpic"><img src="img/${n}.webp" alt="" loading="lazy"></figure><img src="img/${img}.webp" alt="" aria-hidden="true" loading="lazy"></li>`).join("");
+$("methodList").innerHTML = METHODS.map(([t,n,img,sr,r,c])=>`<li class="card" style="--r:${r}deg;--sr:${sr}deg"><i class="pin" style="--c:${c}" aria-hidden="true"></i><h3>${t}</h3><figure class="cardpic"><img src="img/${n}.webp" alt="" loading="lazy"></figure></li>`).join("");
 
 /* connect: send the note by email (same service as the Deck Room comments) */
 const form = $("noteForm"), status = $("status"), sendBtn = $("sendBtn");
@@ -1106,6 +1105,27 @@ requestAnimationFrame(frame);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) window.toonFinal && toonFinal();
   else setTimeout(() => window.toonStart && toonStart(), 1600);
  }
-}</script>
+}
+/* About: the big-check cut-out sits on top of the text box's edge, nudged just far enough right that it never covers a word */
+{
+ const jr = document.querySelector("#about .journal"), vd = document.querySelector("#about .vid"), vi = vd && vd.querySelector("img");
+ if (jr && vi) {
+  const fit = () => {
+   vd.style.translate = "";
+   if (innerWidth <= 820) return;
+   const a = jr.getBoundingClientRect(), pr = parseFloat(getComputedStyle(jr).paddingRight) || 0;
+   /* each line of words vs the check's real outline at that height (measured across every frame) */
+   const EDGE = [1.0, 0.83, 0.74, 0.733, 0.752, 0.485, 0.445, 0.43, 0.415, 0.092, 0.075, 0.068, 0.058, 0.025, 0.01, 0.01, 0.015, 0.01, 0.0, 0.0, 0.0, 0.0, 0.052, 0.223, 0.263, 0.263, 0.268, 0.282, 0.292, 0.122, 0.122, 0.072, 0.072, 0.142, 0.145, 0.318, 0.31, 0.3, 0.3, 0.305], rg = document.createRange(), v = vi.getBoundingClientRect(); let need = 0;
+   jr.querySelectorAll("h3,p").forEach(el => { rg.selectNodeContents(el); for (const r of rg.getClientRects()) {
+    for (let k = 0; k < EDGE.length; k++) {
+     const y0 = v.top + v.height * k / EDGE.length, y1 = v.top + v.height * (k + 1) / EDGE.length;
+     if (y1 > r.top && y0 < r.bottom && EDGE[k] < 1) need = Math.max(need, r.right + 12 - (v.left + v.width * EDGE[k]));
+    } } });
+   if (need > 0) vd.style.translate = need + "px 0";
+  };
+  fit(); addEventListener("resize", fit); addEventListener("load", fit); vi.addEventListener("load", fit); if (document.fonts) document.fonts.ready.then(fit);
+ }
+}
+</script>
 </body>
 </html>
