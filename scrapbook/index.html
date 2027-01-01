@@ -276,6 +276,7 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
     <p>Today I’m the founding, now principal, product designer at Aroris Health, designing end-to-end agentic workflows for clinicians across the US.</p>
    </div>
    <p class="xp">Experienced UX Professional</p>
+   <img class="xp-st" src="img/st-research.webp" alt="" aria-hidden="true">
   </div>
   <div class="col-r">
    <figure class="vid"><picture><source srcset="img/big-check-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/big-check.webp" alt="Heatherlee holding a giant $1,000 Rotary entrepreneurship award check, surrounded by doodled stars" loading="lazy" decoding="async"></picture></figure>
@@ -390,7 +391,7 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
   <div class="side-notes">
    <span class="lbl" style="--r:-2deg">or email me: <a href="mailto:heatherlee.ux@gmail.com">heatherlee.ux@gmail.com</a></span>
    <span class="lbl" style="--r:1.5deg">or find me on <a href="https://www.linkedin.com/in/heatherleenguyen/">LinkedIn</a></span>
-   <img src="img/st-feedback.webp" alt="" aria-hidden="true">
+   <img src="img/st-resize.webp" alt="" aria-hidden="true">
   </div>
  </div>
 </section>
@@ -696,6 +697,7 @@ html,body{overflow-x:clip}
 .hero{perspective:1400px}
 .pop-bit{position:absolute;z-index:14;width:9px;height:14px;border-radius:2px;pointer-events:none}
 .me-peel{position:absolute;z-index:35;pointer-events:none;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(10px 14px 10px rgba(40,20,0,.4))}
+.xp-st{display:block;width:clamp(150px,13vw,210px);margin:6px auto -6px;transform:rotate(-4deg);filter:var(--neonline) drop-shadow(2px 6px 5px rgba(40,20,0,.4))}
 </style>
 
 <script>
@@ -884,7 +886,7 @@ const METHODS = [
  ["Calabrio Merger Research","ask-calabrio","st-proto",9,-2,"var(--red)"],
  ["AARP / UnitedHealth Research","rs-activity","st-journey",-7,1,"var(--blue)"],
 ];
-$("methodList").innerHTML = METHODS.map(([t,n,img,sr,r,c])=>`<li class="card" style="--r:${r}deg;--sr:${sr}deg"><i class="pin" style="--c:${c}" aria-hidden="true"></i><h3>${t}</h3><figure class="cardpic"><img src="img/${n}.webp" alt="" loading="lazy"></figure><img src="img/${img}.webp" alt="" aria-hidden="true" loading="lazy"></li>`).join("");
+$("methodList").innerHTML = METHODS.map(([t,n,img,sr,r,c])=>`<li class="card" style="--r:${r}deg;--sr:${sr}deg"><i class="pin" style="--c:${c}" aria-hidden="true"></i><h3>${t}</h3><figure class="cardpic"><img src="img/${n}.webp" alt="" loading="lazy"></figure></li>`).join("");
 
 /* connect: send the note by email (same service as the Deck Room comments) */
 const form = $("noteForm"), status = $("status"), sendBtn = $("sendBtn");
