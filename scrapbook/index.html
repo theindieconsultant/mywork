@@ -696,8 +696,9 @@ html,body{overflow-x:clip}
 .hero{perspective:1400px}
 .pop-bit{position:absolute;z-index:14;width:9px;height:14px;border-radius:2px;pointer-events:none}
 .me-peel{position:absolute;z-index:35;pointer-events:none;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(10px 14px 10px rgba(40,20,0,.4))}
-/* About: the big-check cut-out still overlaps the text box, but the words stay clear of it */
-#about .journal h3{padding-right:0}
+/* About: the text box sits in front of the big-check cut-out so no words are covered; the check shifts right a touch */
+#about .mid{position:relative;z-index:6}
+#about .vid{margin-left:-8%!important;width:132%!important}
 </style>
 
 <script>
@@ -1105,21 +1106,6 @@ requestAnimationFrame(frame);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) window.toonFinal && toonFinal();
   else setTimeout(() => window.toonStart && toonStart(), 1600);
  }
-}
-/* About: keep the words clear of the big-check cut-out that overlaps the text box */
-{
- const jr = document.querySelector("#about .journal"), vi = document.querySelector("#about .vid img");
- if (jr && vi) {
-  const fit = () => {
-   jr.style.paddingRight = "";
-   if (innerWidth <= 820) return;
-   const a = jr.getBoundingClientRect(), v = vi.getBoundingClientRect(), edge = v.left + v.width * .07;   /* where the check's outline starts */
-   const base = parseFloat(getComputedStyle(jr).paddingRight) || 0, over = a.right - edge;
-   if (over > 0) jr.style.paddingRight = (base + over + 14) + "px";
-  };
-  fit(); addEventListener("resize", fit); addEventListener("load", fit); vi.addEventListener("load", fit);
- }
-}
-</script>
+}</script>
 </body>
 </html>
