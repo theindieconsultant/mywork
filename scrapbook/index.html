@@ -695,6 +695,7 @@ html,body{overflow-x:clip}
 .foot b{font-weight:700}
 .hero{perspective:1400px}
 .pop-bit{position:absolute;z-index:14;width:9px;height:14px;border-radius:2px;pointer-events:none}
+.me-peel{position:absolute;z-index:12;pointer-events:none;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(10px 14px 10px rgba(40,20,0,.4))}
 </style>
 
 <script>
@@ -1070,44 +1071,49 @@ requestAnimationFrame(frame);
    W(toy, [{ opacity: 0, filter: "brightness(3) blur(6px)", transform: "rotateY(-180deg) scale(.9)" }, { opacity: 1, filter: "brightness(1) blur(0)", transform: "none" }],
      { duration: 550, easing: "cubic-bezier(.2,.8,.2,1)" });
   });
-  /* 2. the toy is peeled off the board like a sticker, from the bottom corner up */
-  T(2400, () => {
-   toy.style.transformOrigin = "100% 0";
-   W(toy, [
-    { transform: "none", filter: "drop-shadow(0 0 0 rgba(0,0,0,0))" },
-    { transform: "perspective(900px) rotate3d(1,-1,0,18deg) translateY(-1%)", offset: .35 },
-    { transform: "perspective(900px) rotate3d(1,-1,0,55deg) translate(4%,-8%) scale(.94)", offset: .75, opacity: 1 },
-    { transform: "perspective(900px) rotate3d(1,-1,0,78deg) translate(8%,-16%) scale(.86)", opacity: 0 }],
-    { duration: 1100, easing: "cubic-bezier(.5,0,.6,1)", fill: "forwards" });
-  });
-  /* 3. in its place a balloon of her puffs up, rises a little ... */
-  T(3400, () => {
-   layer = document.createElement("div"); layer.className = "me-toon"; layer.innerHTML = `<img alt="" src="${fresh("toon-balloon")}">`;
-   hero.insertBefore(layer, me.nextSibling); fitLayer();
-   W(layer.firstChild, [{ transform: "scale(.55)", opacity: 0 }, { transform: "scale(1.06)", opacity: 1, offset: .6 }, { transform: "none", opacity: 1 }], { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)" });
-  });
-  T(4900, () => W(layer.firstChild, [
-   { transform: "translate(0,0) rotate(0)" }, { transform: "translate(8px,-6%) rotate(-3deg)", offset: .5 }, { transform: "translate(-4px,-12%) rotate(2deg)" }],
-   { duration: 1300, easing: "ease-in-out", fill: "forwards" }));
-  /* 4. ... then pops, and the toy drops back into place and wobbles until it balances */
-  T(6250, () => {
-   const r = layer.getBoundingClientRect(), hr = hero.getBoundingClientRect(), cx = r.left - hr.left + r.width / 2, cy = r.top - hr.top + r.height * .32;
-   W(layer.firstChild, [{ transform: "translate(-4px,-12%) rotate(2deg) scale(1)", opacity: 1 }, { transform: "translate(-4px,-12%) scale(1.3)", opacity: 0 }], { duration: 160, fill: "forwards" }).onfinish = () => { layer.remove(); };
-   for (let k = 0; k < 18; k++) {   /* a burst of foil confetti */
-    const bit = document.createElement("i"); bit.className = "pop-bit"; const a = k / 18 * Math.PI * 2, d = 90 + Math.random() * 120;
-    bit.style.cssText = `left:${cx}px;top:${cy}px;background:${["#d5f53c", "#f2c21b", "#c98f3a", "#fff", "#8a5a2b"][k % 5]}`;
-    hero.appendChild(bit);
-    W(bit, [{ transform: "translate(-50%,-50%) scale(1)", opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d + 40}px)) rotate(${k * 47}deg) scale(.6)`, opacity: 0 }],
-      { duration: 700 + Math.random() * 300, easing: "cubic-bezier(.1,.7,.3,1)", fill: "forwards" }).onfinish = () => bit.remove();
-   }
-   toy.getAnimations().forEach(x => x.cancel()); toy.style.transformOrigin = "";
-   W(toy, [
-    { transform: "translateY(-14%) scale(.9)", opacity: 0, offset: 0 },
-    { transform: "translateY(-14%) scale(1)", opacity: 1, offset: .12, easing: "cubic-bezier(.55,0,1,.45)" },
-    { transform: "translateY(0) rotate(0) scaleY(.93)", offset: .4, easing: "ease-out" },
-    { transform: "translateY(-3%) rotate(7deg) scaleY(1.02)", offset: .55 },
-    { transform: "rotate(-5deg)", offset: .67 }, { transform: "rotate(3deg)", offset: .78 }, { transform: "rotate(-1.2deg)", offset: .89 },
-    { transform: "none", offset: 1 }], { duration: 1500 });
+  /* 2. the toy is peeled off the board like a sticker: a real fold from the bottom corner, white backing showing */
+  const toyImg = new Image(); toyImg.src = "img/toy-me.webp";
+  T(2300, () => {
+   const w = toy.offsetWidth, h = toy.offsetHeight, cv = document.createElement("canvas"), X = w, Y = h;
+   cv.width = w * 3; cv.height = h * 3; cv.className = "me-peel";
+   Object.assign(cv.style, { left: (toy.offsetLeft - w) + "px", top: (toy.offsetTop - h) + "px", width: w * 3 + "px", height: h * 3 + "px", translate: toy.style.translate });
+   hero.insertBefore(cv, toy.nextSibling); toy.style.visibility = "hidden";
+   const back = document.createElement("canvas"); back.width = w; back.height = h;   /* the sticker's white backing */
+   const bx = back.getContext("2d"); bx.drawImage(toyImg, 0, 0, w, h); bx.globalCompositeOperation = "source-in";
+   const gr = bx.createLinearGradient(0, 0, w, h); gr.addColorStop(0, "#ffffff"); gr.addColorStop(1, "#dcd6cc"); bx.fillStyle = gr; bx.fillRect(0, 0, w, h);
+   const c = cv.getContext("2d"), L = (w + h) * 3, len = Math.hypot(w, h), dx = -w / len, dy = -h / len, nx = -dy, ny = dx;
+   const half = (qx, qy, sgn) => { c.beginPath(); c.moveTo(qx + nx * L, qy + ny * L); c.lineTo(qx - nx * L, qy - ny * L); c.lineTo(qx - nx * L - sgn * dx * L, qy - ny * L - sgn * dy * L); c.lineTo(qx + nx * L - sgn * dx * L, qy + ny * L - sgn * dy * L); c.closePath(); };
+   const draw = t => {
+    const qx = w + dx * len * t, qy = h + dy * len * t;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
+    c.setTransform(1, 0, 0, 1, X, Y); c.save(); half(qx, qy, -1); c.clip(); c.drawImage(toyImg, 0, 0, w, h); c.restore();   /* still stuck down */
+    const R00 = nx * nx - ny * ny, R01 = 2 * nx * ny, R11 = ny * ny - nx * nx;
+    c.setTransform(R00, R01, R01, R11, X + qx - (R00 * qx + R01 * qy), Y + qy - (R01 * qx + R11 * qy));
+    c.save(); half(qx, qy, 1); c.clip(); c.shadowColor = "rgba(40,20,0,.35)"; c.shadowBlur = 18; c.drawImage(back, 0, 0); c.restore();   /* folded-over flap */
+   };
+   const t0 = performance.now(), D = 1000;
+   const step = now => { const k = Math.min(1, (now - t0) / D), e = k * k * (3 - 2 * k); draw(e * .48); if (k < 1) requestAnimationFrame(step); };
+   requestAnimationFrame(step);
+   /* 3. one swift motion: the peeled sticker spins and rises, turning into the balloon of her */
+   T(D + 100, () => {
+    W(cv, [{ transform: "rotateY(0) translateY(0)", opacity: 1 }, { transform: "rotateY(90deg) translateY(-4%)", opacity: 0 }], { duration: 380, easing: "ease-in", fill: "forwards" }).onfinish = () => cv.remove();
+    layer = document.createElement("div"); layer.className = "me-toon"; layer.innerHTML = '<img alt="" src="img/toon-balloon-still.webp">';
+    hero.insertBefore(layer, toy.nextSibling); fitLayer();
+    W(layer.firstChild, [{ transform: "rotateY(-90deg) translateY(-4%) scale(.9)", opacity: 0 }, { transform: "rotateY(0) translateY(-13%) scale(1)", opacity: 1 }],
+      { duration: 620, delay: 300, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" });
+   });
+   /* 4. the balloon pops and the toy drops back into place and wobbles until it balances */
+   T(D + 1250, () => {
+    W(layer.firstChild, [{ transform: "translateY(-13%) scale(1)", opacity: 1 }, { transform: "translateY(-13%) scale(1.25)", opacity: 0 }], { duration: 150, fill: "forwards" }).onfinish = () => layer.remove();
+    toy.style.visibility = ""; toy.getAnimations().forEach(x => x.cancel());
+    W(toy, [
+     { transform: "translateY(-13%) scale(.92)", opacity: 0, offset: 0 },
+     { transform: "translateY(-13%) scale(1)", opacity: 1, offset: .1, easing: "cubic-bezier(.55,0,1,.45)" },
+     { transform: "translateY(0) rotate(0) scaleY(.93)", offset: .38, easing: "ease-out" },
+     { transform: "translateY(-3%) rotate(7deg) scaleY(1.02)", offset: .53 },
+     { transform: "rotate(-5deg)", offset: .66 }, { transform: "rotate(3deg)", offset: .78 }, { transform: "rotate(-1.2deg)", offset: .89 },
+     { transform: "none", offset: 1 }], { duration: 1450 });
+   });
   });
  };
 }
