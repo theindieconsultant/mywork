@@ -1071,7 +1071,7 @@ requestAnimationFrame(frame);
    W(toy, [{ opacity: 0, filter: "brightness(3) blur(6px)", transform: "rotateY(-180deg) scale(.9)" }, { opacity: 1, filter: "brightness(1) blur(0)", transform: "none" }],
      { duration: 550, easing: "cubic-bezier(.2,.8,.2,1)" });
   });
-  /* 2. the toy is peeled off the board like a sticker: a real fold from the bottom corner, white backing showing */
+  /* 2. the toy is peeled off the board like a sticker, from the top down, white backing showing */
   const toyImg = new Image(); toyImg.src = "img/toy-me.webp";
   T(2300, () => {
    const w = toy.offsetWidth, h = toy.offsetHeight, cv = document.createElement("canvas"), X = w, Y = h;
@@ -1081,10 +1081,10 @@ requestAnimationFrame(frame);
    const back = document.createElement("canvas"); back.width = w; back.height = h;   /* the sticker's white backing */
    const bx = back.getContext("2d"); bx.drawImage(toyImg, 0, 0, w, h); bx.globalCompositeOperation = "source-in";
    const gr = bx.createLinearGradient(0, 0, w, h); gr.addColorStop(0, "#ffffff"); gr.addColorStop(1, "#dcd6cc"); bx.fillStyle = gr; bx.fillRect(0, 0, w, h);
-   const c = cv.getContext("2d"), L = (w + h) * 3, len = Math.hypot(w, h), dx = -w / len, dy = -h / len, nx = -dy, ny = dx;
+   const c = cv.getContext("2d"), L = (w + h) * 3, len = h, dl = Math.hypot(.16, 1), dx = .16 / dl, dy = 1 / dl, nx = -dy, ny = dx;   /* fold travels from the top down */
    const half = (qx, qy, sgn) => { c.beginPath(); c.moveTo(qx + nx * L, qy + ny * L); c.lineTo(qx - nx * L, qy - ny * L); c.lineTo(qx - nx * L - sgn * dx * L, qy - ny * L - sgn * dy * L); c.lineTo(qx + nx * L - sgn * dx * L, qy + ny * L - sgn * dy * L); c.closePath(); };
    const draw = t => {
-    const qx = w + dx * len * t, qy = h + dy * len * t;
+    const qx = w / 2 + dx * len * t, qy = -h * .02 + dy * len * t;
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
     c.setTransform(1, 0, 0, 1, X, Y); c.save(); half(qx, qy, -1); c.clip(); c.drawImage(toyImg, 0, 0, w, h); c.restore();   /* still stuck down */
     const R00 = nx * nx - ny * ny, R01 = 2 * nx * ny, R11 = ny * ny - nx * nx;
