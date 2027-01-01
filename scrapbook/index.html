@@ -696,9 +696,6 @@ html,body{overflow-x:clip}
 .hero{perspective:1400px}
 .pop-bit{position:absolute;z-index:14;width:9px;height:14px;border-radius:2px;pointer-events:none}
 .me-peel{position:absolute;z-index:35;pointer-events:none;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(10px 14px 10px rgba(40,20,0,.4))}
-/* About: the text box sits in front of the big-check cut-out so no words are covered; the check shifts right a touch */
-#about .mid{position:relative;z-index:6}
-#about .vid{margin-left:-8%!important;width:132%!important}
 </style>
 
 <script>
@@ -1106,6 +1103,27 @@ requestAnimationFrame(frame);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) window.toonFinal && toonFinal();
   else setTimeout(() => window.toonStart && toonStart(), 1600);
  }
-}</script>
+}
+/* About: the big-check cut-out sits on top of the text box's edge, nudged just far enough right that it never covers a word */
+{
+ const jr = document.querySelector("#about .journal"), vd = document.querySelector("#about .vid"), vi = vd && vd.querySelector("img");
+ if (jr && vi) {
+  const fit = () => {
+   vd.style.translate = "";
+   if (innerWidth <= 820) return;
+   const a = jr.getBoundingClientRect(), pr = parseFloat(getComputedStyle(jr).paddingRight) || 0;
+   /* each line of words vs the check's real outline at that height (measured across every frame) */
+   const EDGE = [1.0, 0.83, 0.74, 0.733, 0.752, 0.485, 0.445, 0.43, 0.415, 0.092, 0.075, 0.068, 0.058, 0.025, 0.01, 0.01, 0.015, 0.01, 0.0, 0.0, 0.0, 0.0, 0.052, 0.223, 0.263, 0.263, 0.268, 0.282, 0.292, 0.122, 0.122, 0.072, 0.072, 0.142, 0.145, 0.318, 0.31, 0.3, 0.3, 0.305], rg = document.createRange(), v = vi.getBoundingClientRect(); let need = 0;
+   jr.querySelectorAll("h3,p").forEach(el => { rg.selectNodeContents(el); for (const r of rg.getClientRects()) {
+    for (let k = 0; k < EDGE.length; k++) {
+     const y0 = v.top + v.height * k / EDGE.length, y1 = v.top + v.height * (k + 1) / EDGE.length;
+     if (y1 > r.top && y0 < r.bottom && EDGE[k] < 1) need = Math.max(need, r.right + 12 - (v.left + v.width * EDGE[k]));
+    } } });
+   if (need > 0) vd.style.translate = need + "px 0";
+  };
+  fit(); addEventListener("resize", fit); addEventListener("load", fit); vi.addEventListener("load", fit); if (document.fonts) document.fonts.ready.then(fit);
+ }
+}
+</script>
 </body>
 </html>
