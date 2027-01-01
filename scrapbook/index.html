@@ -100,7 +100,6 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
 </style>
  <div class="board" aria-hidden="true"></div>
  <img class="me" id="me" src="img/me.webp" alt="Heatherlee Nguyen, smiling, chin resting on her hand">
- <div class="me-film" id="meFilm" aria-hidden="true"><div class="me-film-in"><video id="meVid" muted playsinline preload="auto"><source src="media/intro.mp4" type="video/mp4"><source src="media/intro.webm" type="video/webm"></video></div></div>
  <i class="pin mepin" id="mepin" aria-hidden="true"></i>
 
 <style>
@@ -694,6 +693,9 @@ html,body{overflow-x:clip}
 .hmu{margin:0 0 14px;font:600 clamp(16px,1.3vw,19px)/1.4 var(--body);color:var(--ink)}
 .thanks{margin:6px 0 0;padding:14px 16px;background:var(--neon);font:600 16px/1.4 var(--body);color:var(--ink);transform:rotate(-.6deg)}
 .foot b{font-weight:700}
+.hero{perspective:1400px}
+.pop-bit{position:absolute;z-index:14;width:9px;height:14px;border-radius:2px;pointer-events:none}
+.me-peel{position:absolute;z-index:12;pointer-events:none;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(10px 14px 10px rgba(40,20,0,.4))}
 </style>
 
 <script>
@@ -1053,61 +1055,75 @@ requestAnimationFrame(frame);
  window.toonFinal = () => { if (me && hero && !toy) { dropToy(true); requestAnimationFrame(follow); } };
  window.toonStart = () => {
   if (!me || !hero || layer || toy) return;
-  layer = document.createElement("div"); layer.className = "me-toon"; layer.innerHTML = '<img alt="" src="img/toon-still.webp">';
-  hero.insertBefore(layer, me.nextSibling); fitLayer(); requestAnimationFrame(follow);
-  const img = layer.firstChild, T = (ms, f) => setTimeout(f, ms);
-  /* 1. the photo blurs away as the illustrated sticker comes into focus */
-  me.animate([{ filter: "blur(0)", opacity: 1 }, { filter: "blur(14px)", opacity: 0 }], { duration: 650, fill: "forwards", easing: "ease-in" });
-  layer.animate([{ filter: "blur(16px)", opacity: 0 }, { filter: "blur(0)", opacity: 1 }], { duration: 750, delay: 250, fill: "both", easing: "ease-out" });
-  /* 2. a hand peels the sticker off */
-  T(1700, () => { img.src = fresh("toon-peel"); });
-  /* 3. a balloon of her pops up in its place */
-  T(5400, () => { img.src = fresh("toon-balloon"); img.animate([{ transform: "scale(.55)", opacity: 0 }, { transform: "scale(1.06)", opacity: 1, offset: .6 }, { transform: "none", opacity: 1 }], { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)" }); });
-  /* 4. it floats up and off the top of the screen, above everything */
-  T(7900, () => {
-   following = false;
-   const r = layer.getBoundingClientRect();
-   document.body.appendChild(layer);
-   Object.assign(layer.style, { position: "fixed", left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", translate: "none", zIndex: 400 });
-   layer.animate([
-    { transform: "translate(0,0) rotate(0)" },
-    { transform: `translate(14px,${-(r.bottom + 120) * .35}px) rotate(-4deg)`, offset: .35 },
-    { transform: `translate(-12px,${-(r.bottom + 120) * .7}px) rotate(3deg)`, offset: .7 },
-    { transform: `translate(6px,${-(r.bottom + 120)}px) rotate(-2deg)` }], { duration: 2600, easing: "cubic-bezier(.45,0,.75,.6)", fill: "forwards" })
-    .onfinish = () => { layer.remove(); };
+  const T = (ms, f) => setTimeout(f, ms), W = (el, k, o) => el.animate(k, o);
+  /* 1. the photo vibrates, spins up with a flash of light, and comes out as the toy sculpture */
+  W(me, [
+   { transform: "none", filter: "brightness(1)" },
+   { transform: "translateX(-3px) rotate(-1deg)", offset: .08 }, { transform: "translateX(3px) rotate(1deg)", offset: .14 },
+   { transform: "translateX(-4px) rotate(-1.5deg)", offset: .2 }, { transform: "translateX(4px) rotate(1.5deg)", offset: .26 },
+   { transform: "translateX(-5px) rotate(-2.5deg)", offset: .32 }, { transform: "translateX(5px) rotate(2.5deg)", offset: .38 },
+   { transform: "rotateY(0) scale(1.02)", filter: "brightness(1.2) saturate(1.2)", offset: .45 },
+   { transform: "rotateY(540deg) scale(.96)", filter: "brightness(2.4) blur(2px)", opacity: 1, offset: .85 },
+   { transform: "rotateY(720deg) scale(.9)", filter: "brightness(3) blur(6px)", opacity: 0 }],
+   { duration: 1500, fill: "forwards", easing: "ease-in" });
+  T(1250, () => {
+   dropToy(true); requestAnimationFrame(follow);
+   W(toy, [{ opacity: 0, filter: "brightness(3) blur(6px)", transform: "rotateY(-180deg) scale(.9)" }, { opacity: 1, filter: "brightness(1) blur(0)", transform: "none" }],
+     { duration: 550, easing: "cubic-bezier(.2,.8,.2,1)" });
   });
-  /* 5. a beat later the toy drops in, wobbles, and settles where the photo was */
-  T(11200, () => dropToy(false));
+  /* 2. the toy is peeled off the board like a sticker, from the top down, white backing showing */
+  const toyImg = new Image(); toyImg.src = "img/toy-me.webp";
+  T(2300, () => {
+   const w = toy.offsetWidth, h = toy.offsetHeight, cv = document.createElement("canvas"), X = w, Y = h;
+   cv.width = w * 3; cv.height = h * 3; cv.className = "me-peel";
+   Object.assign(cv.style, { left: (toy.offsetLeft - w) + "px", top: (toy.offsetTop - h) + "px", width: w * 3 + "px", height: h * 3 + "px", translate: toy.style.translate });
+   hero.insertBefore(cv, toy.nextSibling); toy.style.visibility = "hidden";
+   const back = document.createElement("canvas"); back.width = w; back.height = h;   /* the sticker's white backing */
+   const bx = back.getContext("2d"); bx.drawImage(toyImg, 0, 0, w, h); bx.globalCompositeOperation = "source-in";
+   const gr = bx.createLinearGradient(0, 0, w, h); gr.addColorStop(0, "#ffffff"); gr.addColorStop(1, "#dcd6cc"); bx.fillStyle = gr; bx.fillRect(0, 0, w, h);
+   const c = cv.getContext("2d"), L = (w + h) * 3, len = h, dl = Math.hypot(.16, 1), dx = .16 / dl, dy = 1 / dl, nx = -dy, ny = dx;   /* fold travels from the top down */
+   const half = (qx, qy, sgn) => { c.beginPath(); c.moveTo(qx + nx * L, qy + ny * L); c.lineTo(qx - nx * L, qy - ny * L); c.lineTo(qx - nx * L - sgn * dx * L, qy - ny * L - sgn * dy * L); c.lineTo(qx + nx * L - sgn * dx * L, qy + ny * L - sgn * dy * L); c.closePath(); };
+   const draw = t => {
+    const qx = w / 2 + dx * len * t, qy = -h * .02 + dy * len * t;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
+    c.setTransform(1, 0, 0, 1, X, Y); c.save(); half(qx, qy, -1); c.clip(); c.drawImage(toyImg, 0, 0, w, h); c.restore();   /* still stuck down */
+    const R00 = nx * nx - ny * ny, R01 = 2 * nx * ny, R11 = ny * ny - nx * nx;
+    c.setTransform(R00, R01, R01, R11, X + qx - (R00 * qx + R01 * qy), Y + qy - (R01 * qx + R11 * qy));
+    c.save(); half(qx, qy, 1); c.clip(); c.shadowColor = "rgba(40,20,0,.35)"; c.shadowBlur = 18; c.drawImage(back, 0, 0); c.restore();   /* folded-over flap */
+   };
+   const t0 = performance.now(), D = 1000;
+   const step = now => { const k = Math.min(1, (now - t0) / D), e = k * k * (3 - 2 * k); draw(e * .48); if (k < 1) requestAnimationFrame(step); };
+   requestAnimationFrame(step);
+   /* 3. one swift motion: the peeled sticker spins and rises, turning into the balloon of her */
+   T(D + 100, () => {
+    W(cv, [{ transform: "rotateY(0) translateY(0)", opacity: 1 }, { transform: "rotateY(90deg) translateY(-4%)", opacity: 0 }], { duration: 380, easing: "ease-in", fill: "forwards" }).onfinish = () => cv.remove();
+    layer = document.createElement("div"); layer.className = "me-toon"; layer.innerHTML = '<img alt="" src="img/toon-balloon-still.webp">';
+    hero.insertBefore(layer, toy.nextSibling); fitLayer();
+    W(layer.firstChild, [{ transform: "rotateY(-90deg) translateY(-4%) scale(.9)", opacity: 0 }, { transform: "rotateY(0) translateY(-13%) scale(1)", opacity: 1 }],
+      { duration: 620, delay: 300, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" });
+   });
+   /* 4. the balloon pops and the toy drops back into place and wobbles until it balances */
+   T(D + 1250, () => {
+    W(layer.firstChild, [{ transform: "translateY(-13%) scale(1)", opacity: 1 }, { transform: "translateY(-13%) scale(1.25)", opacity: 0 }], { duration: 150, fill: "forwards" }).onfinish = () => layer.remove();
+    toy.style.visibility = ""; toy.getAnimations().forEach(x => x.cancel());
+    W(toy, [
+     { transform: "translateY(-13%) scale(.92)", opacity: 0, offset: 0 },
+     { transform: "translateY(-13%) scale(1)", opacity: 1, offset: .1, easing: "cubic-bezier(.55,0,1,.45)" },
+     { transform: "translateY(0) rotate(0) scaleY(.93)", offset: .38, easing: "ease-out" },
+     { transform: "translateY(-3%) rotate(7deg) scaleY(1.02)", offset: .53 },
+     { transform: "rotate(-5deg)", offset: .66 }, { transform: "rotate(3deg)", offset: .78 }, { transform: "rotate(-1.2deg)", offset: .89 },
+     { transform: "none", offset: 1 }], { duration: 1450 });
+   });
+  });
  };
 }
-/* opening: her outline appears with the name card, the scrapbook film builds her inside it, then the photo takes over */
+/* opening: her photo is on the board from the start; after a beat the magic begins */
 {
- const film = document.getElementById("meFilm"), vid = document.getElementById("meVid"), me = document.getElementById("me");
- if (film && me) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { film.remove(); window.toonFinal && toonFinal(); }
-  else {
-   me.getAnimations().forEach(a => a.cancel()); me.style.opacity = "0";
-   let live = true;
-   const sync = () => {
-    if (!live) return;
-    Object.assign(film.style, { left: me.offsetLeft + "px", top: me.offsetTop + "px", width: me.offsetWidth + "px", height: me.offsetHeight + "px" });
-    film.style.translate = me.style.translate; requestAnimationFrame(sync);
-   };
-   sync();
-   const show = () => { me.style.opacity = ""; live = false; film.remove(); window.toonStart && setTimeout(toonStart, 1000); };
-   const end = () => {
-    if (!live) return;
-    me.style.transition = "opacity .6s ease"; me.style.opacity = "1";
-    film.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, delay: 150, fill: "forwards" }).onfinish = () => { live = false; film.remove(); me.style.transition = ""; window.toonStart && setTimeout(toonStart, 900); };
-   };
-   film.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: 250, fill: "forwards", easing: "cubic-bezier(.2,.8,.2,1)" });
-   vid.addEventListener("ended", end);
-   setTimeout(() => { const p = vid.play(); if (p && p.catch) p.catch(show); }, 700);
-   setTimeout(() => { if (live && vid.paused && vid.currentTime === 0) show(); }, 3500);   /* video couldn't start: just show her */
-   setTimeout(end, 8000);
-  }
+ const me = document.getElementById("me");
+ if (me) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) window.toonFinal && toonFinal();
+  else setTimeout(() => window.toonStart && toonStart(), 1600);
  }
-}
-</script>
+}</script>
 </body>
 </html>
