@@ -275,8 +275,6 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
     <p>My style is intentional but not fixed. I work in ambiguity daily and hold a high bar for visual craft and systems thinking. I’m happiest turning complicated ideas into usable flows: <span class="hl">testing early, learning from feedback and data, and iterating quickly</span>, in tight partnership with founders, product and engineering.</p>
     <p>Today I’m the founding, now principal, product designer at Aroris Health, designing end-to-end agentic workflows for clinicians across the US.</p>
    </div>
-   <p class="xp">Experienced UX Professional</p>
-   <img class="xp-st" src="img/st-research.webp" alt="" aria-hidden="true">
   </div>
   <div class="col-r">
    <figure class="vid"><picture><source srcset="img/big-check-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/big-check.webp" alt="Heatherlee holding a giant $1,000 Rotary entrepreneurship award check, surrounded by doodled stars" loading="lazy" decoding="async"></picture></figure>
@@ -698,6 +696,13 @@ html,body{overflow-x:clip}
 .pop-bit{position:absolute;z-index:14;width:9px;height:14px;border-radius:2px;pointer-events:none}
 .me-peel{position:absolute;z-index:35;pointer-events:none;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(10px 14px 10px rgba(40,20,0,.4))}
 .xp-st{display:block;width:clamp(150px,13vw,210px);margin:6px auto -6px;transform:rotate(-4deg);filter:var(--neonline) drop-shadow(2px 6px 5px rgba(40,20,0,.4))}
+/* neon highlighter swipe behind the gold balloon headings */
+.ransom.gold{position:relative;isolation:isolate;width:max-content;max-width:100%}
+.ransom.gold::before{content:"";position:absolute;z-index:-1;left:-.35em;right:-.35em;top:22%;bottom:8%;
+ background:var(--neon);opacity:.75;border-radius:.18em .5em .22em .6em / .6em .25em .55em .3em;transform:rotate(-1.2deg) skewX(-6deg);
+ -webkit-mask:linear-gradient(90deg,transparent,#000 3%,#000 96%,transparent),linear-gradient(transparent,#000 10%,#000 88%,transparent);-webkit-mask-composite:source-in;
+ mask:linear-gradient(90deg,transparent,#000 3%,#000 96%,transparent),linear-gradient(transparent,#000 10%,#000 88%,transparent);mask-composite:intersect}
+.hire-head.ransom{margin-top:clamp(90px,10vw,140px)!important}
 </style>
 
 <script>
