@@ -181,7 +181,7 @@ html{scroll-padding-top:calc(var(--barh) + var(--navh) - 20px)}
 </style>
 </header>
 <section class="gridstrip" aria-label="Highlights">
- <p class="gs-ph">Quote or 3 quick stats go here</p>
+ <p class="gs-ph">Your quote goes here</p>
 </section>
 
 <style>
@@ -707,12 +707,12 @@ html,body{overflow-x:clip}
  mask:linear-gradient(90deg,transparent,#000 3%,#000 96%,transparent),linear-gradient(transparent,#000 10%,#000 88%,transparent);mask-composite:intersect}
 .hire-head.ransom{margin-top:clamp(90px,10vw,140px)!important}
 /* black grid-paper strip between the hero and About me: full width, about as tall as the "I design ___ that scale." box */
-.gridstrip{position:relative;z-index:12;display:grid;place-items:center;min-height:clamp(140px,13.6vw,220px);margin:clamp(-10px,-1vw,0px) -1% 0;padding:28px 6%;color:var(--paper);
+.gridstrip{position:relative;z-index:10;display:grid;place-items:center;min-height:clamp(140px,13.6vw,220px);margin:clamp(-10px,-1vw,0px) -1% 0;padding:28px 6%;color:var(--paper);
  background:linear-gradient(rgba(251,250,246,.16) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(90deg,rgba(251,250,246,.16) 1px,transparent 1px) 0 0/96px 96px,
   linear-gradient(rgba(251,250,246,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(251,250,246,.07) 1px,transparent 1px) 0 0/24px 24px,var(--ink);
  clip-path:polygon(0 4%,8% 0,19% 3%,33% 1%,47% 4%,61% 0,76% 3%,89% 1%,100% 4%,100% 96%,91% 100%,78% 97%,64% 100%,50% 96%,36% 99%,22% 96%,9% 100%,0 97%);
  box-shadow:0 10px 18px rgba(40,20,0,.35)}
-.gs-ph{margin:0;font:400 clamp(22px,2.2vw,34px)/1.3 var(--hand);color:rgba(251,250,246,.45);text-align:center}
+.gs-ph{margin:0;max-width:60ch;font:700 clamp(18px,1.6vw,24px)/1.35 var(--note);color:#fff;text-align:center}
 </style>
 
 <script>
@@ -1140,6 +1140,21 @@ requestAnimationFrame(frame);
   };
   fit(); addEventListener("resize", fit); addEventListener("load", fit); vi.addEventListener("load", fit); if (document.fonts) document.fonts.ready.then(fit);
  }
+}
+
+/* the black grid strip rises to meet the ticker ribbon, tucking just under it */
+{
+ const gs = document.querySelector(".gridstrip"), tk = document.querySelector(".hero .ticker"), hero = document.querySelector(".hero");
+ const meet = () => {
+  gs.style.marginTop = "0px";
+  const t = tk.getBoundingClientRect(), g = gs.getBoundingClientRect(), h = hero.getBoundingClientRect();
+  if (h.bottom - t.bottom > 160) return;          /* phone layout: the ribbon sits mid-hero, leave the strip where it is */
+  gs.style.marginTop = Math.round(t.bottom - 14 - g.top) + "px";
+  dispatchEvent(new Event("resize"));
+ };
+ let busy = false; const run = () => { if (busy) return; busy = true; meet(); busy = false; };
+ run(); addEventListener("load", run); if (document.fonts) document.fonts.ready.then(run);
+ let rt; addEventListener("resize", () => { if (busy) return; clearTimeout(rt); rt = setTimeout(run, 120); });
 }
 </script>
 </body>
