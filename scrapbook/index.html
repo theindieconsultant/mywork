@@ -881,7 +881,7 @@ const METHODS = [
  ["The Prima Design System","ask-prima","st-research",-8,1.5,"var(--blue)"],
  ["Consulting with Apple","ft-apple","st-thinking",6,-1,"var(--yellow)"],
  ["The Netra Design System","ask-netra","st-feedback",-6,2,"#f4f4f4"],
- ["Calabrio Merger Research","rs-calabrio","st-proto",9,-2,"var(--red)"],
+ ["Calabrio Merger Research","ask-calabrio","st-proto",9,-2,"var(--red)"],
  ["AARP / UnitedHealth Research","rs-activity","st-journey",-7,1,"var(--blue)"],
 ];
 $("methodList").innerHTML = METHODS.map(([t,n,img,sr,r,c])=>`<li class="card" style="--r:${r}deg;--sr:${sr}deg"><i class="pin" style="--c:${c}" aria-hidden="true"></i><h3>${t}</h3><figure class="cardpic"><img src="img/${n}.webp" alt="" loading="lazy"></figure><img src="img/${img}.webp" alt="" aria-hidden="true" loading="lazy"></li>`).join("");
