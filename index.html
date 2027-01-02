@@ -314,6 +314,16 @@ img { max-width: 100%; }
 .dl-fab:hover .dl-tip, .dl-fab:focus-visible .dl-tip { opacity: 1; transform: translate(50%, 0); }
 @media (hover: none) { .dl-tip { display: none; } }
 header.bar { position: relative; z-index: 50; }
+/* header: labelled resume button, no slideshow toggle, neon way back to the scrapbook site */
+.dl-fab { width: auto; height: 36px; padding: 0 16px 0 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 7px; font: 700 13px/1 var(--f-ui, system-ui, sans-serif); letter-spacing: .02em; white-space: nowrap; }
+.bar .switch { display: none !important; }
+.back-site { flex: none; display: inline-flex; align-items: center; height: 32px; padding: 0 13px; border-radius: 999px; background: var(--brass); color: #15171d; font: 700 12px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: transform .15s, box-shadow .2s; }
+.back-site:hover { transform: translateX(-2px); box-shadow: 0 0 0 5px rgba(213,245,60,.18); }
+.back-site:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+@media (max-width: 560px) {
+  .deck-title { display: flex !important; width: 100%; }
+  .deck-title > :not(.back-site) { display: none !important; }
+}
 /* more breathing room between the blocks below the first screen */
 .gate .sec { padding-top: clamp(104px, 17vh, 200px); }
 .gate .sec-h { margin-bottom: clamp(32px, 5vh, 56px); }
@@ -658,7 +668,7 @@ label { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color
     <a role="menuitem" href="https://www.youtube.com/watch?v=sUeUYSruVHo" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg><span class="t">Making ZeroUI More Human</span><span class="m">MPLS Ignite talk · 2016</span></a>
   </div>
 </div>
-<a class="dl-fab" id="dlFab" href="#" download="Heatherlee_Nguyen_Resume.pdf" hidden aria-label="Download Heatherlee’s resume (PDF)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M7 10l5 5 5-5M4.5 19.5h15"/></svg><span class="dl-tip" aria-hidden="true">Download Heatherlee’s resume</span></a>
+<a class="dl-fab" id="dlFab" href="#" download="Heatherlee_Nguyen_Resume.pdf" hidden aria-label="Download Heatherlee’s resume (PDF)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M7 10l5 5 5-5M4.5 19.5h15"/></svg><span class="dl-txt">Download resume</span></a>
 </div>
   </div>
     <div class="g-loc"><i aria-hidden="true"></i><span>Minneapolis–St. Paul, MN</span><a class="g-li" href="https://www.linkedin.com/in/heatherleenguyen/" target="_blank" rel="noopener" aria-label="Heatherlee Nguyen on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></div>
@@ -737,7 +747,7 @@ label { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color
 
 <section class="viewer" id="viewer" hidden>
   <header class="bar">
-    <div class="deck-title"><img class="bar-logo" id="barLogo" alt="HLUX"><span class="name" id="deckTitle">Heatherlee Nguyen</span><span class="dot" aria-hidden="true">•</span><span class="loc">📍Minneapolis-St. Paul, MN, USA</span></div>
+    <div class="deck-title"><a class="back-site" href="scrapbook/">&lt; Back to my site</a><img class="bar-logo" id="barLogo" alt="HLUX"><span class="name" id="deckTitle">Heatherlee Nguyen</span><span class="dot" aria-hidden="true">•</span><span class="loc">📍Minneapolis-St. Paul, MN, USA</span></div>
     <div class="bar-mid" id="barMid"></div>
     <div class="bar-right">
     <label class="switch" for="thumbToggle">
@@ -875,7 +885,6 @@ async function openDeck(bytes) {
   moveTalksToHeader();
   window.deckOpenedAt = Date.now();
   $("gate").hidden = true; $("viewer").hidden = false;
-  if (window.__fromScrapbook && total > 3) cur = 3;   /* visitors from the scrapbook site start on slide 4 (timeline + hire me for) */
   if (!$("strip").hidden) buildStrip();
   layout(); show();
 
