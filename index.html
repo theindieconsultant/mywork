@@ -12,7 +12,7 @@
     history.replaceState(null, "", location.pathname + location.search);
     document.documentElement.className += " handoff";
   } else if (!/[?&](edit|arrange|gate)\b/.test(location.search)) {
-    location.replace("scrapbook/");
+    location.replace("heatherlee/");
   }
 })();
 </script>
@@ -324,7 +324,7 @@ header.bar { position: relative; z-index: 50; }
 .back-site:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
 @media (max-width: 560px) {
   .deck-title { display: flex !important; width: 100%; }
-  .deck-title > :not(.back-site) { display: none !important; }
+  .deck-title > :not(.back-site), .bar-right .loc { display: none !important; }
 }
 /* more breathing room between the blocks below the first screen */
 .gate .sec { padding-top: clamp(104px, 17vh, 200px); }
@@ -480,7 +480,7 @@ label { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color
 .deck-title span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .deck-title .name { flex: none; }
 .deck-title .dot { flex: none; color: var(--muted); font-family: var(--f-body); font-size: 13px; font-weight: 400; margin-inline: -4px; }
-.deck-title .loc { font-family: var(--f-body); font-size: 13px; font-weight: 400; color: var(--muted); }
+.deck-title .loc, .bar-right .loc { font-family: var(--f-body); font-size: 13px; font-weight: 400; color: var(--muted); white-space: nowrap; }
 .bar-logo { height: 26px; width: auto; flex: none; display: block; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; padding: 2px; gap: 2px; }
 .seg button { background: none; border: 0; padding: 6px 12px; border-radius: 4px; cursor: pointer; color: var(--muted); font-size: 13px; }
@@ -749,9 +749,10 @@ label { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color
 
 <section class="viewer" id="viewer" hidden>
   <header class="bar">
-    <div class="deck-title"><a class="back-site" href="scrapbook/">&lt; Back to my site</a><img class="bar-logo" id="barLogo" alt="HLUX"><span class="name" id="deckTitle">Heatherlee Nguyen</span><span class="dot" aria-hidden="true">•</span><span class="loc">📍Minneapolis-St. Paul, MN, USA</span></div>
+    <div class="deck-title"><a class="back-site" href="heatherlee/">&lt; Back to my site</a><img class="bar-logo" id="barLogo" alt="HLUX"><span class="name" id="deckTitle">Heatherlee Nguyen</span></div>
     <div class="bar-mid" id="barMid"></div>
     <div class="bar-right">
+    <span class="loc">📍Minneapolis-St. Paul, MN, USA</span>
     <label class="switch" for="thumbToggle">
       <input type="checkbox" id="thumbToggle">
       <span class="track"></span>
