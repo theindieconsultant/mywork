@@ -315,7 +315,9 @@ img { max-width: 100%; }
 @media (hover: none) { .dl-tip { display: none; } }
 header.bar { position: relative; z-index: 50; }
 /* header: labelled resume button, no slideshow toggle, neon way back to the scrapbook site */
-.dl-fab { width: auto; height: 36px; padding: 0 16px 0 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 7px; font: 700 13px/1 var(--f-ui, system-ui, sans-serif); letter-spacing: .02em; white-space: nowrap; }
+.dl-fab { width: auto; height: auto; padding: 4px 0 3px; border-radius: 0; background: none !important; color: var(--text, #f4f1ea); display: inline-flex; align-items: center; gap: 7px; font: 600 14px/1.2 var(--f-body, system-ui, sans-serif); white-space: nowrap; text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 5px; box-shadow: none !important; }
+.dl-fab svg { color: var(--brass); }
+.dl-fab:hover { transform: none; color: var(--brass); }
 .bar .switch { display: none !important; }
 .back-site { flex: none; display: inline-flex; align-items: center; height: 32px; padding: 0 13px; border-radius: 999px; background: var(--brass); color: #15171d; font: 700 12px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: transform .15s, box-shadow .2s; }
 .back-site:hover { transform: translateX(-2px); box-shadow: 0 0 0 5px rgba(213,245,60,.18); }
