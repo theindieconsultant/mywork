@@ -633,7 +633,12 @@ html,body{overflow-x:clip}
  .ab-cols,.ab-hire{grid-template-columns:1fr}
 }
 @media (max-width:560px){.ab-photos{grid-template-columns:1fr}.ab-art{width:70%}}
-.ab-banner{margin:clamp(70px,9vw,120px) auto 0;max-width:1100px}
+.ab-row{display:grid;grid-template-columns:.78fr 1.5fr .78fr;gap:clamp(20px,3vw,44px);margin:clamp(60px,7vw,100px) auto 0;align-items:center}
+.ab-kids{margin-top:-30px}.ab-htg{margin-top:60px}
+.ab-row figcaption{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%) rotate(-2deg);padding:5px 14px 7px;background:var(--paper);clip-path:var(--torn);font:700 clamp(15px,1.3vw,19px)/1.1 var(--note);white-space:nowrap;filter:drop-shadow(0 3px 3px rgba(40,20,0,.25))}
+.ab-banner{margin:clamp(70px,9vw,120px) auto 20px!important;max-width:1100px}
+@media (max-width:900px){.ab-row{grid-template-columns:1fr 1fr;gap:50px 24px}.ab-apple{grid-column:1/-1;order:-1}.ab-kids,.ab-htg{margin-top:0}}
+@media (max-width:560px){.ab-row{grid-template-columns:1fr}}
 </style>
 <div class="ruler x" aria-hidden="true"><i class="mk"></i></div><div class="ruler y" aria-hidden="true"><i class="mk"></i></div>
 <div class="xhair" aria-hidden="true"><i class="h"></i><i class="v"></i><span class="coord" id="coord">x 0  y 0</span></div>
@@ -658,7 +663,7 @@ html,body{overflow-x:clip}
   <div class="ab-head"><h1 id="abTitle" data-balloon="about" class="ransom" aria-label="About me">About me</h1></div>
   <div class="ab-grid">
    <div class="ab-photos">
-    <figure class="bigshot" style="--r:-3deg"><i class="tape2" style="left:calc(50% - 55px);--tr:-4deg" aria-hidden="true"></i><img src="img/bg-headshot.webp" alt="Heatherlee smiling, arms folded, in a bright office" width="520" height="347"></figure>
+    <figure class="bigshot" style="--r:-3deg"><i class="tape2" style="left:calc(50% - 55px);--tr:-4deg" aria-hidden="true"></i><img src="img/about-portrait.webp" alt="Heatherlee smiling at a table by a brick wall, in a camel blazer"></figure>
     <figure class="bigshot ab-art" style="--r:4deg"><i class="pin" style="--c:var(--blue)" aria-hidden="true"></i><img src="img/art-saves.webp" alt="A hand holding a painted sign that reads “art saves lives”" width="600" height="527"></figure>
    </div>
    <div class="journal ab-bio">
@@ -677,11 +682,13 @@ html,body{overflow-x:clip}
    <li style="--r:-1.5deg"><b>Mom of</b><span>2 teens</span></li>
    <li style="--r:1deg"><b>Passions</b><span>Yoga · Art · Literature</span></li>
   </ul>
+  <div class="ab-row">
+   <figure class="bigshot ab-kids" style="--r:-3deg"><i class="pin" style="--c:var(--red)" aria-hidden="true"></i><img src="img/about-kids.webp" alt="Heatherlee at an outdoor community art event with two smiling kids, holding a sign that reads “There’s no planet B”" loading="lazy"><figcaption>There’s no planet B.</figcaption></figure>
+   <figure class="bigshot ab-apple" style="--r:1.2deg"><i class="tape2" style="left:12%;--tr:-5deg" aria-hidden="true"></i><i class="tape2" style="right:12%;--tr:6deg" aria-hidden="true"></i><img src="img/about-apple.webp" alt="Collage from Heatherlee’s time consulting at Apple: her in the office, her Apple badge, the Infinite Loop lobby, and a team workshop" loading="lazy"><figcaption>Consulting at Apple</figcaption></figure>
+   <figure class="bigshot ab-htg" style="--r:2.5deg"><i class="pin" style="--c:var(--yellow)" aria-hidden="true"></i><img src="img/about-htg.webp" alt="Heatherlee working side by side with a designer at a laptop during Hack the Gap" loading="lazy"><figcaption>Hack the Gap 2026</figcaption></figure>
+  </div>
  </section>
 
- <figure class="bigshot ab-banner" style="--r:-.8deg"><i class="tape2" style="left:8%;--tr:-6deg" aria-hidden="true"></i><i class="tape2" style="right:8%;--tr:5deg" aria-hidden="true"></i>
-  <img src="img/about-grandma.webp" alt="Heatherlee holding up the yellow and red striped Vietnamese heritage flag, with the quote: “…my grandma has seen village, loss, survival, and rebuilding in ways I never will.”" loading="lazy">
- </figure>
 
  <section class="ab-indie" aria-labelledby="indieTitle">
   <div class="ab-card">
@@ -700,7 +707,7 @@ html,body{overflow-x:clip}
   <ul class="hire ab-hire">
    <li style="--r:-1.5deg"><div class="ab-pic"><img src="img/prima-colors.webp" alt="" loading="lazy"></div><h3>Design Systems</h3><p>An initial component library set up: foundations, tokens and the core components your team builds everything else on.</p></li>
    <li style="--r:1deg"><div class="ab-pic"><img src="img/hand-phone.webp" alt="" loading="lazy"></div><h3>Executive Prototypes</h3><p>A clickable experience to test your idea with real people, or to put in front of investors when you’re raising.</p></li>
-   <li style="--r:-.8deg"><div class="ab-pic"><img src="img/bg-workshop.webp" alt="" loading="lazy"></div><h3>Research Bootcamps</h3><p>Hands-on training that gets your team doing research themselves, from planning interviews to testing digital products. Ask me about it!</p></li>
+   <li style="--r:-.8deg"><div class="ab-pic"><img src="img/about-workshop.webp" alt="" loading="lazy"></div><h3>Research Bootcamps</h3><p>Hands-on training that gets your team doing research themselves, from planning interviews to testing digital products. Ask me about it!</p></li>
   </ul>
  </section>
 
@@ -711,6 +718,9 @@ html,body{overflow-x:clip}
    <div class="ab-btns"><a class="ab-btn" href="index.html#connect">Send me a note</a><a class="ab-link" href="https://www.linkedin.com/in/heatherleenguyen/">Find me on LinkedIn</a></div>
   </div>
  </section>
+ <figure class="bigshot ab-banner" style="--r:-.8deg"><i class="tape2" style="left:8%;--tr:-6deg" aria-hidden="true"></i><i class="tape2" style="right:8%;--tr:5deg" aria-hidden="true"></i>
+  <img src="img/about-grandma.webp" alt="Heatherlee holding up the yellow and red striped Vietnamese heritage flag, with the quote: “…my grandma has seen village, loss, survival, and rebuilding in ways I never will.”" loading="lazy">
+ </figure>
 </main>
 
 <footer class="foot"><span>© 2026 Heatherlee Nguyen · <b>the indie consultant</b> • Minneapolis–St. Paul, MN, USA</span></footer>
