@@ -1038,14 +1038,10 @@ requestAnimationFrame(frame);
 }
 
 
-/* second act: photo turns into the illustrated sticker, a hand peels it away, a balloon of her inflates,
-   floats up off the screen, and the toy version of her drops in, wobbles, and settles where the photo was */
+/* second act: her photo shakes, spins in a flash of light, and comes out as the toy statue of her, which wobbles and settles */
 {
  const me = document.getElementById("me"), hero = me && me.closest(".hero");
  const G = { refL: .02559, refT: .08168, refW: .90354, refH: .88901, ar: 406 / 764 };   /* where she sits inside the animation strips */
- const blobs = {};
- ["toon-peel", "toon-balloon"].forEach(k => fetch("img/" + k + ".webp").then(r => r.blob()).then(b => blobs[k] = b).catch(() => {}));
- const fresh = k => blobs[k] ? URL.createObjectURL(blobs[k]) : "img/" + k + ".webp?" + Date.now();   /* a new URL restarts the animation */
  let layer, toy, following = true;
  const fitLayer = () => {
   const h = me.offsetHeight / G.refH, w = h * G.ar;
@@ -1083,33 +1079,15 @@ requestAnimationFrame(frame);
    { transform: "rotateY(540deg) scale(.96)", filter: "brightness(2.4) blur(2px)", opacity: 1, offset: .85 },
    { transform: "rotateY(720deg) scale(.9)", filter: "brightness(3) blur(6px)", opacity: 0 }],
    { duration: 1500, fill: "forwards", easing: "ease-in" });
-  /* the illustrated sticker of her appears out of the spin */
-  layer = document.createElement("div"); layer.className = "me-toon"; layer.innerHTML = '<img alt="" src="img/toon-still.webp">';
-  hero.insertBefore(layer, me.nextSibling); fitLayer(); layer.style.opacity = "0"; requestAnimationFrame(follow);
-  const img = layer.firstChild;
-  T(1250, () => { layer.style.opacity = "";
-   W(layer, [{ opacity: 0, filter: "brightness(3) blur(6px)", transform: "rotateY(-180deg) scale(.9)" }, { opacity: 1, filter: "brightness(1) blur(0)", transform: "none" }],
-     { duration: 550, easing: "cubic-bezier(.2,.8,.2,1)" }); });
-  /* 2. the original hand peels the sticker off */
-  T(1900, () => { img.src = fresh("toon-peel"); });
-  /* 3. one swift motion: it spins and rises, turning into the balloon of her */
-  T(5000, () => {
-   img.src = "img/toon-balloon-still.webp";
-   W(img, [{ transform: "rotateY(-90deg) translateY(0) scale(.85)", opacity: 0 }, { transform: "rotateY(0) translateY(-13%) scale(1)", opacity: 1 }],
-     { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" });
-  });
-  /* 4. the balloon pops and the toy drops into place and wobbles until it balances */
-  T(6000, () => {
-   W(img, [{ transform: "translateY(-13%) scale(1)", opacity: 1 }, { transform: "translateY(-13%) scale(1.25)", opacity: 0 }], { duration: 150, fill: "forwards" })
-    .onfinish = () => { following = false; layer.remove(); };
-   dropToy(true);
+  /* 2. the toy statue of her comes out of the spin, then wobbles until it settles */
+  T(1250, () => {
+   dropToy(true); requestAnimationFrame(follow);
    W(toy, [
-    { transform: "translateY(-13%) scale(.92)", opacity: 0, offset: 0 },
-    { transform: "translateY(-13%) scale(1)", opacity: 1, offset: .1, easing: "cubic-bezier(.55,0,1,.45)" },
-    { transform: "translateY(0) rotate(0) scaleY(.93)", offset: .38, easing: "ease-out" },
-    { transform: "translateY(-3%) rotate(7deg) scaleY(1.02)", offset: .53 },
-    { transform: "rotate(-5deg)", offset: .66 }, { transform: "rotate(3deg)", offset: .78 }, { transform: "rotate(-1.2deg)", offset: .89 },
-    { transform: "none", offset: 1 }], { duration: 1450 });
+    { transform: "rotateY(-180deg) scale(.9)", filter: "brightness(3) blur(6px)", opacity: 0, offset: 0 },
+    { transform: "rotateY(0) scale(1.03)", filter: "brightness(1) blur(0)", opacity: 1, offset: .4, easing: "ease-out" },
+    { transform: "rotate(5deg)", offset: .55 }, { transform: "rotate(-3.5deg)", offset: .7 },
+    { transform: "rotate(2deg)", offset: .82 }, { transform: "rotate(-.8deg)", offset: .92 },
+    { transform: "none", offset: 1 }], { duration: 1400 });
   });
  };
 }
