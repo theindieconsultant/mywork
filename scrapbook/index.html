@@ -709,10 +709,10 @@ html,body{overflow-x:clip}
 /* black grid-paper strip between the hero and About me: full width, about as tall as the "I design ___ that scale." box */
 .gridstrip{position:relative;z-index:10;display:grid;place-items:center;min-height:clamp(140px,13.6vw,220px);margin:clamp(-10px,-1vw,0px) -1% 0;padding:28px 6%;color:var(--paper);
  background:linear-gradient(rgba(251,250,246,.16) 1px,transparent 1px) 0 0/96px 96px,linear-gradient(90deg,rgba(251,250,246,.16) 1px,transparent 1px) 0 0/96px 96px,
-  linear-gradient(rgba(251,250,246,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(251,250,246,.07) 1px,transparent 1px) 0 0/24px 24px,var(--ink);
+  linear-gradient(rgba(251,250,246,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(251,250,246,.07) 1px,transparent 1px) 0 0/24px 24px,rgba(29,28,31,.55);
  clip-path:polygon(0 4%,8% 0,19% 3%,33% 1%,47% 4%,61% 0,76% 3%,89% 1%,100% 4%,100% 96%,91% 100%,78% 97%,64% 100%,50% 96%,36% 99%,22% 96%,9% 100%,0 97%);
- box-shadow:0 10px 18px rgba(40,20,0,.35)}
-.gs-ph{margin:0;max-width:60ch;font:400 clamp(18px,1.6vw,24px)/1.5 var(--body);color:#fff;text-align:center}
+ box-shadow:0 10px 18px rgba(40,20,0,.2)}
+.gs-ph{margin:0;max-width:60ch;font:400 clamp(18px,1.6vw,24px)/1.5 var(--body);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);text-align:center}
 </style>
 
 <script>
@@ -1126,8 +1126,14 @@ requestAnimationFrame(frame);
  const jr = document.querySelector("#about .journal"), vd = document.querySelector("#about .vid"), vi = vd && vd.querySelector("img");
  if (jr && vi) {
   const fit = () => {
-   vd.style.translate = "";
+   vd.style.translate = ""; vd.style.width = ""; vd.style.marginTop = "";
    if (innerWidth <= 820) return;
+   /* desktop: the check is as tall as the text box, its top lined up with the top photo on the left */
+   if (innerWidth > 980 && vi.naturalWidth) {
+    const sa = document.querySelector("#about .shot-a");
+    vd.style.width = Math.round(jr.offsetHeight * vi.naturalWidth / vi.naturalHeight) + "px";
+    if (sa) vd.style.marginTop = Math.round(sa.getBoundingClientRect().top - vd.getBoundingClientRect().top + 70) + "px";
+   }
    const a = jr.getBoundingClientRect(), pr = parseFloat(getComputedStyle(jr).paddingRight) || 0;
    /* each line of words vs the check's real outline at that height (measured across every frame) */
    const EDGE = [1.0, 0.83, 0.74, 0.733, 0.752, 0.485, 0.445, 0.43, 0.415, 0.092, 0.075, 0.068, 0.058, 0.025, 0.01, 0.01, 0.015, 0.01, 0.0, 0.0, 0.0, 0.0, 0.052, 0.223, 0.263, 0.263, 0.268, 0.282, 0.292, 0.122, 0.122, 0.072, 0.072, 0.142, 0.145, 0.318, 0.31, 0.3, 0.3, 0.305], rg = document.createRange(), v = vi.getBoundingClientRect(); let need = 0;
