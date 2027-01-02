@@ -639,6 +639,24 @@ html,body{overflow-x:clip}
 .ab-banner{margin:clamp(70px,9vw,120px) auto 20px!important;max-width:1100px}
 @media (max-width:900px){.ab-row{grid-template-columns:1fr 1fr;gap:50px 24px}.ab-apple{grid-column:1/-1;order:-1}.ab-kids,.ab-htg{margin-top:0}}
 @media (max-width:560px){.ab-row{grid-template-columns:1fr}}
+.ab-photos{position:relative;perspective:1100px}
+.tc-card{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;padding-top:10px}
+.tc-card[hidden]{display:none}
+.tc-card img{height:100%;max-height:640px;width:auto;filter:drop-shadow(0 14px 18px rgba(40,20,0,.45))}
+.ab-photos.has-card .bigshot{visibility:hidden}
+.tc-strip{position:relative;margin-top:clamp(26px,3vw,40px)}
+.tc-hint{margin:0 0 8px;font:600 14px/1.2 var(--body);color:#fff;text-shadow:0 1px 4px rgba(40,20,0,.6)}
+.tc-thumbs{display:flex;gap:10px;overflow-x:auto;padding:6px 4px 12px;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
+.tc-thumbs::-webkit-scrollbar{display:none}
+.tc-thumb{flex:0 0 clamp(74px,7vw,96px);padding:0;border:0;border-radius:6px;background:none;cursor:pointer;line-height:0;transition:transform .18s,box-shadow .18s;box-shadow:0 4px 8px rgba(40,20,0,.35)}
+.tc-thumb img{width:100%;height:auto;aspect-ratio:220/336;object-fit:cover;border-radius:6px}
+.tc-thumb:hover{transform:translateY(-4px) rotate(-2deg)}
+.tc-thumb:focus-visible{outline:3px solid var(--neon);outline-offset:2px}
+.tc-thumb[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink),4px 5px 0 3px var(--neon)}
+.tc-more{position:absolute;z-index:3;top:calc(50% + 8px);width:36px;height:36px;margin-top:-18px;padding:0;display:grid;place-items:center;border-radius:50%;border:2px solid var(--ink);background:var(--neon);box-shadow:2px 3px 0 var(--ink);cursor:pointer}
+.tc-more[hidden]{display:none}
+.tc-more svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tc-prev{left:-14px}.tc-next{right:-14px}
 </style>
 <div class="ruler x" aria-hidden="true"><i class="mk"></i></div><div class="ruler y" aria-hidden="true"><i class="mk"></i></div>
 <div class="xhair" aria-hidden="true"><i class="h"></i><i class="v"></i><span class="coord" id="coord">x 0  y 0</span></div>
@@ -661,15 +679,25 @@ html,body{overflow-x:clip}
  <section class="ab-intro" aria-labelledby="abTitle">
   <div class="ab-head"><h1 id="abTitle" data-balloon="about" class="ransom" aria-label="About me">About me</h1></div>
   <div class="ab-grid">
-   <div class="ab-photos">
+   <div class="ab-photos" id="tcStage">
     <figure class="bigshot" style="--r:-3deg"><i class="tape2" style="left:calc(50% - 55px);--tr:-4deg" aria-hidden="true"></i><img src="img/about-portrait.webp" alt="Heatherlee smiling at a table by a brick wall, in a camel blazer"></figure>
+   
+    <div class="tc-card" id="tcCard" hidden><img id="tcCardImg" alt=""></div>
    </div>
+   <div class="ab-right">
    <div class="journal ab-bio">
     <h2>Hi, I’m Heatherlee.</h2>
     <p>I’m a Vietnamese American designer, artist and mom of two teens, living in Minneapolis–St. Paul.</p>
     <p>I grew up in Milwaukee, Wisconsin, where words were my first medium. As a kid I wrote poems about race and identity, and some of them were published. Writing taught me that how you tell a story shapes who feels seen by it.</p>
     <p>I carried that into art school at the <b>Minneapolis College of Art and Design</b>, and then into <mark>15 years of designing products people rely on</mark>, from healthcare and finance to Apple’s enterprise tools.</p>
     <p>Off the clock you’ll find me on a yoga mat, making art, or deep in a book.</p>
+   </div>
+    <div class="tc-strip at-start" id="tcStrip">
+     <p class="tc-hint">Tap a card to see another side of me</p>
+     <button type="button" class="tc-more tc-prev" id="tcPrev" aria-label="Earlier cards" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+     <div class="tc-thumbs" id="tcThumbs"><button type="button" class="tc-thumb" data-name="" aria-label="Show my photo" aria-pressed="true"><img src="img/cards/me-thumb.webp" alt=""></button><button type="button" class="tc-thumb" data-name="sunrise" data-title="Sunrise Charmer" aria-label="Show the Sunrise Charmer card" aria-pressed="false"><img src="img/cards/sunrise-thumb.webp" alt="" loading="lazy"></button><button type="button" class="tc-thumb" data-name="surfer" data-title="Sunlight Surfer" aria-label="Show the Sunlight Surfer card" aria-pressed="false"><img src="img/cards/surfer-thumb.webp" alt="" loading="lazy"></button><button type="button" class="tc-thumb" data-name="aura" data-title="Aura Smile" aria-label="Show the Aura Smile card" aria-pressed="false"><img src="img/cards/aura-thumb.webp" alt="" loading="lazy"></button><button type="button" class="tc-thumb" data-name="boho" data-title="Boho Florist" aria-label="Show the Boho Florist card" aria-pressed="false"><img src="img/cards/boho-thumb.webp" alt="" loading="lazy"></button><button type="button" class="tc-thumb" data-name="river" data-title="River Queen" aria-label="Show the River Queen card" aria-pressed="false"><img src="img/cards/river-thumb.webp" alt="" loading="lazy"></button><button type="button" class="tc-thumb" data-name="founding-designer" data-title="Founding Designer" aria-label="Show the Founding Designer card" aria-pressed="false"><img src="img/cards/founding-designer-thumb.webp" alt="" loading="lazy"></button><button type="button" class="tc-thumb" data-name="pitch-winner" data-title="Pitch Winner" aria-label="Show the Pitch Winner card" aria-pressed="false"><img src="img/cards/pitch-winner-thumb.webp" alt="" loading="lazy"></button><button type="button" class="tc-thumb" data-name="design-consultant" data-title="Design Consultant" aria-label="Show the Design Consultant card" aria-pressed="false"><img src="img/cards/design-consultant-thumb.webp" alt="" loading="lazy"></button><button type="button" class="tc-thumb" data-name="lifestyle-model" data-title="Lifestyle Model" aria-label="Show the Lifestyle Model card" aria-pressed="false"><img src="img/cards/lifestyle-model-thumb.webp" alt="" loading="lazy"></button><button type="button" class="tc-thumb" data-name="yoga-teacher" data-title="Yoga Teacher in Training" aria-label="Show the Yoga Teacher in Training card" aria-pressed="false"><img src="img/cards/yoga-teacher-thumb.webp" alt="" loading="lazy"></button></div>
+     <button type="button" class="tc-more tc-next" id="tcNext" aria-label="More cards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
    </div>
   </div>
   <ul class="timeline ab-facts" aria-label="Quick facts">
@@ -750,6 +778,31 @@ const $ = id => document.getElementById(id);
 }
 /* nav gets its backing once the page scrolls */
 { const nav = document.querySelector(".nav"); const f = () => nav.classList.toggle("stuck", scrollY > 20); f(); addEventListener("scroll", f, { passive: true }); }
+/* trading cards (from Move ♥ Me): the thumbs under the bio swap into the photo spot with a flip */
+{
+ const stage = $("tcStage"), card = $("tcCard"), img = $("tcCardImg"), row = $("tcThumbs"), strip = $("tcStrip"), prev = $("tcPrev"), next = $("tcNext");
+ const thumbs = [...row.querySelectorAll(".tc-thumb")], reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let cur = 0, run = 0;
+ const face = () => cur ? card : stage.querySelector(".bigshot");
+ const place = i => {
+  cur = i; thumbs.forEach((t, k) => t.setAttribute("aria-pressed", String(k === i)));
+  stage.classList.toggle("has-card", i > 0); card.hidden = !i;
+  if (i) { img.src = "img/cards/" + thumbs[i].dataset.name + ".webp"; img.alt = thumbs[i].dataset.title + " trading card"; }
+ };
+ const show = async i => {
+  if (i === cur) return; const id = ++run;
+  if (i) { const pre = new Image(); pre.src = "img/cards/" + thumbs[i].dataset.name + ".webp"; try { await pre.decode(); } catch (e) {} if (id !== run) return; }
+  if (!reduce) { try { await face().animate([{ transform: "rotateY(0)", opacity: 1 }, { transform: "rotateY(90deg)", opacity: 0 }], { duration: 200, easing: "ease-in" }).finished; } catch (e) {} if (id !== run) return; }
+  place(i);
+  if (!reduce) face().animate([{ transform: "rotateY(-90deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" });
+  if (matchMedia("(max-width:900px)").matches) stage.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+ };
+ thumbs.forEach((t, k) => t.addEventListener("click", () => show(k)));
+ const edges = () => { const s = row.scrollLeft <= 4, e = row.scrollLeft >= row.scrollWidth - row.clientWidth - 4; prev.hidden = s; next.hidden = e; };
+ row.addEventListener("scroll", edges, { passive: true }); addEventListener("resize", edges); edges();
+ const page = d => row.scrollBy({ left: d * row.clientWidth * .8 });
+ prev.addEventListener("click", () => page(-1)); next.addEventListener("click", () => page(1));
+}
 </script>
 </body>
 </html>
